@@ -4,7 +4,8 @@ Can a small language model on a Raspberry Pi 5 audit the security settings of a 
 
 This repository has the data, the code and the results behind the preprint **Trust, but Verify: Benchmarking Small
 Language Models for Linux Security Auditing on Resource-Constrained Edge Devices**, by Felicia Mirabela Costea and
-Andrei Daniel Zbuce ([arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX)). The preprint has not been peer reviewed.
+Andrei Daniel Zbuce. The preprint has not been peer reviewed. Its arXiv identifier will be added to the
+[GitHub repository](https://github.com/Zbucellini/trust-but-verify-slm-audit) as soon as it is assigned.
 
 We hardened an Ubuntu 24.04 server with the CIS Level 1 profile and added known defects to copies of it. Three small
 language models (Llama 3.2 3B, Qwen3.5-4B and Gemma 4 E4B) received the same text evidence from each copy. They ran on
@@ -83,7 +84,8 @@ Qwen3.5-4B reported the defect correctly:
 
 This takes about a minute and needs no Pi and no model. You need Git, Bash and Python 3 (tested on Linux with
 Python 3.10). Clone the repository with Git, not as a ZIP file: the scripts run only if the label files are the ones
-under the tag `freeze3c-classA`.
+under the tag `freeze3c-classA`. From the Zenodo archive, clone the bundle, which has the history and the tags:
+`git clone trust-but-verify-slm-audit-v1.0.0.bundle trust-but-verify-slm-audit`.
 
 ```bash
 git clone https://github.com/Zbucellini/trust-but-verify-slm-audit.git
@@ -289,17 +291,17 @@ the identifiers and the results of CIS rules, not the text of the benchmark.
 ## Citation
 
 ```bibtex
-@misc{costea_trust_but_verify,
-  title         = {Trust, but Verify: Benchmarking Small Language Models for Linux Security Auditing on Resource-Constrained Edge Devices},
-  author        = {Costea, Felicia Mirabela and Zbuce, Andrei Daniel},
-  year          = {[YEAR]},
-  eprint        = {XXXX.XXXXX},
-  archivePrefix = {arXiv},
-  primaryClass  = {[cs.CR]}
+@misc{costea_trust_but_verify_data,
+  title     = {Replication package for "Trust, but Verify: Benchmarking Small Language Models for Linux Security Auditing on Resource-Constrained Edge Devices"},
+  author    = {Costea, Felicia Mirabela and Zbuce, Andrei Daniel},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {v1.0.0},
+  doi       = {10.5281/zenodo.25837922}
 }
 ```
 
-Archived version of this repository: [ZENODO DOI].
+Archived version of this repository: [doi:10.5281/zenodo.25837922](https://doi.org/10.5281/zenodo.25837922).
 
 ## Contact
 
