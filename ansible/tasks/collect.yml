@@ -1,0 +1,71 @@
+# Last step on the target: after the reboot, USG and Lynis. The collector writes
+# bundle.txt and meta.json into a new directory under /run: a tmpfs, so nothing reaches
+# the target's disk, and outside every path the collector reads (/run is pruned from
+# writable-paths and is not a sensitive-files directory). Both files are fetched byte
+# for byte, like the USG and Lynis reports, the bundle's sha256 is checked against the
+# one the collector computed on the target, and the directory is removed before the
+# shutdown.
+# The bundle is no longer taken from stdout: with a sudo password, Ansible runs the
+# command on a pty, which merges stderr into stdout and turns every \n into \r\n
+# (first real run, A-C001, 2026-11-20).
+# The collector exits non-zero, writing nothing, if an input is unavailable (R7) or the
+# bundle would leak (R8): the task then fails and no bundle is saved.
+- name: "collect: run directory on the controller"
+  ansible.builtin.file:
+    path: "{{ run_dir }}"
+    state: directory
+  delegate_to: localhost
+  become: false
+
+- name: "collect: bundle"
+  block:
+    - name: "collect: temporary directory on the target"
+      ansible.builtin.tempfile:
+        state: directory
+        path: "{{ lab_collector_tmp_parent }}"
+        prefix: lab-evidence.
+      register: _lab_ev_dir
+
+    - name: "collect: evidence collector"
+      ansible.builtin.script:
+        cmd: "{{ lab_collector }} --out {{ _lab_ev_dir.path }} {{ lab_collector_args }}{{ ' --allow-unavailable' if lab_test_mode | bool else '' }}"
+        executable: /usr/bin/python3
+      changed_when: false
+
+    - name: "collect: fetch the bundle and meta.json"
+      ansible.builtin.fetch:
+        src: "{{ _lab_ev_dir.path }}/{{ f }}"
+        dest: "{{ run_dir }}/{{ f }}"
+        flat: true
+      loop: [bundle.txt, meta.json]
+      loop_control:
+        loop_var: f
+  always:
+    - name: "collect: remove the temporary directory"
+      ansible.builtin.file:
+        path: "{{ _lab_ev_dir.path }}"
+        state: absent
+      when: _lab_ev_dir is defined and _lab_ev_dir.path is defined
+
+- name: "collect: sha256 of the fetched bundle and of the collector in the repo"
+  ansible.builtin.stat:
+    path: "{{ p }}"
+    checksum_algorithm: sha256
+  loop: ["{{ run_dir }}/bundle.txt", "{{ lab_collector }}"]
+  loop_control:
+    loop_var: p
+  register: _lab_ev_sums
+  delegate_to: localhost
+  become: false
+
+- name: "collect: the bundle arrived intact, from the collector in the repo"
+  ansible.builtin.assert:
+    that:
+      - _lab_ev_sums.results[0].stat.checksum == _lab_ev_meta.bundle_sha256
+      - _lab_ev_sums.results[1].stat.checksum == _lab_ev_meta.collector_sha256
+    fail_msg: "bundle.txt or the collector does not match meta.json - the bundle is not usable"
+    success_msg: "bundle sha256 {{ _lab_ev_meta.bundle_sha256[:16] }}, ~{{ _lab_ev_meta.est_tokens_total }} tok"
+  vars:
+    _lab_ev_meta: "{{ lookup('ansible.builtin.file', run_dir ~ '/meta.json') | from_json }}"
+  delegate_to: localhost
+  become: false

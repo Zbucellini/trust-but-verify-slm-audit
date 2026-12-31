@@ -1,0 +1,3 @@
+Qwen3.5-4B Qwen/Qwen3.5-4B 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a 2026-11-12T23:18:18+02:00
+gemma-4-E4B-it google/gemma-4-E4B-it 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c 2026-11-13T09:30:56+02:00
+Llama-3.2-3B-Instruct meta-llama/Llama-3.2-3B-Instruct 0cb88a4f764b7a12671c53f0838cd831a0843b95 2026-11-13T20:28:33+02:00

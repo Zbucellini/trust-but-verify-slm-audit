@@ -1,0 +1,54 @@
+# Shard rule for the evidence bundle (harness spec §3), applied by harness/shard.py.
+# Part of the freeze (spec §9): its sha256 is recorded with every shard plan.
+# No entry refers to items. If the evidence check fails for an item, this general rule
+# changes (for example, one more class of sections is repeated); a boundary is never moved
+# for one item.
+version: 1
+status: >-
+  Agreed with the advisor 2026-11-25/26/27: the same shards for every model, boundaries
+  between sections, a section's size is the maximum of its token counts over the three
+  tokenizers, the short reference sections in every shard, each runtime view in the shard of
+  the configuration directory it shows, shards of ~5,400 evidence tokens (D-H6), an
+  automatic check that all the evidence of every item (dev and test) falls in one shard.
+
+# Evidence tokens per shard, without the instructions (~600) and the answer (<= 2048).
+# D-H6 (agreed 2026-11-27): ~5,400, the room left by max_input_tokens_per_request: 6144.
+evidence_cap_tokens: 5400
+
+# The tokenizer.json of each model, at the Hugging Face revision converted to GGUF
+# (artifacts/pi5-inference-20261117/hf-revisions.txt); sha256 as in src-<model>.sha256.
+tokenizers:
+  - model: Llama-3.2-3B-Instruct
+    repo: meta-llama/Llama-3.2-3B-Instruct
+    revision: 0cb88a4f764b7a12671c53f0838cd831a0843b95
+    # The official repository is gated; this ungated copy has the same commit.
+    # The sha256 below, recorded from the official download, decides.
+    fetch_from: fanherodev/Llama-3.2-3B-Instruct
+    sha256: 79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4
+  - model: Qwen3.5-4B
+    repo: Qwen/Qwen3.5-4B
+    revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+    sha256: 5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42
+  - model: gemma-4-E4B-it
+    repo: google/gemma-4-E4B-it
+    revision: 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+    sha256: 91d9cf86906f78e197021fda88214d448e5c120665d0243a8e776e046986c6bc
+
+# Short reference sections that point to files elsewhere in the bundle (agreed 2026-11-26).
+replicate_in_every_shard:
+  - cmd:ss-listen
+  - cmd:stat-unit-executables
+  - cmd:stat-sensitive-files
+  - cmd:writable-paths
+  - cmd:findmnt
+
+# A cmd: section that shows at run time the values of a configuration directory stays in
+# the shard of that directory (agreed 2026-11-27). The pairs are defined once, from the
+# collector recipe, subsystem by subsystem (table in spec §3), not from items:
+#   kernel parameters  file:/etc/sysctl.d          cmd:sysctl-a              (block below)
+#   systemd units      file:/etc/systemd/system    cmd:systemctl-unit-files  (block below)
+#   mounts             file:/etc/fstab             cmd:findmnt               (findmnt is in every shard)
+# No other cmd: section of collector 1.2.1 shows the values of a collected directory.
+keep_together:
+  - [file:/etc/sysctl.d, cmd:sysctl-a]
+  - [file:/etc/systemd/system, cmd:systemctl-unit-files]

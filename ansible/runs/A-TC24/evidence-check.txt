@@ -1,0 +1,6 @@
+ok   A-D03: /etc/sysctl.conf line 72
+ok   A-D03: cmd:sysctl-a line 18
+ok   A-I01: /etc/sudoers.d/50-labops line 1
+ok   A-I05: /etc/ssh/sshd_config.d/10-ops.conf line 1
+ok   A-I05: /etc/ssh/sshd_config line 13
+A-TC24: 3 item(s), 0 failure(s)

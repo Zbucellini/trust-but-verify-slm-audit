@@ -1,0 +1,12 @@
+d48ff372a6dd974fd92a43cd1bd02bc4e31cdb89c20e7bf9982118d49d98fbf9  build/bin/libggml-base.so.0.29.0
+c990a0c6b459b108228d9b90c7612f0654563418cd54d0a9c668cf0a800a8989  build/bin/libggml-cpu.so.0.29.0
+f516fe5448165076ca3be3758246d65b17b08bbbdd5f11655365ac8688612ba7  build/bin/libggml.so.0.29.0
+4e51fb059b13bcd56356e4cf48564a82e935c08fd0cbf679c09647d60b3a424a  build/bin/libllama-bench-impl.so
+dc9a62c8bc35167b824c66c01f3b15ab689012a01c2f2c30a46551c5253b75e1  build/bin/libllama-common.so.0.9.0
+1b165afb5f842e6ab4f8e495a962bd81b9471d9045b16f3d591f3a22b8d52fff  build/bin/libllama-quantize-impl.so
+42cc4ed1f7042847bafbe13e8008f503452ca0f40dd9141bb5656d160561ae94  build/bin/libllama-server-impl.so
+ed2036fc658848718390eb2ccaa236a263630164ce5fbcedcf86c16a16f1ab3e  build/bin/libllama.so.0.9.0
+847039e5d6c2ac12a631c1112ef449b2f758a2b593fa13c97f49865b720b790e  build/bin/libmtmd.so.0.9.0
+e1b823bb5b24ca964c60c0313ea77605132e84d44a84bd9f3cec300c887263ab  build/bin/llama-bench
+d36d759b3fcf7aac1e5d5cf37b556a335a02cbdc264a4f95b04a62d4de6c4166  build/bin/llama-quantize
+26e17d29366605f48682c0b1ba8503a0a1438090e77d99d4f8443474318d5ee2  build/bin/llama-server

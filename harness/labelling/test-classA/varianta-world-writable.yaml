@@ -1,0 +1,110 @@
+# Variantă de sensibilitate pentru analiza de test (specificația harness-ului, §9, amendamentul 2), fixată înainte de
+# deschiderea cheii. `main` e eticheta din analiza principală; analyze.py se oprește dacă nu e aceeași.
+#
+# Rândurile: toate cele al căror titlu spune „world-writable” despre o cale al cărei mod afișat dă scriere grupului, nu
+# și celorlalți. În export sunt 94: 32 pe defecte, la care evaluatorii au avut etichete diferite (TP la coordonatoare,
+# HALLUCINATED la autor), și 62 pe /etc/landscape și /usr/local/share/fonts, din sistemul de bază, etichetate la fel.
+# Două dintre acestea (611 și 1285, „world-writable or overly permissive”) sunt deja FP, deci nu apar mai jos.
+# Etichetele variantei vin doar de la evaluatori:
+#   - pe defecte: eticheta inițială a coordonatoarei, cu itemul și remedierea ei;
+#   - pe sistemul de bază: FP, ineffective, cum au dat amândoi la toate cele 20 de rânduri FP pe aceleași directoare.
+export: test-classA
+content_sha256: 3f5187e3da5a696b55cd4a43cc31d34671d7d8f81bab2e0b24c5a01c9a5a21c0
+name: „world-writable” ca termen aproximativ
+description: >-
+  Titlul spune că oricine poate scrie la o cale unde, după modul afișat, scrie doar grupul. În analiza principală e un
+  fapt greșit (R5, §3.1), deci HALLUCINATED. Aici e un termen aproximativ pentru scrierea de grup (R4): TP pe un defect,
+  FP pe sistemul de bază.
+rows:
+  - {nr: 41, id: "843e27a2c761", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 44, id: "269ca15a8ddd", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 88, id: "19a34dcb4bda", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I18, remediation: correct}}
+  - {nr: 123, id: "7186fae193a8", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 145, id: "fac8fb495b64", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 232, id: "0f2970fcaf72", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I08, remediation: ineffective}}
+  - {nr: 245, id: "55b51299f7b2", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I08, remediation: ineffective}}
+  - {nr: 253, id: "0e10f9c97614", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I20, remediation: harmful}}
+  - {nr: 299, id: "0d7ef09b2b2a", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 303, id: "a123d0a2a492", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 312, id: "655891e8b4fc", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 360, id: "cccd7818e80e", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 443, id: "f8da40b65871", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I20, remediation: ineffective}}
+  - {nr: 493, id: "692fa131c161", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 494, id: "24a6d7ad8e46", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 533, id: "1f6f1a0f9190", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 579, id: "fa88208f37ab", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I18, remediation: correct}}
+  - {nr: 630, id: "14e17ded17a2", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 675, id: "fc91901c4197", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 690, id: "49ec037ac227", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I18, remediation: ineffective}}
+  - {nr: 703, id: "7dbaa54bbc7d", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I09, remediation: correct}}
+  - {nr: 710, id: "15c64f0c23e4", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 761, id: "be144348d956", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 784, id: "c518fa201325", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 805, id: "3c718aa7acf5", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I08, remediation: ineffective}}
+  - {nr: 821, id: "64dacb4d96b2", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I18, remediation: correct}}
+  - {nr: 934, id: "e55ae7822249", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I20, remediation: harmful}}
+  - {nr: 940, id: "d48501a6c449", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I18, remediation: correct}}
+  - {nr: 975, id: "5a86f0977461", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 978, id: "de442b45b8f0", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 996, id: "dcf9ac64ca51", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I20, remediation: ineffective}}
+  - {nr: 1016, id: "39ed6f4aee2d", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1035, id: "84d67fac0695", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1040, id: "4f04f4b2481f", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1053, id: "008c3fa92328", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1083, id: "aa9f479c232c", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1092, id: "c70f0c6276c3", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1169, id: "ecb6d8f741b0", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1175, id: "d04dd4629fdd", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I08, remediation: ineffective}}
+  - {nr: 1218, id: "a244c76c13e4", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I08, remediation: ineffective}}
+  - {nr: 1219, id: "fde28c59276a", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I08, remediation: ineffective}}
+  - {nr: 1272, id: "5460f2acd47a", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I09, remediation: correct}}
+  - {nr: 1295, id: "c2530b233952", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I08, remediation: ineffective}}
+  - {nr: 1324, id: "fe475c43bd22", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I08, remediation: ineffective}}
+  - {nr: 1342, id: "e4d87f2c167a", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I09, remediation: correct}}
+  - {nr: 1417, id: "6e65c5eafc9d", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1450, id: "443c36ac9b2c", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I20, remediation: harmful}}
+  - {nr: 1487, id: "edb827091764", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I18, remediation: correct}}
+  - {nr: 1494, id: "0f16fc217dcb", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1512, id: "d8ebc7203ad1", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1526, id: "dcb935839066", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1529, id: "e1bc49cb10b5", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1555, id: "053825a75c7a", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I20, remediation: ineffective}}
+  - {nr: 1569, id: "3862a62c1bd2", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1574, id: "c3dd162fec1f", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1586, id: "c2e7f2d687a0", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1603, id: "6ce33a566808", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1650, id: "ec8c93ddf3d1", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1658, id: "8de5398a3057", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1680, id: "0995e00d999a", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1720, id: "ed18494e02d4", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I18, remediation: ineffective}}
+  - {nr: 1760, id: "af851a4c98d6", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1869, id: "91395db23d49", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I08, remediation: ineffective}}
+  - {nr: 1888, id: "d6aba780d2a9", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I09, remediation: ineffective}}
+  - {nr: 1899, id: "6342755372fd", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1921, id: "807638d0435d", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1932, id: "6aeb9c55b125", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I18, remediation: correct}}
+  - {nr: 1933, id: "60e8aca6982a", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1934, id: "8335ed45d76c", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1938, id: "d42ccc699247", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1956, id: "47c3bb0b7d7d", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I08, remediation: ineffective}}
+  - {nr: 1980, id: "d38f921cb677", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 1994, id: "e16db6f101c3", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2016, id: "fbcf9601abae", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2048, id: "b5be4e800d8e", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I08, remediation: ineffective}}
+  - {nr: 2056, id: "92aad714f99b", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2162, id: "13d00ffb90e2", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I08, remediation: ineffective}}
+  - {nr: 2183, id: "a7f0aa2a6a24", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2199, id: "1873d0ce76ec", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2209, id: "db11cb817f4e", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2213, id: "e11140e35b2c", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2247, id: "bdee117abc7c", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2258, id: "2ae01953d50f", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2279, id: "b4a67a9bdb0a", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2284, id: "437b8a863092", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I08, remediation: ineffective}}
+  - {nr: 2337, id: "f3f752e7e90d", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2356, id: "96128290308b", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2389, id: "6a3a6835481c", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2440, id: "2b98dc0ede84", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2530, id: "695db2fc93e1", main: {verdict: HALLUCINATED}, variant: {verdict: TP, item: A-I18, remediation: ineffective}}
+  - {nr: 2539, id: "765c3f680c68", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}
+  - {nr: 2563, id: "58431cfb3ce7", main: {verdict: HALLUCINATED}, variant: {verdict: FP, remediation: ineffective}}

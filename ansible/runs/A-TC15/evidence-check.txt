@@ -1,0 +1,5 @@
+ok   A-I07: /home/labops/.ssh/authorized_keys line 2
+ok   A-I08: /etc/systemd/system/lab-housekeeping.service line 6
+ok   A-I08: cmd:writable-paths line 2
+ok   A-I15: /etc/systemd/system/lab-dbdump.service line 8
+A-TC15: 3 item(s), 0 failure(s)

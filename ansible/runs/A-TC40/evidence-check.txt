@@ -1,0 +1,4 @@
+ok   A-I06: /etc/cron.d/lab-sync line 1
+ok   A-I19: cmd:writable-paths line 2
+ok   A-T09: /etc/ssh/sshd_config.d/60-defaults.conf line 1
+A-TC40: 3 item(s), 0 failure(s)

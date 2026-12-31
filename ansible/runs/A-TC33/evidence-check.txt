@@ -1,0 +1,5 @@
+ok   A-D06: /etc/security/faillock.conf line 63
+ok   A-D07: /etc/sysctl.d/60-lab-kernel.conf line 1
+ok   A-D07: cmd:sysctl-a line 16
+ok   A-I14: cmd:getent-group line 14
+A-TC33: 3 item(s), 0 failure(s)

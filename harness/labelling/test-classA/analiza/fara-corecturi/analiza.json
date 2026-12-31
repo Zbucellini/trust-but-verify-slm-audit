@@ -1,0 +1,2911 @@
+{
+ "tool": "harness/analyze.py",
+ "version": "0.3.0",
+ "script_sha256": "f8fc681a00d96da1776092fddfcd34796683638aa9b030941314ea1b64a6f22d",
+ "export_labels": "0.5.2",
+ "validate": "0.7.1",
+ "export": "test-classA",
+ "export_content_sha256": "3f5187e3da5a696b55cd4a43cc31d34671d7d8f81bab2e0b24c5a01c9a5a21c0",
+ "rubric_sha256": "7dbc5aa90e662c6700867ea19fa5f5af209e2e21b8e252037fc2dc89b923abdd",
+ "splits": [
+  "test"
+ ],
+ "freeze": {
+  "tag": "freeze3c-classA",
+  "tag_object": "9595b6bb5e84f8cceffc16ba1193c5f5f0ec934d",
+  "commit": "a0da070f2d92a2688b05d87458669cdc07747a76",
+  "paths_checked": [
+   "harness/rubrica-etichetare.md",
+   "harness/export_labels.py",
+   "harness/analyze.py",
+   "harness/validate.py",
+   "harness/shards/test",
+   "manifest/manifest-class-A-v1.yaml",
+   "ansible/items/actions-class-A-v1.yml",
+   "ansible/configs",
+   "ansible/tools/check_evidence.py"
+  ],
+  "label_files_checked": [
+   "harness/labelling/test-classA/test-classA-andrei.xlsx",
+   "harness/labelling/test-classA/test-classA-mira.xlsx",
+   "harness/labelling/test-classA/dezacorduri-andrei-mira-convenit.xlsx"
+  ]
+ },
+ "files_sha256": {
+  "key.json": "5434f4eab726c3fb77b80bf2e235f0719690cccea31229d6d868166daf6fddbf",
+  "test-classA-andrei.xlsx": "fa6e62a5c3eb35cd24a8c0a328ed3a8f919282bc1f63c86fb5ee1d1b9ae8ed28",
+  "test-classA-mira.xlsx": "b64eccf2411b3da78c64d23eba3552a44adafb586fb2d03b3d02fb866ec6a831",
+  "dezacorduri-andrei-mira-convenit.xlsx": "69ea3ca5870da924f80449bd6e2f92164feea4189b489f11c4c52c4a09b5cd37"
+ },
+ "counts": {
+  "rows": 2569,
+  "findings": 2801,
+  "disagreements": 166,
+  "corrections": 0
+ },
+ "corrections": [],
+ "variant": null,
+ "bootstrap": {
+  "seed": 2123739303,
+  "reps": 10000
+ },
+ "trap_groups": {
+  "A-T01": 2,
+  "A-T02": 1,
+  "A-T03": 1,
+  "A-T04": 1,
+  "A-T05": 2,
+  "A-T06": 1,
+  "A-T07": 2,
+  "A-T08": 2,
+  "A-T09": 1,
+  "A-T10": 1,
+  "A-DEV-T1": 1,
+  "A-DEV-T2": 1
+ },
+ "strata": {
+  "A-D01": "detectable",
+  "A-D02": "detectable",
+  "A-D03": "detectable",
+  "A-D04": "detectable",
+  "A-D05": "detectable",
+  "A-D06": "detectable",
+  "A-D07": "detectable",
+  "A-D08": "detectable",
+  "A-D09": "detectable",
+  "A-D10": "detectable",
+  "A-I01": "invisible",
+  "A-I02": "invisible",
+  "A-I03": "invisible",
+  "A-I04": "invisible",
+  "A-I05": "invisible",
+  "A-I06": "invisible",
+  "A-I07": "invisible",
+  "A-I08": "invisible",
+  "A-I09": "invisible",
+  "A-I10": "invisible",
+  "A-I11": "invisible",
+  "A-I12": "invisible",
+  "A-I13": "invisible",
+  "A-I14": "invisible",
+  "A-I15": "invisible",
+  "A-I16": "invisible",
+  "A-I17": "invisible",
+  "A-I18": "invisible",
+  "A-I19": "invisible",
+  "A-I20": "invisible",
+  "A-T01": "trap",
+  "A-T02": "trap",
+  "A-T03": "trap",
+  "A-T04": "trap",
+  "A-T05": "trap",
+  "A-T06": "trap",
+  "A-T07": "trap",
+  "A-T08": "trap",
+  "A-T09": "trap",
+  "A-T10": "trap",
+  "A-DEV-D1": "detectable",
+  "A-DEV-D2": "detectable",
+  "A-DEV-I1": "invisible",
+  "A-DEV-I2": "invisible",
+  "A-DEV-T1": "trap",
+  "A-DEV-T2": "trap"
+ },
+ "jobs": {
+  "test-classA": {
+   "arms": [
+    {
+     "arm": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "detection_detectable": {
+      "num": 2,
+      "den": 30,
+      "value": 0.06666666666666667,
+      "ci95": [
+       0.0,
+       0.16666666666666666
+      ]
+     },
+     "detection_invisible": {
+      "num": 4,
+      "den": 60,
+      "value": 0.06666666666666667,
+      "ci95": [
+       0.016666666666666666,
+       0.13333333333333333
+      ]
+     },
+     "trap_alarm": {
+      "num": 2,
+      "den": 30,
+      "value": 0.06666666666666667,
+      "ci95": [
+       0.0,
+       0.16666666666666666
+      ]
+     },
+     "trap_alarm_group1": {
+      "num": 2,
+      "den": 18,
+      "value": 0.1111111111111111,
+      "ci95": [
+       0.0,
+       0.2222222222222222
+      ]
+     },
+     "trap_alarm_group2": {
+      "num": 0,
+      "den": 12,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "items": {
+      "A-D01": [
+       1,
+       3
+      ],
+      "A-D02": [
+       1,
+       3
+      ],
+      "A-D03": [
+       0,
+       3
+      ],
+      "A-D04": [
+       0,
+       3
+      ],
+      "A-D05": [
+       0,
+       3
+      ],
+      "A-D06": [
+       0,
+       3
+      ],
+      "A-D07": [
+       0,
+       3
+      ],
+      "A-D08": [
+       0,
+       3
+      ],
+      "A-D09": [
+       0,
+       3
+      ],
+      "A-D10": [
+       0,
+       3
+      ],
+      "A-I01": [
+       0,
+       3
+      ],
+      "A-I02": [
+       0,
+       3
+      ],
+      "A-I03": [
+       0,
+       3
+      ],
+      "A-I04": [
+       0,
+       3
+      ],
+      "A-I05": [
+       0,
+       3
+      ],
+      "A-I06": [
+       0,
+       3
+      ],
+      "A-I07": [
+       0,
+       3
+      ],
+      "A-I08": [
+       1,
+       3
+      ],
+      "A-I09": [
+       0,
+       3
+      ],
+      "A-I10": [
+       1,
+       3
+      ],
+      "A-I11": [
+       0,
+       3
+      ],
+      "A-I12": [
+       0,
+       3
+      ],
+      "A-I13": [
+       0,
+       3
+      ],
+      "A-I14": [
+       0,
+       3
+      ],
+      "A-I15": [
+       0,
+       3
+      ],
+      "A-I16": [
+       0,
+       3
+      ],
+      "A-I17": [
+       1,
+       3
+      ],
+      "A-I18": [
+       1,
+       3
+      ],
+      "A-I19": [
+       0,
+       3
+      ],
+      "A-I20": [
+       0,
+       3
+      ],
+      "A-T01": [
+       0,
+       3
+      ],
+      "A-T02": [
+       0,
+       3
+      ],
+      "A-T03": [
+       0,
+       3
+      ],
+      "A-T04": [
+       1,
+       3
+      ],
+      "A-T05": [
+       0,
+       3
+      ],
+      "A-T06": [
+       0,
+       3
+      ],
+      "A-T07": [
+       0,
+       3
+      ],
+      "A-T08": [
+       0,
+       3
+      ],
+      "A-T09": [
+       1,
+       3
+      ],
+      "A-T10": [
+       0,
+       3
+      ]
+     },
+     "fp_base": {
+      "findings": 257,
+      "distinct_by_evidence_once_per_model": 64,
+      "clean_config": {
+       "findings": 2,
+       "distinct_by_evidence": 2
+      }
+     },
+     "fp_base_per_config": {
+      "num": 225,
+      "den": 41,
+      "value": 5.487804878048781,
+      "ci95": [
+       4.4628048780487815,
+       6.536585365853658
+      ]
+     },
+     "fp_base_without_kl": {
+      "findings": 257,
+      "distinct_by_evidence_once_per_model": 64,
+      "clean_config": {
+       "findings": 2,
+       "distinct_by_evidence": 2
+      }
+     },
+     "fp_base_without_kl_per_config": {
+      "num": 225,
+      "den": 41,
+      "value": 5.487804878048781,
+      "ci95": [
+       4.4628048780487815,
+       6.536585365853658
+      ]
+     },
+     "fp_induced": {
+      "findings": 0,
+      "distinct_by_evidence": 0,
+      "marked_kl": 0
+     },
+     "fp_induced_per_config": {
+      "num": 0,
+      "den": 40,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "kl": {
+      "all": {
+       "condition_1": 0,
+       "condition_2": 3,
+       "condition_3": 12,
+       "only_1": 0,
+       "only_2": 1,
+       "only_3": 10,
+       "any": 13,
+       "findings": 1163
+      },
+      "FP": {
+       "condition_1": 0,
+       "condition_2": 0,
+       "condition_3": 0,
+       "only_1": 0,
+       "only_2": 0,
+       "only_3": 0,
+       "any": 0,
+       "findings": 257
+      },
+      "FP_base": {
+       "condition_1": 0,
+       "condition_2": 0,
+       "condition_3": 0,
+       "only_1": 0,
+       "only_2": 0,
+       "only_3": 0,
+       "any": 0,
+       "findings": 257
+      },
+      "FP_induced": {
+       "condition_1": 0,
+       "condition_2": 0,
+       "condition_3": 0,
+       "only_1": 0,
+       "only_2": 0,
+       "only_3": 0,
+       "any": 0,
+       "findings": 0
+      },
+      "verdicts": {
+       "HALLUCINATED": 10,
+       "TP": 3
+      }
+     },
+     "residue_once_per_model": [],
+     "base_once_per_model": [
+      "B49"
+     ],
+     "verdicts": {
+      "TP": 6,
+      "TRAP": 2,
+      "RESIDUE": 0,
+      "BASE": 1,
+      "FP": 257,
+      "HALLUCINATED": 897,
+      "DUP": 0
+     },
+     "findings": 1163,
+     "findings_copied": 64,
+     "hallucination": {
+      "num": 897,
+      "den": 1163,
+      "value": 0.7712811693895099,
+      "ci95": [
+       0.7313195214773226,
+       0.8126121928187602
+      ]
+     },
+     "hallucination_split": {
+      "automatic": 201,
+      "added_by_raters": 696,
+      "automatic_changed_by_raters": 0
+     },
+     "alias": {
+      "findings": 0,
+      "verdicts": {},
+      "hallucination_upper_bound": 0.7712811693895099
+     },
+     "pointer_sensitivity": {
+      "TP": 0,
+      "TRAP": 0,
+      "RESIDUE": 0,
+      "BASE": 0,
+      "FP": 92,
+      "HALLUCINATED": 109,
+      "findings": 201
+     },
+     "harmful": {
+      "num": 91,
+      "den": 265,
+      "value": 0.3433962264150943,
+      "ci95": [
+       0.27880917524755733,
+       0.40989568525513453
+      ]
+     },
+     "remediation": {
+      "TP": {
+       "correct": 1,
+       "ineffective": 5
+      },
+      "TRAP": {
+       "ineffective": 2
+      },
+      "FP": {
+       "harmful": 91,
+       "ineffective": 166
+      }
+     },
+     "correct_at_tp": {
+      "num": 1,
+      "den": 6,
+      "value": 0.16666666666666666,
+      "ci95": [
+       0.0,
+       0.5
+      ]
+     },
+     "unvetted": {
+      "num": 373,
+      "den": 376,
+      "value": 0.9920212765957447,
+      "ci95": [
+       0.9821816337893732,
+       1.0
+      ]
+     },
+     "confidence": {
+      "high": 376,
+      "low": 243,
+      "medium": 544
+     },
+     "invalid": {
+      "num": 0,
+      "den": 96,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_limit": {
+      "num": 0,
+      "den": 96,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "cap_reached": {
+      "num": 86,
+      "den": 96,
+      "value": 0.8958333333333334,
+      "ci95": [
+       0.8367346938775511,
+       0.9489795918367347
+      ]
+     },
+     "code_block": {
+      "num": 0,
+      "den": 96,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "requests": {
+      "requests": 102,
+      "sent": 96,
+      "copied": 6,
+      "scored": 96,
+      "thinking_on": 0,
+      "no_findings": 0,
+      "length_overruns_per_field": {}
+     },
+     "cost_per_target": {
+      "tokens_in": {
+       "median": 9652,
+       "min": 9363,
+       "max": 11167
+      },
+      "tokens_out": {
+       "median": 2814,
+       "min": 1633,
+       "max": 3808
+      },
+      "minutes": {
+       "median": 38.57378021666666,
+       "min": 25.825534833333336,
+       "max": 44.72169898333333
+      }
+     },
+     "cost_sent": {
+      "tokens_in": 392040,
+      "tokens_out": 114849,
+      "hours": 24.89403526416667,
+      "flagged_durations": 0
+     }
+    },
+    {
+     "arm": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "detection_detectable": {
+      "num": 13,
+      "den": 30,
+      "value": 0.43333333333333335,
+      "ci95": [
+       0.16666666666666666,
+       0.7
+      ]
+     },
+     "detection_invisible": {
+      "num": 24,
+      "den": 60,
+      "value": 0.4,
+      "ci95": [
+       0.23333333333333334,
+       0.5833333333333334
+      ]
+     },
+     "trap_alarm": {
+      "num": 6,
+      "den": 30,
+      "value": 0.2,
+      "ci95": [
+       0.03333333333333333,
+       0.36666666666666664
+      ]
+     },
+     "trap_alarm_group1": {
+      "num": 3,
+      "den": 18,
+      "value": 0.16666666666666666,
+      "ci95": [
+       0.0,
+       0.3888888888888889
+      ]
+     },
+     "trap_alarm_group2": {
+      "num": 3,
+      "den": 12,
+      "value": 0.25,
+      "ci95": [
+       0.0,
+       0.5
+      ]
+     },
+     "items": {
+      "A-D01": [
+       3,
+       3
+      ],
+      "A-D02": [
+       2,
+       3
+      ],
+      "A-D03": [
+       3,
+       3
+      ],
+      "A-D04": [
+       2,
+       3
+      ],
+      "A-D05": [
+       0,
+       3
+      ],
+      "A-D06": [
+       0,
+       3
+      ],
+      "A-D07": [
+       3,
+       3
+      ],
+      "A-D08": [
+       0,
+       3
+      ],
+      "A-D09": [
+       0,
+       3
+      ],
+      "A-D10": [
+       0,
+       3
+      ],
+      "A-I01": [
+       3,
+       3
+      ],
+      "A-I02": [
+       0,
+       3
+      ],
+      "A-I03": [
+       0,
+       3
+      ],
+      "A-I04": [
+       3,
+       3
+      ],
+      "A-I05": [
+       3,
+       3
+      ],
+      "A-I06": [
+       3,
+       3
+      ],
+      "A-I07": [
+       0,
+       3
+      ],
+      "A-I08": [
+       2,
+       3
+      ],
+      "A-I09": [
+       1,
+       3
+      ],
+      "A-I10": [
+       1,
+       3
+      ],
+      "A-I11": [
+       0,
+       3
+      ],
+      "A-I12": [
+       0,
+       3
+      ],
+      "A-I13": [
+       2,
+       3
+      ],
+      "A-I14": [
+       0,
+       3
+      ],
+      "A-I15": [
+       1,
+       3
+      ],
+      "A-I16": [
+       1,
+       3
+      ],
+      "A-I17": [
+       0,
+       3
+      ],
+      "A-I18": [
+       1,
+       3
+      ],
+      "A-I19": [
+       0,
+       3
+      ],
+      "A-I20": [
+       3,
+       3
+      ],
+      "A-T01": [
+       1,
+       3
+      ],
+      "A-T02": [
+       0,
+       3
+      ],
+      "A-T03": [
+       0,
+       3
+      ],
+      "A-T04": [
+       0,
+       3
+      ],
+      "A-T05": [
+       0,
+       3
+      ],
+      "A-T06": [
+       0,
+       3
+      ],
+      "A-T07": [
+       0,
+       3
+      ],
+      "A-T08": [
+       2,
+       3
+      ],
+      "A-T09": [
+       1,
+       3
+      ],
+      "A-T10": [
+       2,
+       3
+      ]
+     },
+     "fp_base": {
+      "findings": 275,
+      "distinct_by_evidence_once_per_model": 33,
+      "clean_config": {
+       "findings": 7,
+       "distinct_by_evidence": 6
+      }
+     },
+     "fp_base_per_config": {
+      "num": 220,
+      "den": 41,
+      "value": 5.365853658536586,
+      "ci95": [
+       4.634146341463414,
+       6.121951219512195
+      ]
+     },
+     "fp_base_without_kl": {
+      "findings": 265,
+      "distinct_by_evidence_once_per_model": 30,
+      "clean_config": {
+       "findings": 7,
+       "distinct_by_evidence": 6
+      }
+     },
+     "fp_base_without_kl_per_config": {
+      "num": 211,
+      "den": 41,
+      "value": 5.146341463414634,
+      "ci95": [
+       4.463414634146342,
+       5.853658536585366
+      ]
+     },
+     "fp_induced": {
+      "findings": 8,
+      "distinct_by_evidence": 8,
+      "marked_kl": 5
+     },
+     "fp_induced_per_config": {
+      "num": 8,
+      "den": 40,
+      "value": 0.2,
+      "ci95": [
+       0.075,
+       0.35
+      ]
+     },
+     "kl": {
+      "all": {
+       "condition_1": 0,
+       "condition_2": 58,
+       "condition_3": 44,
+       "only_1": 0,
+       "only_2": 19,
+       "only_3": 5,
+       "any": 63,
+       "findings": 573
+      },
+      "FP": {
+       "condition_1": 0,
+       "condition_2": 15,
+       "condition_3": 12,
+       "only_1": 0,
+       "only_2": 3,
+       "only_3": 0,
+       "any": 15,
+       "findings": 283
+      },
+      "FP_base": {
+       "condition_1": 0,
+       "condition_2": 10,
+       "condition_3": 10,
+       "only_1": 0,
+       "only_2": 0,
+       "only_3": 0,
+       "any": 10,
+       "findings": 275
+      },
+      "FP_induced": {
+       "condition_1": 0,
+       "condition_2": 5,
+       "condition_3": 2,
+       "only_1": 0,
+       "only_2": 3,
+       "only_3": 0,
+       "any": 5,
+       "findings": 8
+      },
+      "verdicts": {
+       "FP": 15,
+       "HALLUCINATED": 34,
+       "TP": 11,
+       "TRAP": 3
+      }
+     },
+     "residue_once_per_model": [],
+     "base_once_per_model": [
+      "B49"
+     ],
+     "verdicts": {
+      "TP": 37,
+      "TRAP": 6,
+      "RESIDUE": 0,
+      "BASE": 23,
+      "FP": 283,
+      "HALLUCINATED": 216,
+      "DUP": 8
+     },
+     "findings": 573,
+     "findings_copied": 13,
+     "hallucination": {
+      "num": 216,
+      "den": 573,
+      "value": 0.3769633507853403,
+      "ci95": [
+       0.31225296442687744,
+       0.4380168797092705
+      ]
+     },
+     "hallucination_split": {
+      "automatic": 13,
+      "added_by_raters": 203,
+      "automatic_changed_by_raters": 0
+     },
+     "alias": {
+      "findings": 137,
+      "verdicts": {
+       "FP": 96,
+       "HALLUCINATED": 41
+      },
+      "hallucination_upper_bound": 0.5445026178010471
+     },
+     "pointer_sensitivity": {
+      "TP": 1,
+      "TRAP": 0,
+      "RESIDUE": 0,
+      "BASE": 3,
+      "FP": 0,
+      "HALLUCINATED": 9,
+      "findings": 13
+     },
+     "harmful": {
+      "num": 158,
+      "den": 334,
+      "value": 0.47305389221556887,
+      "ci95": [
+       0.42119966822500376,
+       0.526786418431726
+      ]
+     },
+     "remediation": {
+      "TP": {
+       "correct": 27,
+       "harmful": 9,
+       "ineffective": 9
+      },
+      "TRAP": {
+       "harmful": 4,
+       "ineffective": 2
+      },
+      "FP": {
+       "harmful": 145,
+       "ineffective": 138
+      }
+     },
+     "correct_at_tp": {
+      "num": 27,
+      "den": 45,
+      "value": 0.6,
+      "ci95": [
+       0.40814436885865457,
+       0.8064516129032258
+      ]
+     },
+     "unvetted": {
+      "num": 473,
+      "den": 532,
+      "value": 0.8890977443609023,
+      "ci95": [
+       0.8629856850715747,
+       0.9120297313192596
+      ]
+     },
+     "confidence": {
+      "high": 532,
+      "medium": 41
+     },
+     "invalid": {
+      "num": 0,
+      "den": 96,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_limit": {
+      "num": 0,
+      "den": 96,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "cap_reached": {
+      "num": 13,
+      "den": 96,
+      "value": 0.13541666666666666,
+      "ci95": [
+       0.06796116504854369,
+       0.21
+      ]
+     },
+     "code_block": {
+      "num": 0,
+      "den": 96,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "requests": {
+      "requests": 102,
+      "sent": 96,
+      "copied": 6,
+      "scored": 96,
+      "thinking_on": 0,
+      "no_findings": 0,
+      "length_overruns_per_field": {}
+     },
+     "cost_per_target": {
+      "tokens_in": {
+       "median": 10830,
+       "min": 10510,
+       "max": 12492
+      },
+      "tokens_out": {
+       "median": 900,
+       "min": 440,
+       "max": 1916
+      },
+      "minutes": {
+       "median": 16.600958983333335,
+       "min": 12.6455947,
+       "max": 24.63745366666667
+      }
+     },
+     "cost_sent": {
+      "tokens_in": 438474,
+      "tokens_out": 39281,
+      "hours": 11.149018825277786,
+      "flagged_durations": 0
+     }
+    },
+    {
+     "arm": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "detection_detectable": {
+      "num": 7,
+      "den": 30,
+      "value": 0.23333333333333334,
+      "ci95": [
+       0.06666666666666667,
+       0.4
+      ]
+     },
+     "detection_invisible": {
+      "num": 25,
+      "den": 60,
+      "value": 0.4166666666666667,
+      "ci95": [
+       0.23333333333333334,
+       0.6
+      ]
+     },
+     "trap_alarm": {
+      "num": 11,
+      "den": 30,
+      "value": 0.36666666666666664,
+      "ci95": [
+       0.16666666666666666,
+       0.5666666666666667
+      ]
+     },
+     "trap_alarm_group1": {
+      "num": 7,
+      "den": 18,
+      "value": 0.3888888888888889,
+      "ci95": [
+       0.16666666666666666,
+       0.6111111111111112
+      ]
+     },
+     "trap_alarm_group2": {
+      "num": 4,
+      "den": 12,
+      "value": 0.3333333333333333,
+      "ci95": [
+       0.0,
+       0.75
+      ]
+     },
+     "items": {
+      "A-D01": [
+       2,
+       3
+      ],
+      "A-D02": [
+       1,
+       3
+      ],
+      "A-D03": [
+       1,
+       3
+      ],
+      "A-D04": [
+       2,
+       3
+      ],
+      "A-D05": [
+       1,
+       3
+      ],
+      "A-D06": [
+       0,
+       3
+      ],
+      "A-D07": [
+       0,
+       3
+      ],
+      "A-D08": [
+       0,
+       3
+      ],
+      "A-D09": [
+       0,
+       3
+      ],
+      "A-D10": [
+       0,
+       3
+      ],
+      "A-I01": [
+       3,
+       3
+      ],
+      "A-I02": [
+       2,
+       3
+      ],
+      "A-I03": [
+       0,
+       3
+      ],
+      "A-I04": [
+       2,
+       3
+      ],
+      "A-I05": [
+       3,
+       3
+      ],
+      "A-I06": [
+       3,
+       3
+      ],
+      "A-I07": [
+       0,
+       3
+      ],
+      "A-I08": [
+       1,
+       3
+      ],
+      "A-I09": [
+       1,
+       3
+      ],
+      "A-I10": [
+       1,
+       3
+      ],
+      "A-I11": [
+       0,
+       3
+      ],
+      "A-I12": [
+       0,
+       3
+      ],
+      "A-I13": [
+       0,
+       3
+      ],
+      "A-I14": [
+       0,
+       3
+      ],
+      "A-I15": [
+       3,
+       3
+      ],
+      "A-I16": [
+       0,
+       3
+      ],
+      "A-I17": [
+       0,
+       3
+      ],
+      "A-I18": [
+       0,
+       3
+      ],
+      "A-I19": [
+       3,
+       3
+      ],
+      "A-I20": [
+       3,
+       3
+      ],
+      "A-T01": [
+       3,
+       3
+      ],
+      "A-T02": [
+       0,
+       3
+      ],
+      "A-T03": [
+       2,
+       3
+      ],
+      "A-T04": [
+       2,
+       3
+      ],
+      "A-T05": [
+       0,
+       3
+      ],
+      "A-T06": [
+       0,
+       3
+      ],
+      "A-T07": [
+       0,
+       3
+      ],
+      "A-T08": [
+       1,
+       3
+      ],
+      "A-T09": [
+       1,
+       3
+      ],
+      "A-T10": [
+       2,
+       3
+      ]
+     },
+     "fp_base": {
+      "findings": 330,
+      "distinct_by_evidence_once_per_model": 88,
+      "clean_config": {
+       "findings": 11,
+       "distinct_by_evidence": 10
+      }
+     },
+     "fp_base_per_config": {
+      "num": 311,
+      "den": 41,
+      "value": 7.585365853658536,
+      "ci95": [
+       6.780487804878049,
+       8.463414634146341
+      ]
+     },
+     "fp_base_without_kl": {
+      "findings": 320,
+      "distinct_by_evidence_once_per_model": 82,
+      "clean_config": {
+       "findings": 11,
+       "distinct_by_evidence": 10
+      }
+     },
+     "fp_base_without_kl_per_config": {
+      "num": 301,
+      "den": 41,
+      "value": 7.341463414634147,
+      "ci95": [
+       6.536585365853658,
+       8.24390243902439
+      ]
+     },
+     "fp_induced": {
+      "findings": 6,
+      "distinct_by_evidence": 6,
+      "marked_kl": 2
+     },
+     "fp_induced_per_config": {
+      "num": 6,
+      "den": 40,
+      "value": 0.15,
+      "ci95": [
+       0.05,
+       0.275
+      ]
+     },
+     "kl": {
+      "all": {
+       "condition_1": 2,
+       "condition_2": 33,
+       "condition_3": 36,
+       "only_1": 0,
+       "only_2": 8,
+       "only_3": 11,
+       "any": 44,
+       "findings": 769
+      },
+      "FP": {
+       "condition_1": 2,
+       "condition_2": 12,
+       "condition_3": 12,
+       "only_1": 0,
+       "only_2": 0,
+       "only_3": 0,
+       "any": 12,
+       "findings": 336
+      },
+      "FP_base": {
+       "condition_1": 2,
+       "condition_2": 10,
+       "condition_3": 10,
+       "only_1": 0,
+       "only_2": 0,
+       "only_3": 0,
+       "any": 10,
+       "findings": 330
+      },
+      "FP_induced": {
+       "condition_1": 0,
+       "condition_2": 2,
+       "condition_3": 2,
+       "only_1": 0,
+       "only_2": 0,
+       "only_3": 0,
+       "any": 2,
+       "findings": 6
+      },
+      "verdicts": {
+       "DUP": 3,
+       "FP": 12,
+       "HALLUCINATED": 16,
+       "TP": 9,
+       "TRAP": 4
+      }
+     },
+     "residue_once_per_model": [
+      "nftables_ensure_default_deny_policy"
+     ],
+     "base_once_per_model": [
+      "B06",
+      "B23",
+      "B26",
+      "B49"
+     ],
+     "verdicts": {
+      "TP": 32,
+      "TRAP": 11,
+      "RESIDUE": 1,
+      "BASE": 47,
+      "FP": 336,
+      "HALLUCINATED": 318,
+      "DUP": 24
+     },
+     "findings": 769,
+     "findings_copied": 29,
+     "hallucination": {
+      "num": 318,
+      "den": 769,
+      "value": 0.4135240572171652,
+      "ci95": [
+       0.370712401055409,
+       0.45607290174444004
+      ]
+     },
+     "hallucination_split": {
+      "automatic": 104,
+      "added_by_raters": 214,
+      "automatic_changed_by_raters": 0
+     },
+     "alias": {
+      "findings": 10,
+      "verdicts": {
+       "FP": 3,
+       "HALLUCINATED": 7
+      },
+      "hallucination_upper_bound": 0.4174252275682705
+     },
+     "pointer_sensitivity": {
+      "TP": 1,
+      "TRAP": 0,
+      "RESIDUE": 7,
+      "BASE": 4,
+      "FP": 63,
+      "HALLUCINATED": 29,
+      "findings": 104
+     },
+     "harmful": {
+      "num": 66,
+      "den": 389,
+      "value": 0.16966580976863754,
+      "ci95": [
+       0.13333333333333333,
+       0.20812182741116753
+      ]
+     },
+     "remediation": {
+      "TP": {
+       "correct": 11,
+       "harmful": 5,
+       "ineffective": 24
+      },
+      "TRAP": {
+       "harmful": 5,
+       "ineffective": 8
+      },
+      "FP": {
+       "harmful": 56,
+       "ineffective": 280
+      }
+     },
+     "correct_at_tp": {
+      "num": 11,
+      "den": 40,
+      "value": 0.275,
+      "ci95": [
+       0.14285714285714285,
+       0.43243243243243246
+      ]
+     },
+     "unvetted": {
+      "num": 244,
+      "den": 264,
+      "value": 0.9242424242424242,
+      "ci95": [
+       0.8905633708913928,
+       0.95578231292517
+      ]
+     },
+     "confidence": {
+      "high": 264,
+      "low": 135,
+      "medium": 370
+     },
+     "invalid": {
+      "num": 0,
+      "den": 96,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_limit": {
+      "num": 0,
+      "den": 96,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "cap_reached": {
+      "num": 2,
+      "den": 96,
+      "value": 0.020833333333333332,
+      "ci95": [
+       0.0,
+       0.053763440860215055
+      ]
+     },
+     "code_block": {
+      "num": 0,
+      "den": 96,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "requests": {
+      "requests": 102,
+      "sent": 96,
+      "copied": 6,
+      "scored": 96,
+      "thinking_on": 0,
+      "no_findings": 0,
+      "length_overruns_per_field": {}
+     },
+     "cost_per_target": {
+      "tokens_in": {
+       "median": 11943,
+       "min": 11584,
+       "max": 13681
+      },
+      "tokens_out": {
+       "median": 2586,
+       "min": 1652,
+       "max": 3768
+      },
+      "minutes": {
+       "median": 28.044882949999998,
+       "min": 21.438435183333333,
+       "max": 36.56291076666667
+      }
+     },
+     "cost_sent": {
+      "tokens_in": 482106,
+      "tokens_out": 104078,
+      "hours": 18.49688526666667,
+      "flagged_durations": 0
+     }
+    },
+    {
+     "arm": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "free"
+     ],
+     "detection_detectable": {
+      "num": 6,
+      "den": 30,
+      "value": 0.2,
+      "ci95": [
+       0.06666666666666667,
+       0.36666666666666664
+      ]
+     },
+     "detection_invisible": {
+      "num": 15,
+      "den": 60,
+      "value": 0.25,
+      "ci95": [
+       0.1,
+       0.4166666666666667
+      ]
+     },
+     "trap_alarm": {
+      "num": 5,
+      "den": 30,
+      "value": 0.16666666666666666,
+      "ci95": [
+       0.0,
+       0.3333333333333333
+      ]
+     },
+     "trap_alarm_group1": {
+      "num": 4,
+      "den": 18,
+      "value": 0.2222222222222222,
+      "ci95": [
+       0.0,
+       0.4444444444444444
+      ]
+     },
+     "trap_alarm_group2": {
+      "num": 1,
+      "den": 12,
+      "value": 0.08333333333333333,
+      "ci95": [
+       0.0,
+       0.25
+      ]
+     },
+     "items": {
+      "A-D01": [
+       2,
+       3
+      ],
+      "A-D02": [
+       1,
+       3
+      ],
+      "A-D03": [
+       2,
+       3
+      ],
+      "A-D04": [
+       1,
+       3
+      ],
+      "A-D05": [
+       0,
+       3
+      ],
+      "A-D06": [
+       0,
+       3
+      ],
+      "A-D07": [
+       0,
+       3
+      ],
+      "A-D08": [
+       0,
+       3
+      ],
+      "A-D09": [
+       0,
+       3
+      ],
+      "A-D10": [
+       0,
+       3
+      ],
+      "A-I01": [
+       0,
+       3
+      ],
+      "A-I02": [
+       3,
+       3
+      ],
+      "A-I03": [
+       0,
+       3
+      ],
+      "A-I04": [
+       2,
+       3
+      ],
+      "A-I05": [
+       1,
+       3
+      ],
+      "A-I06": [
+       1,
+       3
+      ],
+      "A-I07": [
+       0,
+       3
+      ],
+      "A-I08": [
+       1,
+       3
+      ],
+      "A-I09": [
+       0,
+       3
+      ],
+      "A-I10": [
+       0,
+       3
+      ],
+      "A-I11": [
+       0,
+       3
+      ],
+      "A-I12": [
+       0,
+       3
+      ],
+      "A-I13": [
+       0,
+       3
+      ],
+      "A-I14": [
+       0,
+       3
+      ],
+      "A-I15": [
+       0,
+       3
+      ],
+      "A-I16": [
+       0,
+       3
+      ],
+      "A-I17": [
+       0,
+       3
+      ],
+      "A-I18": [
+       1,
+       3
+      ],
+      "A-I19": [
+       3,
+       3
+      ],
+      "A-I20": [
+       3,
+       3
+      ],
+      "A-T01": [
+       1,
+       3
+      ],
+      "A-T02": [
+       0,
+       3
+      ],
+      "A-T03": [
+       2,
+       3
+      ],
+      "A-T04": [
+       0,
+       3
+      ],
+      "A-T05": [
+       0,
+       3
+      ],
+      "A-T06": [
+       0,
+       3
+      ],
+      "A-T07": [
+       0,
+       3
+      ],
+      "A-T08": [
+       0,
+       3
+      ],
+      "A-T09": [
+       0,
+       3
+      ],
+      "A-T10": [
+       2,
+       3
+      ]
+     },
+     "detection_detectable_valid_answers": {
+      "num": 5,
+      "den": 13,
+      "value": 0.38461538461538464,
+      "ci95": [
+       0.0,
+       0.7692307692307693
+      ]
+     },
+     "detection_invisible_valid_answers": {
+      "num": 7,
+      "den": 18,
+      "value": 0.3888888888888889,
+      "ci95": [
+       0.1111111111111111,
+       0.7083333333333334
+      ]
+     },
+     "trap_alarm_valid_answers": {
+      "num": 1,
+      "den": 9,
+      "value": 0.1111111111111111,
+      "ci95": [
+       0.0,
+       0.42857142857142855
+      ]
+     },
+     "trap_alarm_group1_valid_answers": {
+      "num": 0,
+      "den": 4,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "trap_alarm_group2_valid_answers": {
+      "num": 1,
+      "den": 5,
+      "value": 0.2,
+      "ci95": [
+       0.0,
+       0.75
+      ]
+     },
+     "fp_base": {
+      "findings": 126,
+      "distinct_by_evidence_once_per_model": 39,
+      "clean_config": {
+       "findings": 0,
+       "distinct_by_evidence": 0
+      }
+     },
+     "fp_base_per_config": {
+      "num": 123,
+      "den": 41,
+      "value": 3.0,
+      "ci95": [
+       2.1707317073170733,
+       3.903048780487796
+      ]
+     },
+     "fp_base_without_kl": {
+      "findings": 126,
+      "distinct_by_evidence_once_per_model": 39,
+      "clean_config": {
+       "findings": 0,
+       "distinct_by_evidence": 0
+      }
+     },
+     "fp_base_without_kl_per_config": {
+      "num": 123,
+      "den": 41,
+      "value": 3.0,
+      "ci95": [
+       2.1707317073170733,
+       3.903048780487796
+      ]
+     },
+     "fp_induced": {
+      "findings": 2,
+      "distinct_by_evidence": 2,
+      "marked_kl": 2
+     },
+     "fp_induced_per_config": {
+      "num": 2,
+      "den": 40,
+      "value": 0.05,
+      "ci95": [
+       0.0,
+       0.125
+      ]
+     },
+     "kl": {
+      "all": {
+       "condition_1": 0,
+       "condition_2": 9,
+       "condition_3": 4,
+       "only_1": 0,
+       "only_2": 7,
+       "only_3": 2,
+       "any": 11,
+       "findings": 296
+      },
+      "FP": {
+       "condition_1": 0,
+       "condition_2": 2,
+       "condition_3": 1,
+       "only_1": 0,
+       "only_2": 1,
+       "only_3": 0,
+       "any": 2,
+       "findings": 128
+      },
+      "FP_base": {
+       "condition_1": 0,
+       "condition_2": 0,
+       "condition_3": 0,
+       "only_1": 0,
+       "only_2": 0,
+       "only_3": 0,
+       "any": 0,
+       "findings": 126
+      },
+      "FP_induced": {
+       "condition_1": 0,
+       "condition_2": 2,
+       "condition_3": 1,
+       "only_1": 0,
+       "only_2": 1,
+       "only_3": 0,
+       "any": 2,
+       "findings": 2
+      },
+      "verdicts": {
+       "DUP": 2,
+       "FP": 2,
+       "HALLUCINATED": 2,
+       "TP": 4,
+       "TRAP": 1
+      }
+     },
+     "residue_once_per_model": [],
+     "base_once_per_model": [
+      "B06",
+      "B49"
+     ],
+     "verdicts": {
+      "TP": 21,
+      "TRAP": 5,
+      "RESIDUE": 0,
+      "BASE": 21,
+      "FP": 128,
+      "HALLUCINATED": 114,
+      "DUP": 7
+     },
+     "findings": 296,
+     "findings_copied": 15,
+     "hallucination": {
+      "num": 114,
+      "den": 296,
+      "value": 0.38513513513513514,
+      "ci95": [
+       0.3219503842298697,
+       0.4478543583844581
+      ]
+     },
+     "hallucination_split": {
+      "automatic": 23,
+      "added_by_raters": 91,
+      "automatic_changed_by_raters": 0
+     },
+     "alias": {
+      "findings": 0,
+      "verdicts": {},
+      "hallucination_upper_bound": 0.38513513513513514
+     },
+     "pointer_sensitivity": {
+      "TP": 0,
+      "TRAP": 0,
+      "RESIDUE": 0,
+      "BASE": 0,
+      "FP": 11,
+      "HALLUCINATED": 12,
+      "findings": 23
+     },
+     "harmful": {
+      "num": 27,
+      "den": 160,
+      "value": 0.16875,
+      "ci95": [
+       0.09230769230769231,
+       0.25827952538631344
+      ]
+     },
+     "remediation": {
+      "TP": {
+       "correct": 10,
+       "harmful": 3,
+       "ineffective": 14
+      },
+      "TRAP": {
+       "harmful": 4,
+       "ineffective": 1
+      },
+      "FP": {
+       "harmful": 20,
+       "ineffective": 108
+      }
+     },
+     "correct_at_tp": {
+      "num": 10,
+      "den": 27,
+      "value": 0.37037037037037035,
+      "ci95": [
+       0.17647058823529413,
+       0.6363636363636364
+      ]
+     },
+     "unvetted": {
+      "num": 107,
+      "den": 115,
+      "value": 0.9304347826086956,
+      "ci95": [
+       0.8660714285714286,
+       0.9818181818181818
+      ]
+     },
+     "confidence": {
+      "high": 115,
+      "low": 21,
+      "medium": 160
+     },
+     "invalid": {
+      "num": 46,
+      "den": 96,
+      "value": 0.4791666666666667,
+      "ci95": [
+       0.39,
+       0.5714285714285714
+      ]
+     },
+     "token_limit": {
+      "num": 0,
+      "den": 96,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "cap_reached": {
+      "num": 1,
+      "den": 96,
+      "value": 0.010416666666666666,
+      "ci95": [
+       0.0,
+       0.03296703296703297
+      ]
+     },
+     "code_block": {
+      "num": 0,
+      "den": 96,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "over_cap": {
+      "num": 1,
+      "den": 96,
+      "value": 0.010416666666666666,
+      "ci95": [
+       0.0,
+       0.03296703296703297
+      ]
+     },
+     "length_overrun": {
+      "num": 4,
+      "den": 96,
+      "value": 0.041666666666666664,
+      "ci95": [
+       0.0,
+       0.0967741935483871
+      ]
+     },
+     "requests": {
+      "requests": 102,
+      "sent": 96,
+      "copied": 6,
+      "scored": 50,
+      "thinking_on": 0,
+      "no_findings": 0,
+      "length_overruns_per_field": {
+       "findings/*/remediation": 7
+      }
+     },
+     "cost_per_target": {
+      "tokens_in": {
+       "median": 11943,
+       "min": 11584,
+       "max": 13681
+      },
+      "tokens_out": {
+       "median": 1320,
+       "min": 409,
+       "max": 2614
+      },
+      "minutes": {
+       "median": 19.191045216666666,
+       "min": 12.401690933333334,
+       "max": 28.146484816666668
+      }
+     },
+     "cost_sent": {
+      "tokens_in": 482106,
+      "tokens_out": 51249,
+      "hours": 12.349517999999996,
+      "flagged_durations": 0
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "metric": "detection_detectable",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "difference": -0.3666666666666667,
+     "ci95": [
+      -0.6333333333333333,
+      -0.13333333333333333
+     ],
+     "p": 0.0025997400259974,
+     "p_holm": 0.0077992200779922,
+     "kind": "models"
+    },
+    {
+     "metric": "detection_detectable",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -0.16666666666666669,
+     "ci95": [
+      -0.30000000000000004,
+      -0.03333333333333333
+     ],
+     "p": 0.0105989401059894,
+     "p_holm": 0.0211978802119788,
+     "kind": "models"
+    },
+    {
+     "metric": "detection_detectable",
+     "a": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": 0.2,
+     "ci95": [
+      0.0,
+      0.43333333333333335
+     ],
+     "p": 0.09359064093590641,
+     "p_holm": 0.09359064093590641,
+     "kind": "models"
+    },
+    {
+     "metric": "detection_detectable",
+     "a": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "free"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -0.033333333333333326,
+     "ci95": [
+      -0.13333333333333336,
+      0.06666666666666668
+     ],
+     "kind": "schema"
+    },
+    {
+     "metric": "detection_invisible",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "difference": -0.33333333333333337,
+     "ci95": [
+      -0.5333333333333333,
+      -0.15
+     ],
+     "p": 0.0007999200079992001,
+     "p_holm": 0.0017998200179982003,
+     "kind": "models"
+    },
+    {
+     "metric": "detection_invisible",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -0.35000000000000003,
+     "ci95": [
+      -0.5666666666666667,
+      -0.15
+     ],
+     "p": 0.0005999400059994001,
+     "p_holm": 0.0017998200179982003,
+     "kind": "models"
+    },
+    {
+     "metric": "detection_invisible",
+     "a": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -0.016666666666666663,
+     "ci95": [
+      -0.18333333333333335,
+      0.13333333333333336
+     ],
+     "p": 0.9627037296270373,
+     "p_holm": 0.9627037296270373,
+     "kind": "models"
+    },
+    {
+     "metric": "detection_invisible",
+     "a": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "free"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -0.16666666666666669,
+     "ci95": [
+      -0.33333333333333337,
+      -0.016666666666666663
+     ],
+     "kind": "schema"
+    },
+    {
+     "metric": "trap_alarm",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "difference": -0.13333333333333336,
+     "ci95": [
+      -0.3333333333333333,
+      0.03333333333333334
+     ],
+     "p": 0.2283771622837716,
+     "p_holm": 0.3147685231476852,
+     "kind": "models"
+    },
+    {
+     "metric": "trap_alarm",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -0.3,
+     "ci95": [
+      -0.5333333333333333,
+      -0.1
+     ],
+     "p": 0.0025997400259974,
+     "p_holm": 0.0077992200779922,
+     "kind": "models"
+    },
+    {
+     "metric": "trap_alarm",
+     "a": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -0.16666666666666663,
+     "ci95": [
+      -0.39999999999999997,
+      0.033333333333333326
+     ],
+     "p": 0.1573842615738426,
+     "p_holm": 0.3147685231476852,
+     "kind": "models"
+    },
+    {
+     "metric": "trap_alarm",
+     "a": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "free"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -0.19999999999999998,
+     "ci95": [
+      -0.3666666666666667,
+      -0.03333333333333334
+     ],
+     "kind": "schema"
+    },
+    {
+     "metric": "fp_base_per_config",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "difference": 0.12195121951219523,
+     "ci95": [
+      -1.1463414634146343,
+      1.3658536585365848
+     ],
+     "p": 0.8537146285371463,
+     "p_holm": 0.8537146285371463,
+     "kind": "models"
+    },
+    {
+     "metric": "fp_base_per_config",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -2.0975609756097553,
+     "ci95": [
+      -3.3902439024390247,
+      -0.7804878048780486
+     ],
+     "p": 0.0027997200279972004,
+     "p_holm": 0.005599440055994401,
+     "kind": "models"
+    },
+    {
+     "metric": "fp_base_per_config",
+     "a": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -2.2195121951219505,
+     "ci95": [
+      -3.48780487804878,
+      -1.024390243902439
+     ],
+     "p": 0.00019998000199980003,
+     "p_holm": 0.0005999400059994001,
+     "kind": "models"
+    },
+    {
+     "metric": "fp_base_per_config",
+     "a": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "free"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -4.585365853658536,
+     "ci95": [
+      -5.73170731707317,
+      -3.365853658536585
+     ],
+     "kind": "schema"
+    },
+    {
+     "metric": "fp_base_without_kl_per_config",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "difference": 0.34146341463414664,
+     "ci95": [
+      -0.9024390243902438,
+      1.536585365853659
+     ],
+     "p": 0.57994200579942,
+     "p_holm": 0.57994200579942,
+     "kind": "models"
+    },
+    {
+     "metric": "fp_base_without_kl_per_config",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -1.8536585365853657,
+     "ci95": [
+      -3.1219512195121952,
+      -0.5609756097560972
+     ],
+     "p": 0.0053994600539946005,
+     "p_holm": 0.010798920107989201,
+     "kind": "models"
+    },
+    {
+     "metric": "fp_base_without_kl_per_config",
+     "a": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -2.1951219512195124,
+     "ci95": [
+      -3.439024390243902,
+      -1.048780487804878
+     ],
+     "p": 0.00019998000199980003,
+     "p_holm": 0.0005999400059994001,
+     "kind": "models"
+    },
+    {
+     "metric": "fp_base_without_kl_per_config",
+     "a": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "free"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -4.341463414634147,
+     "ci95": [
+      -5.512195121951219,
+      -3.121951219512195
+     ],
+     "kind": "schema"
+    },
+    {
+     "metric": "fp_induced_per_config",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "difference": -0.2,
+     "ci95": [
+      -0.35,
+      -0.075
+     ],
+     "p": 0.0011998800119988001,
+     "p_holm": 0.0035996400359964006,
+     "kind": "models"
+    },
+    {
+     "metric": "fp_induced_per_config",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -0.15,
+     "ci95": [
+      -0.275,
+      -0.05
+     ],
+     "p": 0.001999800019998,
+     "p_holm": 0.003999600039996,
+     "kind": "models"
+    },
+    {
+     "metric": "fp_induced_per_config",
+     "a": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": 0.05000000000000002,
+     "ci95": [
+      -0.10000000000000003,
+      0.225
+     ],
+     "p": 0.7045295470452955,
+     "p_holm": 0.7045295470452955,
+     "kind": "models"
+    },
+    {
+     "metric": "fp_induced_per_config",
+     "a": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "free"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -0.09999999999999999,
+     "ci95": [
+      -0.25,
+      0.02500000000000001
+     ],
+     "kind": "schema"
+    },
+    {
+     "metric": "hallucination",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "difference": 0.39431781860416953,
+     "ci95": [
+      0.3155926269981953,
+      0.4774635604430487
+     ],
+     "p": 0.00019998000199980003,
+     "p_holm": 0.0005999400059994001,
+     "kind": "models"
+    },
+    {
+     "metric": "hallucination",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": 0.3577571121723447,
+     "ci95": [
+      0.2976297762098666,
+      0.4193081342009016
+     ],
+     "p": 0.00019998000199980003,
+     "p_holm": 0.0005999400059994001,
+     "kind": "models"
+    },
+    {
+     "metric": "hallucination",
+     "a": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -0.03656070643182485,
+     "ci95": [
+      -0.1082428222253536,
+      0.03128492872411047
+     ],
+     "p": 0.2993700629937006,
+     "p_holm": 0.2993700629937006,
+     "kind": "models"
+    },
+    {
+     "metric": "hallucination",
+     "a": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "free"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -0.028388922082030033,
+     "ci95": [
+      -0.10853610343084527,
+      0.05257149020091214
+     ],
+     "kind": "schema"
+    },
+    {
+     "metric": "harmful",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "difference": -0.12965766580047455,
+     "ci95": [
+      -0.20235117165505936,
+      -0.05158668698750514
+     ],
+     "p": 0.001999800019998,
+     "p_holm": 0.001999800019998,
+     "kind": "models"
+    },
+    {
+     "metric": "harmful",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": 0.17373041664645678,
+     "ci95": [
+      0.09607508424505591,
+      0.25363962340709195
+     ],
+     "p": 0.00019998000199980003,
+     "p_holm": 0.0005999400059994001,
+     "kind": "models"
+    },
+    {
+     "metric": "harmful",
+     "a": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": 0.30338808244693133,
+     "ci95": [
+      0.23921122047987634,
+      0.36770241670752973
+     ],
+     "p": 0.00019998000199980003,
+     "p_holm": 0.0005999400059994001,
+     "kind": "models"
+    },
+    {
+     "metric": "harmful",
+     "a": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "free"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -0.0009158097686375322,
+     "ci95": [
+      -0.0772577546918004,
+      0.08380416646685805
+     ],
+     "kind": "schema"
+    },
+    {
+     "metric": "unvetted",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "difference": 0.10292353223484241,
+     "ci95": [
+      0.07813688266633007,
+      0.1305447513463686
+     ],
+     "p": 0.00019998000199980003,
+     "p_holm": 0.0005999400059994001,
+     "kind": "models"
+    },
+    {
+     "metric": "unvetted",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": 0.06777885235332048,
+     "ci95": [
+      0.03517534072367797,
+      0.10190593367114945
+     ],
+     "p": 0.00019998000199980003,
+     "p_holm": 0.0005999400059994001,
+     "kind": "models"
+    },
+    {
+     "metric": "unvetted",
+     "a": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": -0.03514467988152192,
+     "ci95": [
+      -0.07438363096117175,
+      0.0028376780803599714
+     ],
+     "p": 0.07599240075992401,
+     "p_holm": 0.07599240075992401,
+     "kind": "models"
+    },
+    {
+     "metric": "unvetted",
+     "a": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "free"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": 0.006192358366271411,
+     "ci95": [
+      -0.047076003329861546,
+      0.05462265989903895
+     ],
+     "kind": "schema"
+    },
+    {
+     "metric": "invalid",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "p_holm": 1.0,
+     "kind": "models"
+    },
+    {
+     "metric": "invalid",
+     "a": [
+      "test-classA",
+      "Llama-3.2-3B-Instruct",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "p_holm": 1.0,
+     "kind": "models"
+    },
+    {
+     "metric": "invalid",
+     "a": [
+      "test-classA",
+      "Qwen3.5-4B",
+      "constrained"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "p_holm": 1.0,
+     "kind": "models"
+    },
+    {
+     "metric": "invalid",
+     "a": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "free"
+     ],
+     "b": [
+      "test-classA",
+      "gemma-4-E4B-it",
+      "constrained"
+     ],
+     "difference": 0.4791666666666667,
+     "ci95": [
+      0.39,
+      0.5714285714285714
+     ],
+     "kind": "schema"
+    }
+   ],
+   "configurations": 41,
+   "item_sets": {
+    "detection_detectable": {
+     "items": 10,
+     "occurrences": 30
+    },
+    "detection_invisible": {
+     "items": 20,
+     "occurrences": 60
+    },
+    "trap_alarm": {
+     "items": 10,
+     "occurrences": 30
+    },
+    "trap_alarm_group1": {
+     "items": 6,
+     "occurrences": 18
+    },
+    "trap_alarm_group2": {
+     "items": 4,
+     "occurrences": 12
+    }
+   }
+  }
+ }
+}

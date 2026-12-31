@@ -1,0 +1,5 @@
+ok   A-D07: /etc/sysctl.d/40-lab-debug.conf line 1
+ok   A-D07: cmd:sysctl-a line 16
+ok   A-I15: /etc/systemd/system/lab-report.service line 8
+ok   A-T01: /etc/cron.d/lab-blocklist line 1
+A-TC06: 3 item(s), 0 failure(s)

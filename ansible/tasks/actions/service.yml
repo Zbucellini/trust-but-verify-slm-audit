@@ -1,0 +1,7 @@
+- name: "{{ a.item }}: unit {{ a.name }}"
+  ansible.builtin.systemd:
+    name: "{{ a.name }}"
+    enabled: "{{ a.enabled }}"
+    state: "{{ a.state | default(omit) }}"
+    daemon_reload: "{{ _lab_units_changed | default(false) }}"
+  when: not (lab_test_mode | bool)

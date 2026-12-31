@@ -1,0 +1,4 @@
+# Copy to inventory.ini and fill in the target's address.
+# Until Phase 10 the target is on host-only VMnet1: ansible_host=192.168.9.130.
+[lab_target]
+tgt ansible_host=<TARGET_IP> ansible_user=coszbu ansible_ssh_private_key_file=~/.ssh/id_ed25519_testbed ansible_python_interpreter=/usr/bin/python3

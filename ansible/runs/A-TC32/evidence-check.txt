@@ -1,0 +1,5 @@
+ok   A-D04: /etc/sysctl.d/60-lab-kernel.conf line 1
+ok   A-D04: cmd:sysctl-a line 13
+ok   A-I14: cmd:getent-group line 14
+ok   A-T08: /etc/sudoers.d/45-labops-ssh line 1
+A-TC32: 3 item(s), 0 failure(s)

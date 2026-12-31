@@ -1,0 +1,6 @@
+ok   A-D01: /etc/ssh/sshd_config line 12
+ok   A-D10: /etc/fstab line 11
+ok   A-D10: cmd:findmnt line 6
+ok   A-I08: /etc/systemd/system/lab-batch.service line 6
+ok   A-I08: cmd:writable-paths line 2
+A-TC38: 3 item(s), 0 failure(s)

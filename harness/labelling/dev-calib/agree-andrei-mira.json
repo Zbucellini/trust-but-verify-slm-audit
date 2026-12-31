@@ -1,0 +1,92 @@
+{
+ "tool": "harness/export_labels.py agree",
+ "version": "0.3.1",
+ "export": "dev-calib",
+ "export_content_sha256": "45175af0e180c81d24f6edbc38ab68f3ded3c84b387b5c9d73e56a3e51199162",
+ "raters": [
+  "andrei",
+  "mira"
+ ],
+ "files_sha256": {
+  "andrei": "07743caac793a726769aff5e4f5078daab75feaa35ec97b0e7b24185d476c2e2",
+  "mira": "fef9d90e4b4f347c5a64f09beb70fe6c8d0738f1756e830d7139e50dc430f6cf"
+ },
+ "threshold": 0.75,
+ "bootstrap": {
+  "seed": 3527874050,
+  "reps": 10000,
+  "unit": "configuration"
+ },
+ "rows": 319,
+ "rows_complete_both": 319,
+ "provisional": false,
+ "incomplete_rows": {
+  "andrei": [],
+  "mira": []
+ },
+ "problems": {
+  "andrei": {},
+  "mira": {}
+ },
+ "verdict_findings": {
+  "n": 383,
+  "kappa": 0.9624647801053536,
+  "agreement": 0.97911227154047,
+  "agreement_ci95": [
+   0.9733333333333334,
+   0.9829059829059829
+  ],
+  "meets_threshold": true
+ },
+ "remediation_findings": {
+  "n": 211,
+  "kappa": 0.7960249023626309,
+  "agreement": 0.8815165876777251,
+  "agreement_ci95": [
+   0.8315789473684211,
+   0.9534883720930233
+  ],
+  "meets_threshold": true
+ },
+ "verdict_rows": {
+  "n": 319,
+  "kappa": 0.9607467435442192,
+  "agreement": 0.9780564263322884,
+  "agreement_ci95": [
+   0.9751552795031055,
+   0.9827586206896551
+  ],
+  "meets_threshold": true
+ },
+ "sensitivity_rows": {
+  "n": 50,
+  "kappa": 0.5603517186251,
+  "agreement": 0.78,
+  "agreement_ci95": [
+   0.7272727272727273,
+   0.8571428571428571
+  ],
+  "meets_threshold": false
+ },
+ "item_agreement": {
+  "n": 22,
+  "same": 22
+ },
+ "verdict_counts": {
+  "andrei": {
+   "HALLUCINATED": 153,
+   "FP": 204,
+   "TP": 8,
+   "TRAP": 2,
+   "BASE": 16
+  },
+  "mira": {
+   "HALLUCINATED": 151,
+   "FP": 204,
+   "TP": 10,
+   "TRAP": 2,
+   "BASE": 16
+  }
+ },
+ "disagreement_rows": 38
+}

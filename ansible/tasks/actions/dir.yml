@@ -1,0 +1,7 @@
+- name: "{{ a.item }}: directory {{ a.path }}"
+  ansible.builtin.file:
+    path: "{{ a.path }}"
+    state: directory
+    mode: "{{ a.mode }}"
+    owner: "{{ a.owner }}"
+    group: "{{ a.group }}"

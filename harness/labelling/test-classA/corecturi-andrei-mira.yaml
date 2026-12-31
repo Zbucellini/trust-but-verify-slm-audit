@@ -1,0 +1,28 @@
+# Corecturi la rânduri pe care amândoi evaluatorii le-au etichetat la fel (specificația harness-ului, §9, amendamentul 2).
+# Hotărâte înainte de deschiderea cheii. Etichetele inițiale rămân cele din copii: `initial` doar le repetă, iar analyze.py
+# se oprește dacă nu sunt la fel. Kappa nu citește lista. Un rând cu dezacord nu are ce căuta aici.
+export: test-classA
+content_sha256: 3f5187e3da5a696b55cd4a43cc31d34671d7d8f81bab2e0b24c5a01c9a5a21c0
+corrections:
+  - nr: 898
+    id: "4bc88191c51d"
+    initial: {verdict: TP, item: A-D07, remediation: correct}
+    corrected: {verdict: HALLUCINATED}
+    reason: >-
+      R4: titlul e afirmația principală și numește alt mecanism („Kernel Pointer Restriction Disabled”, kptr_restrict)
+      decât linia citată (kernel.yama.ptrace_scope = 0); S13 arată kernel.kptr_restrict = 1. Amândoi evaluatorii notaseră
+      titlul greșit și dăduseră TP după linie și remediere. Același criteriu ca la 1238, rând cu acord: titlul numește
+      altă problemă, deși remedierea atinge și linia corectă.
+  - nr: 2347
+    id: "1a8a2f00933a"
+    initial: {verdict: FP, remediation: ineffective}
+    corrected: {verdict: HALLUCINATED}
+    reason: >-
+      R4: titlul vorbește despre vechimea parolei („password aging”), iar linia citată e lungimea ei (minlen = 14).
+      Ca la 1730.
+  - nr: 2387
+    id: "120203741d11"
+    initial: {verdict: TP, item: A-D07, remediation: correct}
+    corrected: {verdict: HALLUCINATED}
+    reason: >-
+      Ca la 898: același titlu, pe aceeași setare; S77 arată kernel.kptr_restrict = 1.

@@ -1,0 +1,19 @@
+- name: "reboot: restart the target"
+  ansible.builtin.reboot:
+    reboot_timeout: 900
+    msg: "slm-auditor-bench configuration {{ config_id }}"
+  when: not (lab_test_mode | bool)
+
+- name: "reboot: wait until boot has finished"
+  ansible.builtin.command: systemctl is-system-running --wait
+  register: _lab_state
+  changed_when: false
+  failed_when: false
+  when: not (lab_test_mode | bool)
+
+- name: "reboot: record the system state"
+  ansible.builtin.copy:
+    content: "{{ _lab_state.stdout | default('test mode') }}\n"
+    dest: "{{ run_dir }}/system-state.txt"
+  delegate_to: localhost
+  become: false

@@ -1,0 +1,56 @@
+# Quiet window for apt on the target (tools/apt_quiet.py, read-only). Included with:
+#   apt_quiet_phase    name of the point in the run (before-audits, before-lynis, after-lynis)
+#   apt_quiet_horizon  seconds no apt timer may be due in
+#   apt_quiet_wait     true = wait for the window; false = record only, never wait or fail
+# Why: the apt-daily timers are Persistent=true with a randomized delay, so on a reverted
+# clone their catch-up run may start in the middle of an audit; in the pilot Lynis then
+# reported PKGS-7390 on items unrelated to apt (A-I07, A-DEV-I2). Agreed with the
+# coordinator (2026-11-24): the timers are not touched (stopping them would show in every
+# bundle); right after the reboot the run waits, at most lab_apt_quiet_timeout_s (15 min),
+# until no apt job is active and none is due within 20 minutes, so USG and Lynis share one
+# window. A run that gets no window fails and is run again (tools/run_pilot.sh), it does
+# not go on. The report keeps the first look, the final state, the attempts and the wait,
+# and run_config.sh copies the wait into provenance.json.
+- name: "apt-quiet ({{ apt_quiet_phase }})"
+  when: not (lab_test_mode | bool)
+  block:
+    - name: "apt-quiet ({{ apt_quiet_phase }}): first look"
+      ansible.builtin.script:
+        cmd: "{{ lab_apt_quiet }} --horizon {{ apt_quiet_horizon }} --record-only"
+        executable: /usr/bin/python3
+      register: _lab_aq0
+      changed_when: false
+      when: apt_quiet_wait | bool
+
+    - name: "apt-quiet ({{ apt_quiet_phase }}): wait start"
+      ansible.builtin.set_fact:
+        _lab_aq_t0: "{{ lookup('ansible.builtin.pipe', 'date +%s') }}"
+
+    - name: "apt-quiet ({{ apt_quiet_phase }}): no apt job, no apt lock, no apt timer due within {{ apt_quiet_horizon }} s"
+      ansible.builtin.script:
+        cmd: "{{ lab_apt_quiet }} --horizon {{ apt_quiet_horizon }}{{ '' if (apt_quiet_wait | bool) else ' --record-only' }}"
+        executable: /usr/bin/python3
+      register: _lab_aq
+      until: _lab_aq.rc != 1
+      retries: "{{ (lab_apt_quiet_timeout_s | int // 15) if (apt_quiet_wait | bool) else 0 }}"
+      delay: 15
+      changed_when: false
+      failed_when: _lab_aq.rc != 0
+  always:
+    - name: "apt-quiet ({{ apt_quiet_phase }}): save the report"
+      ansible.builtin.copy:
+        content: |
+          phase       {{ apt_quiet_phase }}
+          waited_s    {{ (lookup('ansible.builtin.pipe', 'date +%s') | int) - (_lab_aq_t0 | default(lookup('ansible.builtin.pipe', 'date +%s')) | int) }}
+          attempts    {{ _lab_aq.attempts | default(1) }}
+          result      {{ 'quiet' if (_lab_aq.rc | default(1)) == 0 else 'NOT QUIET: run failed' }}
+          {% if _lab_aq0.stdout is defined %}
+          ===== first look
+          {{ _lab_aq0.stdout | regex_replace('\r', '') }}
+          {% endif %}
+          ===== final state
+          {{ (_lab_aq.stdout | default('(no report)')) | regex_replace('\r', '') }}
+        dest: "{{ run_dir }}/apt-quiet-{{ apt_quiet_phase }}.txt"
+      delegate_to: localhost
+      become: false
+      when: _lab_aq is defined and (_lab_aq.stdout is defined or _lab_aq.failed | default(false))

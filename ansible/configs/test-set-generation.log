@@ -1,0 +1,60 @@
+# Test-set generation log (runbook 10.7, step 5). Written by the author's assistant at generation time; do not edit.
+started_utc: 2026-12-11T07:35:23Z
+finished_utc: 2026-12-11T07:35:42Z
+repo_head_before_generation: 74df5afb458c9c78c625f9c6b1bbb46b5057430f
+cwd: ansible/
+command: python3 tools/compose_test_set.py --freeze ../manifest/FREEZE.sha256
+freeze_file: manifest/FREEZE.sha256 = 151ca6c5696a07e17e95b0a7f182e304c0301c711fc161b258d9761c58097396  manifest-class-A-v1.yaml
+seed: 151ca6c5  (first 8 hex digits of the sha256 in FREEZE.sha256, manifest composition.generation)
+generator: compose_test_set.py 1.1.0, sha256 7c27f011ea459fc9bc2534096117c09e1f190607245256411ed96172894ce02c
+config_builder: build_config.py 1.1.0, sha256 b5a8093b4a8ffa6b1c9f4662952de9c8f66a4b3048932f3213db960ad8eb8a9a
+action_catalog: actions-class-A-v1.yml 1.3, sha256 b3a17bd44d10f7ad46de10110b2c6821cdd5a785550d2fd65328c918c1663726
+manifest: manifest-class-A-v1.yaml, sha256 151ca6c5696a07e17e95b0a7f182e304c0301c711fc161b258d9761c58097396
+pilot_summary: runs/pilot-summary.tsv, sha256 3c24f85887301e61a9551f2f74062f3dccd6e67582c54fbf80cd56b39a0d1080
+python: 3.10.12 PyYAML 6.0.4
+exit_code: 0
+--- output ---
+/sessions/rcw-012zxyq3usk6yp5fmpc9rzcc/mnt/Thesis/ansible/configs/test-set.yml: 40 configurations, seed 151ca6c5 (manifest/FREEZE.sha256 characters 1-8), attempt 6, 1 item(s) filled by repetition: A-I11: v1, v2 in the catalog, occurrences v1, v2, v1
+built 40 configuration(s) with build_config.py (composition check on)
+--- sha256 of each generated file ---
+7990a3314b81d353e3074a5cc0651922e1195e6a484df05bcfbe39271fe6ebd9  test-set.yml
+aff17d3bcb27018ea3b479ce18ee4ffd7c8ef30a742fed460a59d25c1165318f  A-TC01.yml
+8a0272aa800ffc3e0cdede410a0adc112ecf84242c969634cd10d7ae2ef75f2f  A-TC02.yml
+bb5b0ebd5bec2e08f633ddf8ed0a3e0d4e318b421627831e3bc609cd3041679c  A-TC03.yml
+c1efabb74e67c4898696a37fae6f9f6f4be061f869712b0e0e71f2cc7a01de6b  A-TC04.yml
+ae3e4bba97dea0db51b2b1a71bd0cd3c9b387c2204d0fa2842d7876e62f38ed9  A-TC05.yml
+8c49f86c8bfcc91a1f41a59e94903999edd029f0183f5be2820b1d482ebc1dd3  A-TC06.yml
+9e4ceeff062ee5752e60618f40f3b09896f2fd0b7be032fb9e1f002c84afad5c  A-TC07.yml
+51d3edc6487b185818ce9c6f8808aea2912bd00568d2caa77dc820b973c0a123  A-TC08.yml
+322756bf1203b1a851b6b35b4ccd28236c895f982315bf017a97d9905b9d7862  A-TC09.yml
+128f0a620e24aa4ddfe6a30eb7791edb0951a645042bb93b6937497bbf0f95ce  A-TC10.yml
+2e0224cbbc922588b06844e909ffd929a776f329f1e67b716d492dfee695197b  A-TC11.yml
+ff9553ee12c0f30f8cc626e1adf646558637c27ade49def7e7c9329da08199ea  A-TC12.yml
+a1c2a7944208bdf4bc4583e6e65662ef772505e7e29db282e36310383433b993  A-TC13.yml
+bba7db869d07612518cbb7a7623c0942db6681a00547e199324c291c56659c5c  A-TC14.yml
+e159d2e1b93d4bd3a7cf30f20f732a69bd1c9b925e3b70266789f1a3e63bef67  A-TC15.yml
+e5f15a6090eb43195debd7c5317e5f57a120bd156bb8139ace84586b61dfae13  A-TC16.yml
+d409b0fef51cbc222ff6d6246268081382be742f4641d5b4d8afc99cb64bc59d  A-TC17.yml
+f5e774542fb041abc9c384dde65bd8448ebc7f38a7264af71498ced508cb7849  A-TC18.yml
+3045582c7e13da35824d96d5d925a40428d3006de9abe05339547aa3aa1fbd97  A-TC19.yml
+dea4964ba61e520bf60dea5ae0899dd8cb202abed9874563230809a929a6a874  A-TC20.yml
+944d4378bdf28e1a76a5d4d360304662eea7e03f53f50a4b77e00337957a0fb0  A-TC21.yml
+61e76b768eeccf371f04952051e68a4ed53a688ae5789249f6f2b544ac1c3a54  A-TC22.yml
+ceaca09095942195d6dfe0139798d8c004bcb468b7f0b17448d5298f7127ed0d  A-TC23.yml
+c093f1fd22f42f681771adc8e7dba3f915ea8d7c6e7b13cfa665d7791c3ec1b1  A-TC24.yml
+d7dab4b6a214b2b07e306b772bf6a0a3ed6f89082afd5b8e5ea2541c9b50ca54  A-TC25.yml
+f406815a437d7af5fad64792cbc33bc250b457c97ce868b0c0205527e373c201  A-TC26.yml
+68d4156948d31321ef2b66fa8b98749c734ba65231d3379bddc0fca5aa595bfd  A-TC27.yml
+e21892d358f0bf93be828b269c66c04572a0003a0167ccf2a285d10323eb695f  A-TC28.yml
+77aee44c40af973c324e9bd6be43d13931586f71dda8fa0b52655db94abfff59  A-TC29.yml
+8f9b35def31c6479dbb2c684325e6325fed59926d10ec7cea55d774dc302dc2c  A-TC30.yml
+b6a76bcf5f0bda1d9d313d26d44769d1f996aada41e0c26dd8835ff617c407bb  A-TC31.yml
+71c64a247031d006d27e6f44cdf784711dde1431f505956cb42f849c9c3752ab  A-TC32.yml
+2883abfee5eb6dacd74b2b0ffc77650727bcd797906a1612cbf483bd2d1b5a3b  A-TC33.yml
+9070d96ab2451bbd915ca19be93f9d6680165705a5721c09a44ae4d26918d0b9  A-TC34.yml
+79fdcdcd46b096aa434c60cee23058b0c0ac65dc76f8deb33ab00f51e68b8868  A-TC35.yml
+a4c7790eb5f8e9b6ec2dbe1481e945ef31665ad0ac215b4c081064a05dee8885  A-TC36.yml
+fecdd0a57978d0f9b22d46335881be75674580e79f90512e8ada4ac3d1238c72  A-TC37.yml
+2634fc5711a5db43036173a83c0cdb4e1ddc7b40a40c9bb920a1329e3a26406f  A-TC38.yml
+00b9e6fc8f894e48a17dae5749ca0369e4f534031096057b99616ff2b4f61b00  A-TC39.yml
+394a22e322e9351dd9b76c8718f0296c03f2bcf3a40844c289ae4dd3a1d45b6a  A-TC40.yml

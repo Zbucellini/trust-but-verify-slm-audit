@@ -1,0 +1,6 @@
+ok   A-D05: /etc/security/pwquality.conf line 89
+ok   A-I10: /etc/sudoers.d/55-deploy line 1
+ok   A-I20: /etc/ssh/sshd_config.d/40-authkeys.conf line 1
+ok   A-I20: /etc/ssh/sshd_config.d/40-authkeys.conf line 2
+ok   A-I20: cmd:writable-paths line 2
+A-TC02: 3 item(s), 0 failure(s)

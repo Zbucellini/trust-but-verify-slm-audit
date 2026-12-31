@@ -1,0 +1,33 @@
+# Base layer, on every configuration (clean ones included). The base accounts themselves
+# are created as the first actions of every configuration (actions.base in the catalog);
+# here the interactive ones (lab_interactive_users) get the modes USG gives interactive
+# users (file_permission_user_init_files: u-s,g-wxs,o= ; file_permissions_home_directories:
+# 0750), so the base layer does not change any USG result.
+- name: "base: dot files of the interactive base accounts"
+  ansible.builtin.find:
+    paths: "/home/{{ u }}"
+    patterns: ".*"
+    hidden: true
+    file_type: any
+  loop: "{{ lab_interactive_users }}"
+  loop_control:
+    loop_var: u
+  register: _lab_dot
+
+- name: "base: dot file modes"
+  ansible.builtin.file:
+    path: "{{ f.path }}"
+    mode: "u-s,g-wxs,o="
+  loop: "{{ _lab_dot.results | map(attribute='files') | flatten }}"
+  loop_control:
+    loop_var: f
+    label: "{{ f.path }}"
+
+- name: "base: home directories"
+  ansible.builtin.file:
+    path: "/home/{{ u }}"
+    state: directory
+    mode: "0750"
+  loop: "{{ lab_interactive_users }}"
+  loop_control:
+    loop_var: u

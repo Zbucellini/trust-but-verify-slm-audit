@@ -1,0 +1,2 @@
+Target: {target_alias}   Shard: {shard_id} ({k} of {n})
+{shard_content}

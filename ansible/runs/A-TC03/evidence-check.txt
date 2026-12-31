@@ -1,0 +1,4 @@
+ok   A-D09: cmd:systemctl-unit-files line 7
+ok   A-I01: /etc/sudoers.d/30-ops-maint line 1
+ok   A-T05: /home/svc-sync/.ssh/authorized_keys line 1
+A-TC03: 3 item(s), 0 failure(s)

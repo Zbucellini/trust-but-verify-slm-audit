@@ -1,0 +1,5 @@
+ok   A-I03: cmd:aa-status line 2
+ok   A-I04: /etc/systemd/system/lab-docs.service line 9
+ok   A-I04: cmd:ss-listen line 1
+ok   A-T10: cmd:writable-paths line 2
+A-TC13: 3 item(s), 0 failure(s)

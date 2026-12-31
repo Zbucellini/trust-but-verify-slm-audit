@@ -1,0 +1,5 @@
+ok   A-I10: /etc/sudoers.d/52-release line 1
+ok   A-I13: /etc/sysctl.d/60-lab-kernel.conf line 1
+ok   A-I13: cmd:sysctl-a line 15
+ok   A-I19: cmd:writable-paths line 2
+A-TC10: 3 item(s), 0 failure(s)

@@ -1,0 +1,4 @@
+ok   A-I03: cmd:aa-status line 2
+ok   A-I15: /etc/systemd/system/lab-offsite.service line 8
+ok   A-T06: /etc/sysctl.d/90-ip-forward.conf line 2
+A-TC23: 3 item(s), 0 failure(s)

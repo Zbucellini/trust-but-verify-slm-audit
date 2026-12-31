@@ -1,0 +1,9 @@
+# The target is powered off as soon as its bundle is collected and checked, so no job of
+# an item runs later and adds a state the configuration does not list (A-I09's 02:00
+# archive, A-I06's cron fetch). The next configuration starts from the snapshot again.
+- name: "shutdown: power off the target"
+  ansible.builtin.shell: "sleep 2 && systemctl poweroff"
+  async: 30
+  poll: 0
+  changed_when: true
+  when: not (lab_test_mode | bool)

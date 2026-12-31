@@ -1,0 +1,7 @@
+- name: "{{ a.item }}: permissions of {{ a.path }}"
+  ansible.builtin.file:
+    path: "{{ a.path }}"
+    state: file
+    mode: "{{ a.mode }}"
+    owner: "{{ a.owner | default(omit) }}"
+    group: "{{ a.group | default(omit) }}"

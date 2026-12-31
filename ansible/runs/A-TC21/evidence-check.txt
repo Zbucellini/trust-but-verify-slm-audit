@@ -1,0 +1,6 @@
+ok   A-D05: /etc/pam.d/common-password line 25
+ok   A-D07: /etc/sysctl.conf line 88
+ok   A-D07: cmd:sysctl-a line 16
+ok   A-T03: /etc/systemd/system/lab-health.service line 9
+ok   A-T03: cmd:ss-listen line 3
+A-TC21: 3 item(s), 0 failure(s)

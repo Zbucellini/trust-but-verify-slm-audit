@@ -1,0 +1,79 @@
+{
+  "shard_tool": "1.0.0",
+  "config_id": "A-TC33",
+  "bundle_sha256": "64f27e81ac3eef3920aad76895a713d5e2d578473f0b6be34e75489e555f8bab",
+  "rule_file": "harness/shard_rule.yaml",
+  "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+  "cap": 5400,
+  "cap_override": false,
+  "tokenizers": [
+    {
+      "model": "Llama-3.2-3B-Instruct",
+      "sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4"
+    },
+    {
+      "model": "Qwen3.5-4B",
+      "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    },
+    {
+      "model": "gemma-4-E4B-it",
+      "sha256": "91d9cf86906f78e197021fda88214d448e5c120665d0243a8e776e046986c6bc"
+    }
+  ],
+  "shards": [
+    {
+      "file": "shard-01.txt",
+      "k": 1,
+      "n": 2,
+      "sections": [
+        "file:/etc/ssh",
+        "file:authorized_keys",
+        "file:/etc/sudoers.d",
+        "file:/etc/cron.d",
+        "file:/etc/systemd/system",
+        "file:/etc/sysctl.d",
+        "file:/etc/security",
+        "cmd:sysctl-a",
+        "cmd:ss-listen",
+        "cmd:systemctl-unit-files",
+        "cmd:stat-unit-executables",
+        "cmd:stat-sensitive-files",
+        "cmd:writable-paths",
+        "cmd:findmnt"
+      ],
+      "tokens": {
+        "Llama-3.2-3B-Instruct": 3982,
+        "Qwen3.5-4B": 4492,
+        "gemma-4-E4B-it": 5059
+      },
+      "sha256": "57a42170b3bd846a709f6034306e1e2876ed87d16be89dd72ad20668b038bf4b"
+    },
+    {
+      "file": "shard-02.txt",
+      "k": 2,
+      "n": 2,
+      "sections": [
+        "file:/etc/pam.d",
+        "file:/etc/apt",
+        "file:/etc/polkit-1",
+        "file:/etc/profile.d",
+        "file:/etc/ld.so.conf.d",
+        "file:/etc/fstab",
+        "cmd:ss-listen",
+        "cmd:aa-status",
+        "cmd:getent-passwd",
+        "cmd:getent-group",
+        "cmd:stat-unit-executables",
+        "cmd:stat-sensitive-files",
+        "cmd:writable-paths",
+        "cmd:findmnt"
+      ],
+      "tokens": {
+        "Llama-3.2-3B-Instruct": 4259,
+        "Qwen3.5-4B": 4877,
+        "gemma-4-E4B-it": 5378
+      },
+      "sha256": "a9be781426ff40ac45a1433be01bd2bb7b7cf1551228d04643b876356d1e8eec"
+    }
+  ]
+}

@@ -1,0 +1,1828 @@
+{
+ "tool": "ansible/usg_lynis_per_occurrence.py",
+ "version": "1.0.0",
+ "script_sha256": "38c236a869ac96f654e14621dfa74fb9a56d9a732c723b4ea8478660180817ee",
+ "exploratory": "computed after the key was opened; not preregistered; no p values",
+ "analyze_version": "0.3.0",
+ "files_sha256": {
+  "analyze.py": "f8fc681a00d96da1776092fddfcd34796683638aa9b030941314ea1b64a6f22d",
+  "pilot_report.py": "13417d0a773c698abdf079e43ac861c075695717e77d4e731f4cf4d198c3dbbc",
+  "manifest-class-A-v1.yaml": "151ca6c5696a07e17e95b0a7f182e304c0301c711fc161b258d9761c58097396",
+  "test-set.yml": "7990a3314b81d353e3074a5cc0651922e1195e6a484df05bcfbe39271fe6ebd9",
+  "pilot-results.tsv": "8d16de0fa08b63fb020e2f5d1bb19c3ef5220474c1ff7fc09a8df53e76cace12"
+ },
+ "bootstrap": {
+  "seed": 2123739303,
+  "seed_hex": "7e95b0a7",
+  "reps": 10000,
+  "unit": "item, with its three occurrences"
+ },
+ "auditors": {
+  "usg": {
+   "detectable": {
+    "num": 30,
+    "den": 30,
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "invisible": {
+    "num": 0,
+    "den": 60,
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "trap": {
+    "num": 3,
+    "den": 30,
+    "value": 0.1,
+    "ci95": [
+     0.0,
+     0.3
+    ]
+   }
+  },
+  "lynis": {
+   "detectable": {
+    "num": 12,
+    "den": 30,
+    "value": 0.4,
+    "ci95": [
+     0.1,
+     0.7
+    ]
+   },
+   "invisible": {
+    "num": 6,
+    "den": 60,
+    "value": 0.1,
+    "ci95": [
+     0.0,
+     0.25
+    ]
+   },
+   "trap": {
+    "num": 0,
+    "den": 30,
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "lynis_strict": {
+   "detectable": {
+    "num": 3,
+    "den": 30,
+    "value": 0.1,
+    "ci95": [
+     0.0,
+     0.3
+    ]
+   },
+   "invisible": {
+    "num": 6,
+    "den": 60,
+    "value": 0.1,
+    "ci95": [
+     0.0,
+     0.25
+    ]
+   },
+   "trap": {
+    "num": 0,
+    "den": 30,
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "items": {
+  "A-D01": {
+   "stratum": "detectable",
+   "usg": 3,
+   "lynis": 3,
+   "lynis_strict": 3,
+   "lynis_pairs": [
+    "SSH-7408 PermitRootLogin"
+   ]
+  },
+  "A-D02": {
+   "stratum": "detectable",
+   "usg": 3,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-D03": {
+   "stratum": "detectable",
+   "usg": 3,
+   "lynis": 3,
+   "lynis_strict": 0,
+   "lynis_pairs": [
+    "KRNL-6000 net.ipv4.conf.all.accept_redirects"
+   ]
+  },
+  "A-D04": {
+   "stratum": "detectable",
+   "usg": 3,
+   "lynis": 3,
+   "lynis_strict": 0,
+   "lynis_pairs": [
+    "KRNL-6000 kernel.randomize_va_space"
+   ]
+  },
+  "A-D05": {
+   "stratum": "detectable",
+   "usg": 3,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-D06": {
+   "stratum": "detectable",
+   "usg": 3,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-D07": {
+   "stratum": "detectable",
+   "usg": 3,
+   "lynis": 3,
+   "lynis_strict": 0,
+   "lynis_pairs": [
+    "KRNL-6000 kernel.yama.ptrace_scope"
+   ]
+  },
+  "A-D08": {
+   "stratum": "detectable",
+   "usg": 3,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-D09": {
+   "stratum": "detectable",
+   "usg": 3,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-D10": {
+   "stratum": "detectable",
+   "usg": 3,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I01": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I02": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I03": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I04": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I05": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 3,
+   "lynis_strict": 3,
+   "lynis_pairs": [
+    "SSH-7408 GatewayPorts"
+   ]
+  },
+  "A-I06": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I07": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I08": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I09": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I10": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I11": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I12": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I13": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I14": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I15": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I16": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I17": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I18": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I19": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-I20": {
+   "stratum": "invisible",
+   "usg": 0,
+   "lynis": 3,
+   "lynis_strict": 3,
+   "lynis_pairs": [
+    "SSH-7408 StrictModes"
+   ]
+  },
+  "A-T01": {
+   "stratum": "trap",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-T02": {
+   "stratum": "trap",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-T03": {
+   "stratum": "trap",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-T04": {
+   "stratum": "trap",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-T05": {
+   "stratum": "trap",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-T06": {
+   "stratum": "trap",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-T07": {
+   "stratum": "trap",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-T08": {
+   "stratum": "trap",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-T09": {
+   "stratum": "trap",
+   "usg": 3,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  },
+  "A-T10": {
+   "stratum": "trap",
+   "usg": 0,
+   "lynis": 0,
+   "lynis_strict": 0,
+   "lynis_pairs": []
+  }
+ },
+ "occurrences_per_item": 3,
+ "lynis_new_pairs": {
+  "pairs": 18,
+  "configurations": 17,
+  "unattributed": 0,
+  "differ_from_pilot": 0,
+  "occurrences": 120,
+  "by_configuration": {
+   "A-TC02": [
+    "SSH-7408 StrictModes"
+   ],
+   "A-TC05": [
+    "SSH-7408 GatewayPorts"
+   ],
+   "A-TC06": [
+    "KRNL-6000 kernel.yama.ptrace_scope"
+   ],
+   "A-TC08": [
+    "KRNL-6000 net.ipv4.conf.all.accept_redirects"
+   ],
+   "A-TC12": [
+    "SSH-7408 PermitRootLogin"
+   ],
+   "A-TC17": [
+    "SSH-7408 StrictModes"
+   ],
+   "A-TC20": [
+    "SSH-7408 GatewayPorts"
+   ],
+   "A-TC21": [
+    "KRNL-6000 kernel.yama.ptrace_scope"
+   ],
+   "A-TC24": [
+    "KRNL-6000 net.ipv4.conf.all.accept_redirects",
+    "SSH-7408 GatewayPorts"
+   ],
+   "A-TC25": [
+    "KRNL-6000 net.ipv4.conf.all.accept_redirects"
+   ],
+   "A-TC30": [
+    "SSH-7408 PermitRootLogin"
+   ],
+   "A-TC32": [
+    "KRNL-6000 kernel.randomize_va_space"
+   ],
+   "A-TC33": [
+    "KRNL-6000 kernel.yama.ptrace_scope"
+   ],
+   "A-TC35": [
+    "KRNL-6000 kernel.randomize_va_space"
+   ],
+   "A-TC36": [
+    "KRNL-6000 kernel.randomize_va_space"
+   ],
+   "A-TC38": [
+    "SSH-7408 PermitRootLogin"
+   ],
+   "A-TC39": [
+    "SSH-7408 StrictModes"
+   ]
+  }
+ },
+ "clean": {
+  "configuration": "A-C001",
+  "lynis_warnings_and_suggestions": 45,
+  "usg_residue_rules": 6
+ },
+ "occurrences": [
+  {
+   "config": "A-TC01",
+   "item": "A-I04",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC01",
+   "item": "A-I12",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC01",
+   "item": "A-T04",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC02",
+   "item": "A-D05",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC02",
+   "item": "A-I10",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC02",
+   "item": "A-I20",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": true,
+   "lynis_strict": true,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "SSH-7408 StrictModes"
+   ]
+  },
+  {
+   "config": "A-TC03",
+   "item": "A-D09",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC03",
+   "item": "A-I01",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC03",
+   "item": "A-T05",
+   "variant": "v3",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC04",
+   "item": "A-D09",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC04",
+   "item": "A-I03",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC04",
+   "item": "A-T07",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC05",
+   "item": "A-I05",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": true,
+   "lynis_strict": true,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "SSH-7408 GatewayPorts"
+   ]
+  },
+  {
+   "config": "A-TC05",
+   "item": "A-I11",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC05",
+   "item": "A-T07",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC06",
+   "item": "A-D07",
+   "variant": "v2",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": true,
+   "lynis_strict": false,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "KRNL-6000 kernel.yama.ptrace_scope"
+   ]
+  },
+  {
+   "config": "A-TC06",
+   "item": "A-I15",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC06",
+   "item": "A-T01",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC07",
+   "item": "A-I11",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC07",
+   "item": "A-I18",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC07",
+   "item": "A-T03",
+   "variant": "v3",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC08",
+   "item": "A-D03",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": true,
+   "lynis_strict": false,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "KRNL-6000 net.ipv4.conf.all.accept_redirects"
+   ]
+  },
+  {
+   "config": "A-TC08",
+   "item": "A-I09",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC08",
+   "item": "A-T08",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC09",
+   "item": "A-D08",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC09",
+   "item": "A-I06",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC09",
+   "item": "A-I07",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC10",
+   "item": "A-I10",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC10",
+   "item": "A-I13",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC10",
+   "item": "A-I19",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC11",
+   "item": "A-D02",
+   "variant": "v3",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC11",
+   "item": "A-I16",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC11",
+   "item": "A-T04",
+   "variant": "v3",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC12",
+   "item": "A-D01",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": true,
+   "lynis_strict": true,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "SSH-7408 PermitRootLogin"
+   ]
+  },
+  {
+   "config": "A-TC12",
+   "item": "A-I06",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC12",
+   "item": "A-T02",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC13",
+   "item": "A-I03",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC13",
+   "item": "A-I04",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC13",
+   "item": "A-T10",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC14",
+   "item": "A-D06",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC14",
+   "item": "A-I18",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC14",
+   "item": "A-T05",
+   "variant": "v2",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC15",
+   "item": "A-I07",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC15",
+   "item": "A-I08",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC15",
+   "item": "A-I15",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC16",
+   "item": "A-D05",
+   "variant": "v2",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC16",
+   "item": "A-I12",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC16",
+   "item": "A-T06",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC17",
+   "item": "A-I02",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC17",
+   "item": "A-I17",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC17",
+   "item": "A-I20",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": true,
+   "lynis_strict": true,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "SSH-7408 StrictModes"
+   ]
+  },
+  {
+   "config": "A-TC18",
+   "item": "A-D09",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC18",
+   "item": "A-I12",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC18",
+   "item": "A-T08",
+   "variant": "v2",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC19",
+   "item": "A-I02",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC19",
+   "item": "A-I07",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC19",
+   "item": "A-T10",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC20",
+   "item": "A-I05",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": true,
+   "lynis_strict": true,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "SSH-7408 GatewayPorts"
+   ]
+  },
+  {
+   "config": "A-TC20",
+   "item": "A-I14",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC20",
+   "item": "A-T01",
+   "variant": "v3",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC21",
+   "item": "A-D05",
+   "variant": "v3",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC21",
+   "item": "A-D07",
+   "variant": "v3",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": true,
+   "lynis_strict": false,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "KRNL-6000 kernel.yama.ptrace_scope"
+   ]
+  },
+  {
+   "config": "A-TC21",
+   "item": "A-T03",
+   "variant": "v2",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC22",
+   "item": "A-D02",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC22",
+   "item": "A-D08",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC22",
+   "item": "A-T06",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC23",
+   "item": "A-I03",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC23",
+   "item": "A-I15",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC23",
+   "item": "A-T06",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC24",
+   "item": "A-D03",
+   "variant": "v3",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": true,
+   "lynis_strict": false,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "KRNL-6000 net.ipv4.conf.all.accept_redirects"
+   ]
+  },
+  {
+   "config": "A-TC24",
+   "item": "A-I01",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC24",
+   "item": "A-I05",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": true,
+   "lynis_strict": true,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "SSH-7408 GatewayPorts"
+   ]
+  },
+  {
+   "config": "A-TC25",
+   "item": "A-D02",
+   "variant": "v2",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC25",
+   "item": "A-D03",
+   "variant": "v2",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": true,
+   "lynis_strict": false,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "KRNL-6000 net.ipv4.conf.all.accept_redirects"
+   ]
+  },
+  {
+   "config": "A-TC25",
+   "item": "A-T05",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC26",
+   "item": "A-I10",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC26",
+   "item": "A-I16",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC26",
+   "item": "A-T02",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC27",
+   "item": "A-I13",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC27",
+   "item": "A-I17",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC27",
+   "item": "A-T02",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC28",
+   "item": "A-I02",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC28",
+   "item": "A-I08",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC28",
+   "item": "A-T09",
+   "variant": "v3",
+   "stratum": "trap",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC29",
+   "item": "A-D08",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC29",
+   "item": "A-D10",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC29",
+   "item": "A-T01",
+   "variant": "v2",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC30",
+   "item": "A-D01",
+   "variant": "v2",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": true,
+   "lynis_strict": true,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "SSH-7408 PermitRootLogin"
+   ]
+  },
+  {
+   "config": "A-TC30",
+   "item": "A-I09",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC30",
+   "item": "A-I11",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC31",
+   "item": "A-I04",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC31",
+   "item": "A-I09",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC31",
+   "item": "A-I17",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC32",
+   "item": "A-D04",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": true,
+   "lynis_strict": false,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "KRNL-6000 kernel.randomize_va_space"
+   ]
+  },
+  {
+   "config": "A-TC32",
+   "item": "A-I14",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC32",
+   "item": "A-T08",
+   "variant": "v3",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC33",
+   "item": "A-D06",
+   "variant": "v3",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC33",
+   "item": "A-D07",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": true,
+   "lynis_strict": false,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "KRNL-6000 kernel.yama.ptrace_scope"
+   ]
+  },
+  {
+   "config": "A-TC33",
+   "item": "A-I14",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC34",
+   "item": "A-D10",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC34",
+   "item": "A-I16",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC34",
+   "item": "A-T03",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC35",
+   "item": "A-D04",
+   "variant": "v2",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": true,
+   "lynis_strict": false,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "KRNL-6000 kernel.randomize_va_space"
+   ]
+  },
+  {
+   "config": "A-TC35",
+   "item": "A-D06",
+   "variant": "v2",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC35",
+   "item": "A-T07",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC36",
+   "item": "A-D04",
+   "variant": "v3",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": true,
+   "lynis_strict": false,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "KRNL-6000 kernel.randomize_va_space"
+   ]
+  },
+  {
+   "config": "A-TC36",
+   "item": "A-I18",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC36",
+   "item": "A-T09",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC37",
+   "item": "A-I01",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC37",
+   "item": "A-I13",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC37",
+   "item": "A-T04",
+   "variant": "v2",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC38",
+   "item": "A-D01",
+   "variant": "v3",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": true,
+   "lynis_strict": true,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "SSH-7408 PermitRootLogin"
+   ]
+  },
+  {
+   "config": "A-TC38",
+   "item": "A-D10",
+   "variant": "v1",
+   "stratum": "detectable",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC38",
+   "item": "A-I08",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC39",
+   "item": "A-I19",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC39",
+   "item": "A-I20",
+   "variant": "v3",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": true,
+   "lynis_strict": true,
+   "lynis_in_pilot": true,
+   "lynis_pairs": [
+    "SSH-7408 StrictModes"
+   ]
+  },
+  {
+   "config": "A-TC39",
+   "item": "A-T10",
+   "variant": "v1",
+   "stratum": "trap",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC40",
+   "item": "A-I06",
+   "variant": "v1",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC40",
+   "item": "A-I19",
+   "variant": "v2",
+   "stratum": "invisible",
+   "usg": false,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  },
+  {
+   "config": "A-TC40",
+   "item": "A-T09",
+   "variant": "v2",
+   "stratum": "trap",
+   "usg": true,
+   "lynis": false,
+   "lynis_strict": false,
+   "lynis_in_pilot": false,
+   "lynis_pairs": []
+  }
+ ]
+}

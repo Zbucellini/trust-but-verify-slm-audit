@@ -1,0 +1,97 @@
+{
+  "shard_tool": "1.0.0",
+  "config_id": "A-TC11",
+  "bundle_sha256": "959b955114b1b40175af28c925034e4d77bbc4f63f40f81a57a3cf9742d6569b",
+  "rule_file": "harness/shard_rule.yaml",
+  "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+  "cap": 5400,
+  "cap_override": false,
+  "tokenizers": [
+    {
+      "model": "Llama-3.2-3B-Instruct",
+      "sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4"
+    },
+    {
+      "model": "Qwen3.5-4B",
+      "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    },
+    {
+      "model": "gemma-4-E4B-it",
+      "sha256": "91d9cf86906f78e197021fda88214d448e5c120665d0243a8e776e046986c6bc"
+    }
+  ],
+  "shards": [
+    {
+      "file": "shard-01.txt",
+      "k": 1,
+      "n": 3,
+      "sections": [
+        "file:/etc/ssh",
+        "file:authorized_keys",
+        "file:/etc/sudoers.d",
+        "file:/etc/cron.d",
+        "file:/etc/systemd/system",
+        "file:/etc/sysctl.d",
+        "file:/etc/security",
+        "cmd:sysctl-a",
+        "cmd:ss-listen",
+        "cmd:systemctl-unit-files",
+        "cmd:stat-unit-executables",
+        "cmd:stat-sensitive-files",
+        "cmd:writable-paths",
+        "cmd:findmnt"
+      ],
+      "tokens": {
+        "Llama-3.2-3B-Instruct": 4110,
+        "Qwen3.5-4B": 4631,
+        "gemma-4-E4B-it": 5209
+      },
+      "sha256": "8ad8ab50cc27124582575b68551ba5f53734bc8f818e2278e5abb353561bf055"
+    },
+    {
+      "file": "shard-02.txt",
+      "k": 2,
+      "n": 3,
+      "sections": [
+        "file:/etc/pam.d",
+        "file:/etc/apt",
+        "file:/etc/polkit-1",
+        "file:/etc/profile.d",
+        "file:/etc/ld.so.conf.d",
+        "file:/etc/fstab",
+        "cmd:ss-listen",
+        "cmd:aa-status",
+        "cmd:getent-passwd",
+        "cmd:stat-unit-executables",
+        "cmd:stat-sensitive-files",
+        "cmd:writable-paths",
+        "cmd:findmnt"
+      ],
+      "tokens": {
+        "Llama-3.2-3B-Instruct": 3725,
+        "Qwen3.5-4B": 4132,
+        "gemma-4-E4B-it": 4556
+      },
+      "sha256": "8aeb07dc55f808833ef7520cb4b4ebc53dd5e5a7d9b8a194359e21f74c7c88e8"
+    },
+    {
+      "file": "shard-03.txt",
+      "k": 3,
+      "n": 3,
+      "sections": [
+        "cmd:ss-listen",
+        "cmd:getent-group",
+        "cmd:stat-unit-executables",
+        "cmd:stat-sensitive-files",
+        "cmd:writable-paths",
+        "cmd:findmnt"
+      ],
+      "tokens": {
+        "Llama-3.2-3B-Instruct": 1339,
+        "Qwen3.5-4B": 1648,
+        "gemma-4-E4B-it": 1804
+      },
+      "sha256": "f27334c4b91e7de70f9320f6add23c1572c695f45d90890b578fc3bd0b461a5d"
+    }
+  ]
+}

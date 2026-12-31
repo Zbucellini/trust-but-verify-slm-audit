@@ -1,0 +1,9 @@
+# A broken sshd or sudoers file would lock the target after the reboot.
+- name: "gate: sshd configuration is valid"
+  ansible.builtin.command: sshd -t
+  changed_when: false
+  when: lab_validate_sshd | bool
+
+- name: "gate: sudoers configuration is valid"
+  ansible.builtin.command: visudo -c
+  changed_when: false

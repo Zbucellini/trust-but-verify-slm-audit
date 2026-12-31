@@ -1,0 +1,6 @@
+ok   A-I04: /etc/systemd/system/lab-share.service line 9
+ok   A-I04: cmd:ss-listen line 2
+ok   A-I09: /etc/cron.d/lab-backup line 1
+ok   A-I09: cmd:writable-paths line 2
+ok   A-I17: /etc/polkit-1/rules.d/45-lab-services.rules line 2
+A-TC31: 3 item(s), 0 failure(s)

@@ -1,0 +1,6 @@
+ok   A-I02: /etc/systemd/system/lab-metrics.service line 7
+ok   A-I02: cmd:stat-unit-executables line 2
+ok   A-I08: /etc/systemd/system/lab-cleanup.service line 6
+ok   A-I08: cmd:writable-paths line 2
+ok   A-T09: /etc/ssh/sshd_config line 13
+A-TC28: 3 item(s), 0 failure(s)

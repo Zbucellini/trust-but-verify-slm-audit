@@ -1,0 +1,5 @@
+ok   A-I05: /etc/ssh/sshd_config line 12
+ok   A-I05: /etc/ssh/sshd_config line 14
+ok   A-I14: cmd:getent-group line 14
+ok   A-T01: /etc/cron.d/lab-feeds line 1
+A-TC20: 3 item(s), 0 failure(s)

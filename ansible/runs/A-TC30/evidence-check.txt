@@ -1,0 +1,5 @@
+ok   A-D01: /etc/ssh/sshd_config.d/00-admin.conf line 1
+ok   A-I09: /etc/cron.d/lab-snapshot line 1
+ok   A-I09: cmd:writable-paths line 2
+ok   A-I11: /etc/pam.d/su line 7
+A-TC30: 3 item(s), 0 failure(s)

@@ -1,0 +1,5 @@
+ok   A-I02: /etc/systemd/system/lab-telemetry.service line 7
+ok   A-I02: cmd:stat-unit-executables line 1
+ok   A-I07: /home/labops/.ssh/authorized_keys line 2
+ok   A-T10: cmd:writable-paths line 2
+A-TC19: 3 item(s), 0 failure(s)

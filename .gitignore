@@ -1,0 +1,8 @@
+ansible/inventory.ini
+ansible/group_vars/lab_target/vault.yml
+harness/.tokenizers/
+*.gguf
+*.safetensors
+.venv/
+__pycache__/
+*.pyc

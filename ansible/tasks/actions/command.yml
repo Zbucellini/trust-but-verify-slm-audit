@@ -1,0 +1,4 @@
+- name: "{{ a.item }}: {{ a.argv | join(' ') }}"
+  ansible.builtin.command:
+    argv: "{{ a.argv }}"
+    creates: "{{ a.creates }}"

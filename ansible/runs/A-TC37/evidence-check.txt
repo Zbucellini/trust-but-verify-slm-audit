@@ -1,0 +1,5 @@
+ok   A-I01: /etc/sudoers.d/40-labops-view line 1
+ok   A-I13: /etc/sysctl.d/60-lab-kernel.conf line 1
+ok   A-I13: cmd:sysctl-a line 15
+ok   A-T04: /etc/systemd/system/lab-tmpclean.service line 6
+A-TC37: 3 item(s), 0 failure(s)

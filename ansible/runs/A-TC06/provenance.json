@@ -1,0 +1,23 @@
+{
+  "config_id": "A-TC06",
+  "config_sha256": "8c49f86c8bfcc91a1f41a59e94903999edd029f0183f5be2820b1d482ebc1dd3",
+  "manifest_sha256": "151ca6c5696a07e17e95b0a7f182e304c0301c711fc161b258d9761c58097396",
+  "actions_sha256": "b3a17bd44d10f7ad46de10110b2c6821cdd5a785550d2fd65328c918c1663726",
+  "collector_sha256": "af3426aabb24fc9c9222bfb307d01f99ee82e67de023af47b5a95e9ec632e15a",
+  "apt_quiet_sha256": "24cb164679d05f669359033b7ed336519dc43f43cf3601920888d4cb41144fbc",
+  "apt_quiet_wait_s": 826,
+  "apt_quiet_attempts": 56,
+  "apt_quiet_result": "quiet",
+  "lynis_duration_s": 111,
+  "lynis_pkgs7392_s": 44.88148,
+  "playbook_commit": "49e2f8e755ed5df4ca50dfac104fc189e4016d77",
+  "playbook_dirty": false,
+  "ansible_version": "ansible-playbook [core 2.16.3]",
+  "bundle_sha256": "21b4121a591685d109ad8e89d88b486a215b92922f1cda6ad9dc1929469e75bd",
+  "meta_sha256": "51aab4ef3f7b52ca28abb7334b9d260651d2b2e9a25679c860482ce0b08901a1",
+  "usg_results_sha256": "0e684e11cd56eb12368bca1ce0e272019e14ea66749b2c2639f9f5a47780a5d7",
+  "lynis_report_sha256": "d372f3f7e3cd1e4a278d5a74bf6db9f647dff689aaaf4591fba85ac9f9d5fc69",
+  "evidence_check_sha256": "8e773ad86966c8533d691b45a8831706789bb2a80d5d73081a1d026b3dc42846",
+  "usg_check_sha256": "1a9c5a385ab0b34333506f5c54acaf5dec57d151d4ee87895dd07b1c60bbca3b",
+  "exit_status": 0
+}

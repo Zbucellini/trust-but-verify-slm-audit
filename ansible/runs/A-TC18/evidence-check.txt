@@ -1,0 +1,4 @@
+ok   A-D09: cmd:systemctl-unit-files line 7
+ok   A-I12: cmd:stat-sensitive-files line 17
+ok   A-T08: /etc/sudoers.d/45-labops-cron line 1
+A-TC18: 3 item(s), 0 failure(s)

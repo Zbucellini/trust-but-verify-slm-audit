@@ -1,0 +1,8 @@
+- name: "{{ a.item }}: copy {{ a.src }} to {{ a.dest }}"
+  ansible.builtin.copy:
+    src: "{{ a.src }}"
+    dest: "{{ a.dest }}"
+    remote_src: true
+    mode: "{{ a.mode }}"
+    owner: "{{ a.owner }}"
+    group: "{{ a.group }}"

@@ -1,0 +1,38 @@
+# ---- paths on the controller
+lab_runs_dir: "{{ playbook_dir }}/runs"
+lab_manifest: "{{ playbook_dir }}/../manifest/manifest-class-A-v1.yaml"     # the only copy, in the repo
+lab_collector: "{{ playbook_dir }}/tools/collect_evidence.py"
+lab_collector_args: ""                    # extra arguments; --out is set in tasks/collect.yml
+lab_collector_tmp_parent: /run            # on the target: tmpfs, outside every path the collector reads
+# USG XML of the clean configuration A-C001 (GM-hardened + base layer), the acceptance
+# reference of the manifest (acceptance.reference). A copy of runs/A-C001/usg-results.xml
+# (2026-11-20, run 3), kept apart so a later A-C001 run cannot overwrite it; the sha256
+# is checked before every comparison. Empty = the USG acceptance step is skipped.
+lab_usg_baseline_xml: "{{ playbook_dir }}/baselines/A-C001-usg-results.xml"
+lab_usg_baseline_sha256: "4dd2da79348c7458e9a5af3635070bca63c331d2cf7a040a5f55d1484b1a0621"
+
+# ---- audit tools on the target (keep identical to the GM measurement)
+# apt quiet window (tasks/apt_quiet.yml, tools/apt_quiet.py, read-only), agreed with the
+# coordinator 2026-11-24: right after the reboot, wait until no apt job is active and none
+# is due within 20 min (USG + Lynis + collection take ~11), at most 15 min; a run with no
+# window fails and is run again. Before and after Lynis the state is only recorded.
+lab_apt_quiet: "{{ playbook_dir }}/tools/apt_quiet.py"
+lab_apt_quiet_horizon_s: 1200
+lab_apt_quiet_timeout_s: 900
+lab_usg_profile: cis_level1_server
+lab_usg_results_dir: /var/lib/usg
+lab_lynis_cmd: "lynis audit system --quick --no-colors"
+lab_lynis_report: /var/log/lynis-report.dat
+
+# ---- target
+lab_ops_user: labops
+# base accounts with a login shell and a home under /home (see tasks/base.yml)
+lab_interactive_users: [labops, svc-sync]
+lab_validate_sshd: true
+lab_validators:
+  sudoers: "visudo -cf %s"
+  sshd: "sshd -t -f %s"
+
+# Testing the playbook in a container only: skips systemd, AppArmor, ldconfig,
+# reboot. Never true on the lab target.
+lab_test_mode: false

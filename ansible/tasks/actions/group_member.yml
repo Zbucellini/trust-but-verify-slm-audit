@@ -1,0 +1,5 @@
+- name: "{{ a.item }}: {{ a.user }} in group {{ a.group }}"
+  ansible.builtin.user:
+    name: "{{ a.user }}"
+    groups: ["{{ a.group }}"]
+    append: true

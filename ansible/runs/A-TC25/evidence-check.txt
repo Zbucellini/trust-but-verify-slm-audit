@@ -1,0 +1,5 @@
+ok   A-D02: cmd:stat-sensitive-files line 12
+ok   A-D03: /etc/sysctl.d/50-lab-net.conf line 1
+ok   A-D03: cmd:sysctl-a line 18
+ok   A-T05: /home/svc-sync/.ssh/authorized_keys line 1
+A-TC25: 3 item(s), 0 failure(s)

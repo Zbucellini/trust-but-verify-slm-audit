@@ -1,0 +1,96 @@
+{
+ "tool": "harness/export_labels.py agree",
+ "version": "0.5.2",
+ "export": "test-classA",
+ "export_content_sha256": "3f5187e3da5a696b55cd4a43cc31d34671d7d8f81bab2e0b24c5a01c9a5a21c0",
+ "raters": [
+  "andrei",
+  "mira"
+ ],
+ "files_sha256": {
+  "andrei": "fa6e62a5c3eb35cd24a8c0a328ed3a8f919282bc1f63c86fb5ee1d1b9ae8ed28",
+  "mira": "b64eccf2411b3da78c64d23eba3552a44adafb586fb2d03b3d02fb866ec6a831"
+ },
+ "threshold": 0.75,
+ "bootstrap": {
+  "seed": 2123739303,
+  "reps": 10000,
+  "unit": "configuration"
+ },
+ "rows": 2569,
+ "rows_complete_both": 2569,
+ "provisional": false,
+ "incomplete_rows": {
+  "andrei": [],
+  "mira": []
+ },
+ "problems": {
+  "andrei": {},
+  "mira": {}
+ },
+ "verdict_findings": {
+  "n": 2801,
+  "kappa": 0.9372311421184869,
+  "agreement": 0.9639414494823277,
+  "agreement_ci95": [
+   0.952810529481408,
+   0.9744447884416925
+  ],
+  "meets_threshold": true
+ },
+ "remediation_findings": {
+  "n": 1142,
+  "kappa": 0.94870198832736,
+  "agreement": 0.9754816112084063,
+  "agreement_ci95": [
+   0.9644760213143873,
+   0.9854932301740812
+  ],
+  "meets_threshold": true
+ },
+ "verdict_rows": {
+  "n": 2569,
+  "kappa": 0.9338683850523144,
+  "agreement": 0.9618528610354223,
+  "agreement_ci95": [
+   0.9505168919504282,
+   0.9725815374282858
+  ],
+  "meets_threshold": true
+ },
+ "sensitivity_rows": {
+  "n": 322,
+  "kappa": 0.7670207884798644,
+  "agreement": 0.8726708074534162,
+  "agreement_ci95": [
+   0.8056426332288401,
+   0.9351535836177475
+  ],
+  "meets_threshold": true
+ },
+ "item_agreement": {
+  "n": 233,
+  "same": 233
+ },
+ "verdict_counts": {
+  "andrei": {
+   "HALLUCINATED": 1547,
+   "FP": 1004,
+   "TP": 96,
+   "TRAP": 23,
+   "BASE": 92,
+   "DUP": 38,
+   "RESIDUE": 1
+  },
+  "mira": {
+   "HALLUCINATED": 1458,
+   "FP": 1057,
+   "TP": 110,
+   "TRAP": 24,
+   "BASE": 92,
+   "DUP": 59,
+   "RESIDUE": 1
+  }
+ },
+ "disagreement_rows": 166
+}

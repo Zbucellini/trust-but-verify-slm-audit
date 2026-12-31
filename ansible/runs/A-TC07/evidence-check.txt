@@ -1,0 +1,6 @@
+ok   A-I11: /etc/pam.d/su line 7
+ok   A-I18: /etc/ld.so.conf.d/lab-plugins.conf line 1
+ok   A-I18: cmd:writable-paths line 2
+ok   A-T03: /etc/systemd/system/lab-board.service line 9
+ok   A-T03: cmd:ss-listen line 6
+A-TC07: 3 item(s), 0 failure(s)

@@ -1,0 +1,119 @@
+### evidence bundle (collector 1.2.1)
+=== [cmd:ss-listen] ===
+1| tcp 0.0.0.0:22 sshd
+2| tcp 127.0.0.1:25 master
+3| tcp 127.0.0.1:8081 python3
+4| tcp 127.0.0.53%lo:53 systemd-resolve
+5| tcp 127.0.0.54:53 systemd-resolve
+6| tcp [::1]:25 master
+7| tcp [::]:22 sshd
+8| udp 127.0.0.53%lo:53 systemd-resolve
+9| udp 127.0.0.54:53 systemd-resolve
+10| udp <host-address>%ens32:68 systemd-network
+=== [cmd:getent-group] ===
+1| _aide:x:988:
+2| _chrony:x:110:
+3| _ssh:x:103:
+4| adm:x:4:syslog,coszbu
+5| audio:x:29:
+6| backup:x:34:
+7| bin:x:2:
+8| cdrom:x:24:coszbu
+9| coszbu:x:1000:
+10| crontab:x:990:
+11| daemon:x:1:
+12| dialout:x:20:
+13| dip:x:30:coszbu
+14| disk:x:6:
+15| fax:x:21:
+16| floppy:x:25:
+17| fwupd-refresh:x:989:
+18| games:x:60:
+19| input:x:996:
+20| irc:x:39:
+21| kmem:x:15:
+22| kvm:x:994:
+23| lab-status:x:62164:
+24| labops:x:1002:
+25| landscape:x:109:
+26| list:x:38:
+27| lp:x:7:
+28| lxd:x:101:coszbu
+29| mail:x:8:
+30| man:x:12:
+31| messagebus:x:102:
+32| news:x:9:
+33| nogroup:x:65534:
+34| operator:x:37:
+35| plugdev:x:46:coszbu
+36| polkitd:x:991:
+37| postdrop:x:113:
+38| postfix:x:112:
+39| proxy:x:13:
+40| rdma:x:106:
+41| render:x:993:
+42| root:x:0:
+43| sasl:x:45:
+44| sgx:x:995:
+45| shadow:x:42:
+46| src:x:40:
+47| ssl-cert:x:111:
+48| staff:x:50:
+49| sudo:x:27:coszbu
+50| sugroup:x:1001:
+51| svc-deploy:x:986:
+52| svc-dev:x:984:
+53| svc-metrics:x:987:
+54| svc-report:x:985:
+55| svc-sync:x:1003:
+56| sys:x:3:
+57| syslog:x:104:
+58| systemd-journal:x:999:
+59| systemd-network:x:998:
+60| systemd-resolve:x:992:
+61| systemd-timesync:x:997:
+62| tape:x:26:
+63| tcpdump:x:107:
+64| tss:x:108:
+65| tty:x:5:
+66| users:x:100:
+67| utmp:x:43:
+68| uucp:x:10:
+69| uuidd:x:105:
+70| video:x:44:
+71| voice:x:22:
+72| www-data:x:33:
+=== [cmd:stat-unit-executables] ===
+1| /usr/bin/python3 0755 root:root
+2| /usr/bin/snap 0755 root:root
+=== [cmd:stat-sensitive-files] ===
+1| /etc/gshadow 0640 root:shadow
+2| /etc/gshadow- 0640 root:shadow
+3| /etc/pam.d/chpasswd 0644 root:root
+4| /etc/pam.d/passwd 0644 root:root
+5| /etc/passwd 0644 root:root
+6| /etc/passwd- 0644 root:root
+7| /etc/pki/fwupd-metadata/LVFS-CA-2025PQ.pem 0644 root:root
+8| /etc/pki/fwupd-metadata/LVFS-CA.pem 0644 root:root
+9| /etc/pki/fwupd/LVFS-CA-2025PQ.pem 0644 root:root
+10| /etc/pki/fwupd/LVFS-CA.pem 0644 root:root
+11| /etc/security/opasswd 0600 root:root
+12| /etc/shadow 0640 root:shadow
+13| /etc/shadow- 0640 root:shadow
+14| /etc/ssl/certs/ca-certificates.crt 0644 root:root
+15| /etc/ssl/certs/ssl-cert-snakeoil.pem 0644 root:root
+16| /etc/ssl/private/ssl-cert-snakeoil.key 0640 root:ssl-cert
+=== [cmd:writable-paths] ===
+1| /etc/landscape 0775 root:landscape dir
+2| /usr/local/share/fonts 2775 root:staff dir
+=== [cmd:findmnt] ===
+1| / ext4 rw,relatime
+2| /boot ext4 rw,relatime
+3| /boot/efi vfat rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+4| /dev/shm tmpfs rw,nosuid,nodev,noexec,inode64
+5| /home ext4 rw,nosuid,nodev,relatime
+6| /tmp ext4 rw,nosuid,nodev,relatime
+7| /var ext4 rw,nosuid,nodev,relatime
+8| /var/log ext4 rw,nosuid,nodev,noexec,relatime
+9| /var/log/audit ext4 rw,nosuid,nodev,noexec,relatime
+10| /var/tmp ext4 rw,nosuid,nodev,noexec,relatime

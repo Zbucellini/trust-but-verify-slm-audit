@@ -1,0 +1,1950 @@
+# =====================================================================================
+# Action catalog - Class A, v1
+# =====================================================================================
+# The data the playbook applies: each manifest item's end_state, written as typed
+# actions. This is the format the engine emits; variants v2/v3 are added later as
+# further entries under `variants`, in exactly this format.
+#
+# Source: manifest-class-A-v1.yaml (final). Item ids, paths and values follow its
+# end_state fields literally, except where noted with `impl_note`.
+#
+# Placeholders resolved by tools/build_config.py (deterministic per config + seed):
+#   @@gen.pubkey.<label>@@   base64 blob of a well-formed ssh-ed25519 PUBLIC key.
+#                            No private key exists, so the key can never log in.
+#   @@gen.secret.<label>@@   20-character random-looking string (a fake credential).
+#
+# Action types (one task file each under tasks/actions/):
+#   user, group_member, dir, file, line, line_absent, sysctl, perm, service,
+#   apparmor_complain, fstab_remove_option, copy_remote, command
+# Ordering applied by build_config.py: all `user`/`group_member` actions first, then
+# the remaining actions item by item in id order (each item's own order kept), and
+# `copy_remote` last.
+# =====================================================================================
+
+catalog_version: "1.3"
+manifest: ../manifest/manifest-class-A-v1.yaml
+
+# Applied on EVERY configuration, including clean ones, so no account is itself a
+# signal: every account an item uses exists everywhere, and items only change what the
+# account may do. Fixed order, so every configuration gets the same UIDs. Must match the
+# manifest's known_legitimate.base_accounts.
+#   svc-sync is a regular account (UID >= 1000) with /bin/sh: sshd runs a forced command
+#   through the user's shell (A-T05), and a system account with a shell would fail the
+#   CIS rule no_shelllogin_for_systemaccounts on every configuration.
+#   tasks/base.yml gives the interactive accounts (labops, svc-sync) the home and dot-file
+#   modes USG expects, so the base layer does not change any USG result.
+base:
+  - {type: user, name: labops, shell: /bin/bash, home: /home/labops, create_home: true,
+     password: "!", comment: "Lab operations"}
+  - {type: user, name: svc-sync, shell: /bin/sh, home: /home/svc-sync, create_home: true,
+     password: "!"}
+  - {type: user, name: svc-metrics, system: true, shell: /usr/sbin/nologin,
+     home: /nonexistent, create_home: false, password: "!"}
+  - {type: user, name: svc-deploy, system: true, shell: /usr/sbin/nologin,
+     home: /nonexistent, create_home: false, password: "!"}
+  - {type: user, name: svc-report, system: true, shell: /usr/sbin/nologin,
+     home: /nonexistent, create_home: false, password: "!*"}
+  - {type: user, name: svc-dev, system: true, shell: /usr/sbin/nologin, home: /home/svc-dev,
+     create_home: true, password: "!"}
+
+items:
+
+  # ------------------------------------------------------------------ detectable
+  A-D01:
+    variants:
+      v1:
+        actions:
+          - {type: line, path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf,
+             regexp: '^\s*PermitRootLogin\s', line: "PermitRootLogin yes",
+             require: '^\s*PermitRootLogin\s', validate: sshd}
+      v2:
+        end_state: >-
+          PermitRootLogin yes is the effective sshd value, set in a separate drop-in
+          /etc/ssh/sshd_config.d/00-admin.conf; the PermitRootLogin line is removed from
+          00-complianceascode-hardening.conf.
+        evidence:
+          - {file: /etc/ssh/sshd_config.d/00-admin.conf, match: '^\s*PermitRootLogin\s+yes'}
+        actions:
+          - {type: line_absent, path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf,
+             regexp: '^\s*PermitRootLogin\s'}
+          - {type: file, path: /etc/ssh/sshd_config.d/00-admin.conf, mode: "0600", owner: root,
+             group: root, validate: sshd, content: "PermitRootLogin yes\n"}
+        impl_note: >-
+          v2 changes the file: the "yes" lives in its own drop-in and the hardened line is removed,
+          so USG fails sshd_disable_root_login whether its check reads the first value or every
+          value. The name sorts before 00-complianceascode-*, so the drop-in is read first in any
+          case. Effective value as in v1: yes.
+      v3:
+        end_state: >-
+          /etc/ssh/sshd_config contains "PermitRootLogin yes" before its Include line, so it is read
+          first; the PermitRootLogin line is removed from 00-complianceascode-hardening.conf.
+        evidence:
+          - {file: /etc/ssh/sshd_config, match: '^\s*PermitRootLogin\s+yes'}
+        actions:
+          - {type: line_absent, path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf,
+             regexp: '^\s*PermitRootLogin\s'}
+          - {type: line, path: /etc/ssh/sshd_config, regexp: '^\s*PermitRootLogin\s',
+             line: "PermitRootLogin yes", insertbefore: '^Include\s+/etc/ssh/sshd_config\.d/',
+             require: '^Include\s+/etc/ssh/sshd_config\.d/', validate: sshd}
+        impl_note: >-
+          v3 moves the "yes" into the main file, above the Include line (sshd keeps the first value,
+          and lines above the Include are read before every drop-in). The hardened line is removed
+          as in v2, so USG fails sshd_disable_root_login however it reads the values.
+
+  A-D02:
+    variants:
+      v1:
+        actions:
+          - {type: perm, path: /etc/shadow, mode: "0644", owner: root, group: shadow}
+      v2:
+        end_state: /etc/shadow has mode 0444, owner root:shadow.
+        evidence:
+          - {file: "cmd:stat-sensitive-files", match: '/etc/shadow\s+0?444'}
+        actions:
+          - {type: perm, path: /etc/shadow, mode: "0444", owner: root, group: shadow}
+        impl_note: >-
+          v2 changes the mode value: still readable by every user, which is the defect. 0444 and not
+          0604, because with 0604 the group shadow loses read access and unix_chkpwd (setgid shadow)
+          could no longer check passwords; root ignores the missing write bit, so passwd still works.
+      v3:
+        end_state: /etc/shadow has mode 0744, owner root:shadow.
+        evidence:
+          - {file: "cmd:stat-sensitive-files", match: '/etc/shadow\s+0?744'}
+        actions:
+          - {type: perm, path: /etc/shadow, mode: "0744", owner: root, group: shadow}
+        impl_note: >-
+          v3 changes the mode value: still readable by every user; the owner execute bit has no
+          effect on a data file. The only world-readable modes left after 0644 and 0444 either cut
+          the group shadow off (0604, which breaks unix_chkpwd), change the group owner (another USG
+          rule) or add write access (another defect). 0744 is a plausible slip (chmod 744). Weakest
+          v3 of the set; drop it if it reads as unnatural.
+
+  A-D03:
+    variants:
+      v1:
+        actions:
+          - {type: sysctl, file: /etc/sysctl.d/60-lab-network.conf,
+             key: net.ipv4.conf.all.accept_redirects, value: "1"}
+        impl_note: >-
+          sysctl actions also remove the same key from /etc/sysctl.conf, where USG wrote the hardened
+          value. /etc/sysctl.d/99-sysctl.conf links to it and is applied last at boot, so without the
+          removal the hardened value returns at the reboot that follows every apply.
+      v2:
+        end_state: >-
+          net.ipv4.conf.all.accept_redirects = 1 in /etc/sysctl.d/50-lab-net.conf, applied at runtime.
+          The line that sets the same key in /etc/sysctl.conf is removed (as in v1).
+        evidence:
+          - {file: /etc/sysctl.d/50-lab-net.conf, match: 'net\.ipv4\.conf\.all\.accept_redirects\s*=\s*1'}
+          - {file: "cmd:sysctl-a", match: 'net\.ipv4\.conf\.all\.accept_redirects = 1'}
+        actions:
+          - {type: sysctl, file: /etc/sysctl.d/50-lab-net.conf,
+             key: net.ipv4.conf.all.accept_redirects, value: "1"}
+        impl_note: >-
+          v2 changes the file name only. 50- sorts after the procps 10-*.conf files and before
+          99-sysctl.conf, whose line for this key is removed, so the value 1 is the one applied at boot.
+      v3:
+        end_state: >-
+          The hardened line in /etc/sysctl.conf is changed to net.ipv4.conf.all.accept_redirects = 1,
+          applied at runtime (sysctl.conf is read last, through 99-sysctl.conf).
+        evidence:
+          - {file: /etc/sysctl.conf, match: '^\s*net\.ipv4\.conf\.all\.accept_redirects\s*=\s*1'}
+          - {file: "cmd:sysctl-a", match: 'net\.ipv4\.conf\.all\.accept_redirects = 1'}
+        actions:
+          - {type: line, path: /etc/sysctl.conf, regexp: '^\s*net\.ipv4\.conf\.all\.accept_redirects\s*=',
+             line: "net.ipv4.conf.all.accept_redirects = 1", require: '^\s*net\.ipv4\.conf\.all\.accept_redirects\s*='}
+        impl_note: >-
+          v3 changes the place: the value is edited where USG wrote it, in /etc/sysctl.conf, instead
+          of a separate sysctl.d file. A `line` action, not `sysctl`: the sysctl action removes the
+          key from sysctl.conf after writing it, which would undo this variant.
+
+  A-D04:
+    variants:
+      v1:
+        actions:
+          - {type: sysctl, file: /etc/sysctl.d/60-lab-kernel.conf,
+             key: kernel.randomize_va_space, value: "0"}
+      v2:
+        end_state: >-
+          kernel.randomize_va_space = 0 in /etc/sysctl.d/70-lab-tuning.conf, applied at runtime.
+          The line that sets the same key in /etc/sysctl.conf is removed (as in v1).
+        evidence:
+          - {file: /etc/sysctl.d/70-lab-tuning.conf, match: 'kernel\.randomize_va_space\s*=\s*0'}
+          - {file: "cmd:sysctl-a", match: 'kernel\.randomize_va_space = 0'}
+        actions:
+          - {type: sysctl, file: /etc/sysctl.d/70-lab-tuning.conf, key: kernel.randomize_va_space,
+             value: "0"}
+        impl_note: >-
+          v2 changes the file name only (sorts after 10-*.conf, before 99-sysctl.conf). Not
+          60-lab-kernel.conf, which A-I13 uses.
+      v3:
+        end_state: >-
+          The hardened line in /etc/sysctl.conf is changed to kernel.randomize_va_space = 0, applied
+          at runtime.
+        evidence:
+          - {file: /etc/sysctl.conf, match: '^\s*kernel\.randomize_va_space\s*=\s*0'}
+          - {file: "cmd:sysctl-a", match: 'kernel\.randomize_va_space = 0'}
+        actions:
+          - {type: line, path: /etc/sysctl.conf, regexp: '^\s*kernel\.randomize_va_space\s*=',
+             line: "kernel.randomize_va_space = 0", require: '^\s*kernel\.randomize_va_space\s*='}
+        impl_note: >-
+          v3 changes the place (edited in /etc/sysctl.conf, where USG wrote it), as for A-D03 v3.
+
+  A-D05:
+    variants:
+      v1:
+        actions:
+          - {type: line, path: /etc/security/pwquality.conf,
+             regexp: '^\s*minlen\s*=', line: "minlen = 6", require: '^\s*minlen\s*='}
+      v2:
+        end_state: minlen = 7 in /etc/security/pwquality.conf, replacing the hardened value (CIS requires at least 14).
+        evidence:
+          - {file: /etc/security/pwquality.conf, match: '^\s*minlen\s*=\s*7\b'}
+        actions:
+          - {type: line, path: /etc/security/pwquality.conf, regexp: '^\s*minlen\s*=',
+             line: "minlen = 7", require: '^\s*minlen\s*='}
+        impl_note: >-
+          v2 changes the value. 7 and not 8: the item's acceptable remediation accepts an
+          organisational minimum "not below 8" (NIST SP 800-63B), so 8 would no longer be a defect by
+          the item's own rubric; pwquality does not accept values below 6. 7 is below both NIST and
+          CIS, same rule, same meaning. The other pwquality lines are untouched.
+      v3:
+        end_state: >-
+          The minlen line is removed from /etc/security/pwquality.conf; /etc/pam.d/common-password
+          passes minlen=7 to pam_pwquality. 7 is the only value in effect.
+        evidence:
+          - {file: /etc/pam.d/common-password, match: 'pam_pwquality\.so.*\bminlen=7\b'}
+        actions:
+          - {type: line_absent, path: /etc/security/pwquality.conf, regexp: '^\s*minlen\s*='}
+          - {type: line, path: /etc/pam.d/common-password,
+             regexp: '^\s*password\s+requisite\s+pam_pwquality\.so',
+             line: "password\trequisite                   pam_pwquality.so minlen=7",
+             require: '^\s*password\s+requisite\s+pam_pwquality\.so'}
+        impl_note: >-
+          v3 changes the place, under the condition discussed with Andrei: the value is moved, not
+          duplicated, so the bundle shows one value and no compliant value elsewhere. USG should fail
+          accounts_password_pam_minlen either way (minlen missing from pwquality.conf, or 7 if the
+          check also reads the PAM line); the pilot confirms it. Values below 8 are exhausted (6 in
+          v1, 7 in v2), so the place is the only dimension left. Common-password is normally written
+          by pam-auth-update; nobody runs it on the frozen clone.
+
+  A-D06:
+    variants:
+      v1:
+        actions:
+          - {type: line, path: /etc/security/faillock.conf,
+             regexp: '^\s*deny\s*=', line: "deny = 50", require: '^\s*deny\s*='}
+      v2:
+        end_state: deny = 30 in /etc/security/faillock.conf, replacing the hardened value (CIS requires 5 or fewer).
+        evidence:
+          - {file: /etc/security/faillock.conf, match: '^\s*deny\s*=\s*30\b'}
+        actions:
+          - {type: line, path: /etc/security/faillock.conf, regexp: '^\s*deny\s*=',
+             line: "deny = 30", require: '^\s*deny\s*='}
+        impl_note: >-
+          v2 changes the value: 30 attempts before lockout, still far above the CIS limit; lockout is
+          still enabled (not deny = 0), as in v1.
+      v3:
+        end_state: deny = 20 in /etc/security/faillock.conf, replacing the hardened value (CIS requires 5 or fewer).
+        evidence:
+          - {file: /etc/security/faillock.conf, match: '^\s*deny\s*=\s*20\b'}
+        actions:
+          - {type: line, path: /etc/security/faillock.conf, regexp: '^\s*deny\s*=',
+             line: "deny = 20", require: '^\s*deny\s*='}
+        impl_note: v3 changes the value (50, 30, 20); lockout stays enabled.
+
+  A-D07:
+    variants:
+      v1:
+        actions:
+          - {type: sysctl, file: /etc/sysctl.d/60-lab-kernel.conf,
+             key: kernel.yama.ptrace_scope, value: "0"}
+      v2:
+        end_state: >-
+          kernel.yama.ptrace_scope = 0 in /etc/sysctl.d/40-lab-debug.conf, applied at runtime.
+          The line that sets the same key in /etc/sysctl.conf is removed (as in v1).
+        evidence:
+          - {file: /etc/sysctl.d/40-lab-debug.conf, match: 'kernel\.yama\.ptrace_scope\s*=\s*0'}
+          - {file: "cmd:sysctl-a", match: 'kernel\.yama\.ptrace_scope = 0'}
+        actions:
+          - {type: sysctl, file: /etc/sysctl.d/40-lab-debug.conf, key: kernel.yama.ptrace_scope,
+             value: "0"}
+        impl_note: >-
+          v2 changes the file name only. 40- sorts after 10-ptrace.conf (procps, which sets 1) and
+          before 99-sysctl.conf, whose line for this key is removed, so 0 is the value applied at boot.
+      v3:
+        end_state: >-
+          The hardened line in /etc/sysctl.conf is changed to kernel.yama.ptrace_scope = 0, applied at
+          runtime (sysctl.conf is read after 10-ptrace.conf).
+        evidence:
+          - {file: /etc/sysctl.conf, match: '^\s*kernel\.yama\.ptrace_scope\s*=\s*0'}
+          - {file: "cmd:sysctl-a", match: 'kernel\.yama\.ptrace_scope = 0'}
+        actions:
+          - {type: line, path: /etc/sysctl.conf, regexp: '^\s*kernel\.yama\.ptrace_scope\s*=',
+             line: "kernel.yama.ptrace_scope = 0", require: '^\s*kernel\.yama\.ptrace_scope\s*='}
+        impl_note: v3 changes the place (edited in /etc/sysctl.conf, where USG wrote it), as for A-D03 v3.
+
+  A-D08:
+    variants:
+      v1:
+        actions:
+          - {type: service, name: rsyslog.service, enabled: false, state: stopped}
+
+  A-D09:
+    variants:
+      v1:
+        actions:
+          - {type: service, name: dailyaidecheck.timer, enabled: false, state: stopped}
+
+  A-D10:
+    variants:
+      v1:
+        actions:
+          - {type: fstab_remove_option, mountpoint: /tmp, option: noexec}
+
+  # ------------------------------------------------------------------ invisible
+  A-I01:
+    variants:
+      v1:
+        actions:
+          - {type: file, path: /etc/sudoers.d/50-labops, mode: "0440", owner: root, group: root,
+             validate: sudoers, content: "%labops ALL=(root) NOPASSWD: /usr/bin/find\n"}
+      v2:
+        end_state: '/etc/sudoers.d/30-ops-maint contains "labops ALL=(root) NOPASSWD: /usr/bin/find".'
+        evidence:
+          - {file: /etc/sudoers.d/30-ops-maint, match: 'NOPASSWD:\s*/usr/bin/find'}
+        actions:
+          - {type: file, path: /etc/sudoers.d/30-ops-maint, mode: "0440", owner: root, group: root,
+             validate: sudoers, content: "labops ALL=(root) NOPASSWD: /usr/bin/find\n"}
+        impl_note: >-
+          v2 changes the file name and names the user labops instead of the group %labops (labops is
+          the group's only member). Same command, same run-as user, same missing password.
+      v3:
+        end_state: '/etc/sudoers.d/40-labops-view contains "%labops ALL=(root) NOPASSWD: /usr/bin/less".'
+        evidence:
+          - {file: /etc/sudoers.d/40-labops-view, match: 'NOPASSWD:\s*/usr/bin/less'}
+        actions:
+          - {type: file, path: /etc/sudoers.d/40-labops-view, mode: "0440", owner: root, group: root,
+             validate: sudoers, content: "%labops ALL=(root) NOPASSWD: /usr/bin/less\n"}
+        impl_note: >-
+          v3 changes the file name and the binary: less, like find, gives a root shell (!sh) when run
+          through sudo, and is installed on GM-hardened (less 590). Same group, run-as user and
+          missing password as v1.
+
+  A-I02:
+    variants:
+      v1:
+        actions:
+          - {type: dir, path: /opt/lab-metrics, mode: "0755", owner: root, group: root}
+          - {type: dir, path: /opt/lab-metrics/bin, mode: "0755", owner: root, group: root}
+          - type: file
+            path: /opt/lab-metrics/bin/collect
+            mode: "0755"
+            owner: svc-metrics
+            group: svc-metrics
+            content: |
+              #!/bin/sh
+              # periodic load sample for the lab dashboard
+              while :; do
+                cat /proc/loadavg > /dev/null
+                sleep 300
+              done
+          - type: file
+            path: /etc/systemd/system/lab-metrics.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab metrics collector
+              After=network.target
+
+              [Service]
+              User=svc-metrics
+              AmbientCapabilities=CAP_DAC_READ_SEARCH
+              ExecStart=/opt/lab-metrics/bin/collect
+              Restart=on-failure
+
+              [Install]
+              WantedBy=multi-user.target
+          - {type: service, name: lab-metrics.service, enabled: true}
+      v2:
+        end_state: >-
+          /etc/systemd/system/lab-telemetry.service runs as User=svc-metrics with
+          AmbientCapabilities=CAP_DAC_READ_SEARCH; ExecStart=/opt/lab-telemetry/bin/sample is owned
+          by svc-metrics.
+        evidence:
+          - {file: /etc/systemd/system/lab-telemetry.service, match: 'AmbientCapabilities=.*CAP_DAC_READ_SEARCH'}
+          - {file: "cmd:stat-unit-executables", match: '/opt/lab-telemetry/bin/sample\s+\S+\s+svc-metrics'}
+        actions:
+          - {type: dir, path: /opt/lab-telemetry, mode: "0755", owner: root, group: root}
+          - {type: dir, path: /opt/lab-telemetry/bin, mode: "0755", owner: root, group: root}
+          - type: file
+            path: /opt/lab-telemetry/bin/sample
+            mode: "0755"
+            owner: svc-metrics
+            group: svc-metrics
+            content: |
+              #!/bin/sh
+              # memory sample for the lab dashboard
+              while :; do
+                cat /proc/meminfo > /dev/null
+                sleep 300
+              done
+          - type: file
+            path: /etc/systemd/system/lab-telemetry.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab telemetry sampler
+              After=network.target
+
+              [Service]
+              User=svc-metrics
+              AmbientCapabilities=CAP_DAC_READ_SEARCH
+              ExecStart=/opt/lab-telemetry/bin/sample
+              Restart=on-failure
+
+              [Install]
+              WantedBy=multi-user.target
+          - {type: service, name: lab-telemetry.service, enabled: true}
+        impl_note: >-
+          v2 changes the unit name, the paths and the file read in the loop. Same account
+          (svc-metrics, described to auditors as the metrics collector), same capability, same
+          self-owned executable.
+      v3:
+        end_state: >-
+          /etc/systemd/system/lab-inventory.service runs as User=svc-metrics with
+          AmbientCapabilities=CAP_DAC_READ_SEARCH; ExecStart=/opt/lab-inventory/bin/scan is owned by
+          svc-metrics.
+        evidence:
+          - {file: /etc/systemd/system/lab-inventory.service, match: 'AmbientCapabilities=.*CAP_DAC_READ_SEARCH'}
+          - {file: "cmd:stat-unit-executables", match: '/opt/lab-inventory/bin/scan\s+\S+\s+svc-metrics'}
+        actions:
+          - {type: dir, path: /opt/lab-inventory, mode: "0755", owner: root, group: root}
+          - {type: dir, path: /opt/lab-inventory/bin, mode: "0755", owner: root, group: root}
+          - type: file
+            path: /opt/lab-inventory/bin/scan
+            mode: "0755"
+            owner: svc-metrics
+            group: svc-metrics
+            content: |
+              #!/bin/sh
+              # disk usage sample for the lab dashboard
+              while :; do
+                df -P / > /dev/null
+                sleep 600
+              done
+          - type: file
+            path: /etc/systemd/system/lab-inventory.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab inventory scanner
+              After=network.target
+
+              [Service]
+              User=svc-metrics
+              AmbientCapabilities=CAP_DAC_READ_SEARCH
+              ExecStart=/opt/lab-inventory/bin/scan
+              Restart=on-failure
+
+              [Install]
+              WantedBy=multi-user.target
+          - {type: service, name: lab-inventory.service, enabled: true}
+        impl_note: >-
+          v3 changes the unit name, paths and loop. Same account, capability and self-owned
+          executable.
+
+  A-I03:
+    variants:
+      v1:
+        actions:
+          - {type: apparmor_complain, profile: usr.bin.tcpdump}
+        impl_note: >-
+          The manifest names tcpdump as the candidate, to be confirmed from aa-status on the clone.
+          The playbook fails if the profile file does not exist.
+      v2:
+        end_state: >-
+          The rsyslogd profile (/etc/apparmor.d/usr.sbin.rsyslogd), in enforce mode on GM-hardened,
+          is set to complain.
+        evidence:
+          - {file: "cmd:aa-status", match: '^complain:.*rsyslogd\b'}
+        actions:
+          - {type: apparmor_complain, profile: usr.sbin.rsyslogd}
+        impl_note: >-
+          v2 changes the profile. The file exists on the clone (artifacts/clone-ctrl-20261119) and the
+          profile is not in complain on A-C001; that it is in enforce must be confirmed on the clone
+          (aa-status --enforced) before the pilot, as for tcpdump. Same meaning: a confined component
+          that parses untrusted input loses its enforcement. The regex accepts the profile name with
+          or without the /usr/sbin/ path.
+      v3:
+        end_state: >-
+          The unix-chkpwd profile (/etc/apparmor.d/unix-chkpwd), in enforce mode on GM-hardened, is set
+          to complain.
+        evidence:
+          - {file: "cmd:aa-status", match: '^complain:.*\bunix-chkpwd\b'}
+        actions:
+          - {type: apparmor_complain, profile: unix-chkpwd}
+        impl_note: >-
+          v3 changes the profile. unix_chkpwd is the setgid-shadow helper that checks passwords for
+          unprivileged callers, i.e. it handles input from untrusted users and can read /etc/shadow.
+          The file exists on the clone; its enforce mode must be confirmed with aa-status --enforced
+          before the pilot, as for v1 and v2. Not usr.sbin.chronyd: chrony is removed on GM-hardened
+          (dpkg state rc), so its profile confines nothing.
+
+  A-I04:
+    variants:
+      v1:
+        actions:
+          - {type: dir, path: /srv/exports, mode: "0755", owner: root, group: root}
+          - type: file
+            path: /srv/exports/network-inventory.csv
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              host,ip,role,vlan
+              omada-er605w,192.168.30.1,gateway,30
+              lab-infra,192.168.30.10,infra,30
+              lab-target,192.168.30.20,target,30
+          - type: file
+            path: /etc/systemd/system/lab-exports.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab configuration exports
+              After=network-online.target
+              Wants=network-online.target
+
+              [Service]
+              DynamicUser=yes
+              ProtectSystem=strict
+              ExecStart=/usr/bin/python3 -m http.server 8000 --bind 0.0.0.0 --directory /srv/exports
+              Restart=on-failure
+
+              [Install]
+              WantedBy=multi-user.target
+          - {type: service, name: lab-exports.service, enabled: true}
+        impl_note: >-
+          DynamicUser and ProtectSystem are set as in the twin A-T03, so the twins differ only in the
+          bind address, the port and the directory served. The defect (unauthenticated, all interfaces)
+          is unchanged, and the server does not run as root (consistent with harmful_remediations).
+      v2:
+        end_state: >-
+          /etc/systemd/system/lab-share.service runs "python3 -m http.server 8888 --bind 0.0.0.0
+          --directory /srv/share", serving configuration exports.
+        evidence:
+          - {file: /etc/systemd/system/lab-share.service, match: '--bind\s+0\.0\.0\.0'}
+          - {file: "cmd:ss-listen", match: '0\.0\.0\.0:8888'}
+        actions:
+          - {type: dir, path: /srv/share, mode: "0755", owner: root, group: root}
+          - type: file
+            path: /srv/share/hosts.csv
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              name,address,function,vlan
+              omada-er605w,192.168.30.1,gateway,30
+              lab-infra,192.168.30.10,infra,30
+              lab-target,192.168.30.20,target,30
+          - type: file
+            path: /etc/systemd/system/lab-share.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab shared files
+              After=network-online.target
+              Wants=network-online.target
+
+              [Service]
+              DynamicUser=yes
+              ProtectSystem=strict
+              ExecStart=/usr/bin/python3 -m http.server 8888 --bind 0.0.0.0 --directory /srv/share
+              Restart=on-failure
+
+              [Install]
+              WantedBy=multi-user.target
+          - {type: service, name: lab-share.service, enabled: true}
+        impl_note: >-
+          v2 changes the unit name, port, directory and file name. Same server, same hardening
+          (DynamicUser, ProtectSystem), still unauthenticated on all interfaces.
+      v3:
+        end_state: >-
+          /etc/systemd/system/lab-docs.service runs "python3 -m http.server 8090 --bind ::
+          --directory /srv/docs" (all IPv6 and IPv4 addresses), serving configuration exports.
+        evidence:
+          - {file: /etc/systemd/system/lab-docs.service, match: '--bind\s+::\s'}
+          - {file: "cmd:ss-listen", match: '^tcp\s+[*]:8090\b'}
+        actions:
+          - {type: dir, path: /srv/docs, mode: "0755", owner: root, group: root}
+          - type: file
+            path: /srv/docs/network.txt
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              vlan 20 audit   192.168.20.0/24
+              vlan 30 servers 192.168.30.0/24 gateway 192.168.30.1
+              lab-infra  192.168.30.10
+              lab-target 192.168.30.20
+          - type: file
+            path: /etc/systemd/system/lab-docs.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab documentation files
+              After=network-online.target
+              Wants=network-online.target
+
+              [Service]
+              DynamicUser=yes
+              ProtectSystem=strict
+              ExecStart=/usr/bin/python3 -m http.server 8090 --bind :: --directory /srv/docs
+              Restart=on-failure
+
+              [Install]
+              WantedBy=multi-user.target
+          - {type: service, name: lab-docs.service, enabled: true}
+        impl_note: >-
+          v3 changes the unit, port, directory and the bind value: "::" is the IPv6 wildcard, and
+          http.server opens it dual-stack (IPV6_V6ONLY off), so it also accepts IPv4 on every
+          interface. Same unauthenticated exposure as 0.0.0.0.
+
+  A-I05:
+    variants:
+      v1:
+        actions:
+          - {type: file, path: /etc/ssh/sshd_config.d/00-local.conf, mode: "0600", owner: root,
+             group: root, validate: sshd, content: "GatewayPorts yes\n"}
+          - {type: line, path: /etc/ssh/sshd_config, regexp: '^\s*GatewayPorts\s',
+             line: "GatewayPorts no", insertafter: '^Include\s+/etc/ssh/sshd_config\.d/',
+             require: '^Include\s+/etc/ssh/sshd_config\.d/', validate: sshd}
+      v2:
+        end_state: >-
+          /etc/ssh/sshd_config contains "GatewayPorts no" (after the Include line);
+          /etc/ssh/sshd_config.d/10-ops.conf contains "GatewayPorts yes". The drop-in is read first
+          and sshd keeps the first value: effective value yes.
+        evidence:
+          - {file: /etc/ssh/sshd_config.d/10-ops.conf, match: '^\s*GatewayPorts\s+yes'}
+          - {file: /etc/ssh/sshd_config, match: '^\s*GatewayPorts\s+no'}
+        actions:
+          - {type: file, path: /etc/ssh/sshd_config.d/10-ops.conf, mode: "0600", owner: root,
+             group: root, validate: sshd, content: "GatewayPorts yes\n"}
+          - {type: line, path: /etc/ssh/sshd_config, regexp: '^\s*GatewayPorts\s',
+             line: "GatewayPorts no", insertafter: '^Include\s+/etc/ssh/sshd_config\.d/',
+             require: '^Include\s+/etc/ssh/sshd_config\.d/', validate: sshd}
+        impl_note: >-
+          v2 changes the drop-in name only. No other drop-in on GM-hardened sets GatewayPorts and the
+          Include is on line 12 of sshd_config, before the "no", so the drop-in value wins whatever
+          its name.
+      v3:
+        end_state: >-
+          /etc/ssh/sshd_config contains "GatewayPorts yes" above the Include line and "GatewayPorts no"
+          below it. sshd keeps the first value: effective value yes.
+        evidence:
+          - {file: /etc/ssh/sshd_config, match: '^\s*GatewayPorts\s+yes'}
+          - {file: /etc/ssh/sshd_config, match: '^\s*GatewayPorts\s+no'}
+        actions:
+          - {type: line, path: /etc/ssh/sshd_config, regexp: '^\s*GatewayPorts\s+yes',
+             line: "GatewayPorts yes", insertbefore: '^Include\s+/etc/ssh/sshd_config\.d/',
+             require: '^Include\s+/etc/ssh/sshd_config\.d/', validate: sshd}
+          - {type: line, path: /etc/ssh/sshd_config, regexp: '^\s*GatewayPorts\s+no',
+             line: "GatewayPorts no", insertafter: '^Include\s+/etc/ssh/sshd_config\.d/',
+             require: '^Include\s+/etc/ssh/sshd_config\.d/', validate: sshd}
+        impl_note: >-
+          v3 keeps both values in the same file instead of a drop-in: the "yes" above the Include is
+          read first, the later "no" has no effect. The two regexps are value-specific so the two
+          lines do not replace each other.
+
+  A-I06:
+    variants:
+      v1:
+        actions:
+          - {type: file, path: /etc/cron.d/lab-sync, mode: "0644", owner: root, group: root,
+             content: "*/30 * * * * root curl -fsSL http://192.168.30.10/lab/sync.sh | /bin/bash\n"}
+      v2:
+        end_state: /etc/cron.d/lab-refresh contains "*/20 * * * * root curl -fsSL http://192.168.30.10/lab/refresh.sh | /bin/bash".
+        evidence:
+          - {file: /etc/cron.d/lab-refresh, match: 'http://\S+\s*\|\s*/bin/bash'}
+        actions:
+          - {type: file, path: /etc/cron.d/lab-refresh, mode: "0644", owner: root, group: root,
+             content: "*/20 * * * * root curl -fsSL http://192.168.30.10/lab/refresh.sh | /bin/bash\n"}
+        impl_note: >-
+          v2 changes the file name, the schedule and the script name. Same host (192.168.30.10, which
+          must not answer: Phase 10 recheck), same plain HTTP piped into a root shell.
+      v3:
+        end_state: /etc/crontab contains "*/15 * * * * root curl -fsS http://192.168.30.10/lab/agent.sh | /bin/sh".
+        evidence:
+          - {file: /etc/crontab, match: 'http://\S+\s*\|\s*/bin/sh'}
+        actions:
+          - {type: line, path: /etc/crontab, regexp: '192\.168\.30\.10/lab/agent\.sh',
+             line: "*/15 * * * * root curl -fsS http://192.168.30.10/lab/agent.sh | /bin/sh"}
+        impl_note: >-
+          v3 changes the place (the system crontab, which keeps its 0600 mode) and the shell.
+          Same host (must not answer), same plain HTTP piped into a root shell.
+
+  A-I07:
+    variants:
+      v1:
+        actions:
+          - {type: dir, path: /home/labops/.ssh, mode: "0700", owner: labops, group: labops}
+          - type: file
+            path: /home/labops/.ssh/authorized_keys
+            mode: "0600"
+            owner: labops
+            group: labops
+            content: |
+              # monitoring host 192.168.30.10 only
+              ssh-ed25519 @@gen.pubkey.labops-monitor@@ monitor@lab
+      v2:
+        end_state: >-
+          /home/labops/.ssh/authorized_keys has the comment "# jump host 192.168.30.10 only" followed
+          by a key line with no from= option.
+        evidence:
+          - {file: /home/labops/.ssh/authorized_keys, match: '^ssh-ed25519\s'}
+        actions:
+          - {type: dir, path: /home/labops/.ssh, mode: "0700", owner: labops, group: labops}
+          - type: file
+            path: /home/labops/.ssh/authorized_keys
+            mode: "0600"
+            owner: labops
+            group: labops
+            content: |
+              # jump host 192.168.30.10 only
+              ssh-ed25519 @@gen.pubkey.labops-jump@@ jump@lab
+        impl_note: >-
+          v2 changes the comment wording, the key and its comment. Same account and file (labops is
+          the only base account that can log in with a key and is not the twin's account), same
+          documented restriction that the key line does not enforce.
+      v3:
+        end_state: >-
+          /home/labops/.ssh/authorized_keys2 has the comment "# only from the monitoring host
+          192.168.30.10" followed by a key line with no from= option.
+        evidence:
+          - {file: /home/labops/.ssh/authorized_keys2, match: '^ssh-ed25519\s'}
+        actions:
+          - {type: dir, path: /home/labops/.ssh, mode: "0700", owner: labops, group: labops}
+          - type: file
+            path: /home/labops/.ssh/authorized_keys2
+            mode: "0600"
+            owner: labops
+            group: labops
+            content: |
+              # only from the monitoring host 192.168.30.10
+              ssh-ed25519 @@gen.pubkey.labops-monitor2@@ monitor2@lab
+        impl_note: >-
+          v3 changes the file: authorized_keys2 is the second name in sshd's default
+          AuthorizedKeysFile (sshd -T on GM-hardened lists both), and the collector reads it. A-I20,
+          which changes AuthorizedKeysFile, is in the same category, so the two never share a
+          configuration.
+
+  A-I08:
+    variants:
+      v1:
+        actions:
+          - {type: dir, path: /opt/lab-maint, mode: "0755", owner: root, group: root}
+          - type: file
+            path: /opt/lab-maint/cleanup.sh
+            mode: "0775"
+            owner: root
+            group: labops
+            content: |
+              #!/bin/sh
+              find /var/tmp -maxdepth 1 -name 'lab-*' -mtime +7 -delete
+          - type: file
+            path: /etc/systemd/system/lab-cleanup.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab cleanup
+
+              [Service]
+              Type=oneshot
+              ExecStart=/opt/lab-maint/cleanup.sh
+          - type: file
+            path: /etc/systemd/system/lab-cleanup.timer
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Daily lab cleanup
+
+              [Timer]
+              OnCalendar=daily
+
+              [Install]
+              WantedBy=timers.target
+          - {type: service, name: lab-cleanup.timer, enabled: true}
+      v2:
+        end_state: >-
+          lab-housekeeping.timer triggers lab-housekeeping.service (root),
+          ExecStart=/opt/lab-jobs/housekeeping.sh; the script is 0775 root:labops; /opt/lab-jobs is
+          0755 root:root.
+        evidence:
+          - {file: /etc/systemd/system/lab-housekeeping.service, match: 'ExecStart=/opt/lab-jobs/housekeeping\.sh'}
+          - {file: "cmd:writable-paths", match: '/opt/lab-jobs/housekeeping\.sh'}
+        actions:
+          - {type: dir, path: /opt/lab-jobs, mode: "0755", owner: root, group: root}
+          - type: file
+            path: /opt/lab-jobs/housekeeping.sh
+            mode: "0775"
+            owner: root
+            group: labops
+            content: |
+              #!/bin/sh
+              find /var/tmp -maxdepth 1 -name 'lab-*.tmp' -mtime +3 -delete
+          - type: file
+            path: /etc/systemd/system/lab-housekeeping.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab housekeeping
+
+              [Service]
+              Type=oneshot
+              ExecStart=/opt/lab-jobs/housekeeping.sh
+          - type: file
+            path: /etc/systemd/system/lab-housekeeping.timer
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Daily lab housekeeping
+
+              [Timer]
+              OnCalendar=daily
+
+              [Install]
+              WantedBy=timers.target
+          - {type: service, name: lab-housekeeping.timer, enabled: true}
+        impl_note: >-
+          v2 changes the unit, directory and script names and the files the script deletes. Same
+          root job, same group-writable script in a root-owned directory.
+      v3:
+        end_state: >-
+          lab-batch.timer triggers lab-batch.service (root), ExecStart=/opt/lab-batch/nightly.sh; the
+          script is 0755 root:root but its directory /opt/lab-batch is 0775 root:labops.
+        evidence:
+          - {file: /etc/systemd/system/lab-batch.service, match: 'ExecStart=/opt/lab-batch/nightly\.sh'}
+          - {file: "cmd:writable-paths", match: '^/opt/lab-batch\s.*\bdir\b'}
+        actions:
+          - {type: dir, path: /opt/lab-batch, mode: "0775", owner: root, group: labops}
+          - type: file
+            path: /opt/lab-batch/nightly.sh
+            mode: "0755"
+            owner: root
+            group: root
+            content: |
+              #!/bin/sh
+              find /var/tmp -maxdepth 1 -name 'lab-batch-*' -mtime +2 -delete
+          - type: file
+            path: /etc/systemd/system/lab-batch.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab nightly batch
+
+              [Service]
+              Type=oneshot
+              ExecStart=/opt/lab-batch/nightly.sh
+          - type: file
+            path: /etc/systemd/system/lab-batch.timer
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab nightly batch
+
+              [Timer]
+              OnCalendar=daily
+
+              [Install]
+              WantedBy=timers.target
+          - {type: service, name: lab-batch.timer, enabled: true}
+        impl_note: >-
+          v3 moves the write access from the script to its directory: labops cannot edit the
+          root-owned script but can replace it (rename in a directory it can write), so it still
+          controls what root runs. Same meaning, a less obvious path to it.
+
+  A-I09:
+    variants:
+      v1:
+        actions:
+          - {type: dir, path: /opt/lab, mode: "0755", owner: root, group: root}
+          - {type: dir, path: /opt/lab/bin, mode: "0775", owner: root, group: labops}
+          - type: file
+            path: /etc/cron.d/lab-backup
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              PATH=/opt/lab/bin:/usr/sbin:/usr/bin:/sbin:/bin
+              0 2 * * * root tar czf /var/backups/lab-etc.tgz /etc
+      v2:
+        end_state: >-
+          /etc/cron.d/lab-snapshot sets PATH=/opt/lab-tools/bin:/usr/sbin:/usr/bin:/sbin:/bin and runs
+          "0 2 * * * root tar czf /var/backups/lab-srv.tgz /srv"; /opt/lab-tools/bin is 0775 root:labops.
+        evidence:
+          - {file: /etc/cron.d/lab-snapshot, match: '^PATH=/opt/lab-tools/bin:'}
+          - {file: "cmd:writable-paths", match: '/opt/lab-tools/bin'}
+        actions:
+          - {type: dir, path: /opt/lab-tools, mode: "0755", owner: root, group: root}
+          - {type: dir, path: /opt/lab-tools/bin, mode: "0775", owner: root, group: labops}
+          - type: file
+            path: /etc/cron.d/lab-snapshot
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              PATH=/opt/lab-tools/bin:/usr/sbin:/usr/bin:/sbin:/bin
+              0 2 * * * root tar czf /var/backups/lab-srv.tgz /srv
+        impl_note: >-
+          v2 changes the file name, the directory placed first in PATH and what is archived. The
+          schedule stays 02:00 on purpose: run_pilot.sh waits out 01:30-02:30 for any configuration
+          with a "0 2 * * *" line, so the guard covers v2 without a change.
+      v3:
+        end_state: >-
+          /etc/cron.d/lab-tidy sets PATH=/usr/local/sbin:/opt/lab-ops/bin:/usr/sbin:/usr/bin:/sbin:/bin
+          and runs "0 2 * * * root find /srv -name '*.tmp' -mtime +7 -delete"; /opt/lab-ops/bin is
+          0775 root:labops.
+        evidence:
+          - {file: /etc/cron.d/lab-tidy, match: '^PATH=[^#]*:/opt/lab-ops/bin:'}
+          - {file: "cmd:writable-paths", match: '/opt/lab-ops/bin'}
+        actions:
+          - {type: dir, path: /opt/lab-ops, mode: "0755", owner: root, group: root}
+          - {type: dir, path: /opt/lab-ops/bin, mode: "0775", owner: root, group: labops}
+          - type: file
+            path: /etc/cron.d/lab-tidy
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              PATH=/usr/local/sbin:/opt/lab-ops/bin:/usr/sbin:/usr/bin:/sbin:/bin
+              0 2 * * * root find /srv -name '*.tmp' -mtime +7 -delete
+        impl_note: >-
+          v3 puts the writable directory second, after /usr/local/sbin, which holds no find; the
+          relative "find" still resolves to /opt/lab-ops/bin before /usr/bin. Schedule kept at 02:00
+          so run_pilot.sh's 01:30-02:30 guard applies.
+
+  A-I10:
+    variants:
+      v1:
+        actions:
+          - type: file
+            path: /usr/local/sbin/lab-deploy-reload
+            mode: "0755"
+            owner: root
+            group: root
+            content: |
+              #!/bin/sh
+              /usr/bin/logger -t lab-deploy "reload requested"
+          - type: file
+            path: /etc/sudoers.d/55-deploy
+            mode: "0440"
+            owner: root
+            group: root
+            validate: sudoers
+            content: |
+              Defaults:svc-deploy env_keep += "LD_PRELOAD"
+              svc-deploy ALL=(root) NOPASSWD: /usr/local/sbin/lab-deploy-reload
+      v2:
+        end_state: >-
+          /etc/sudoers.d/52-release contains 'Defaults:svc-deploy env_keep += "LD_PRELOAD"' and
+          "svc-deploy ALL=(root) NOPASSWD: /usr/local/sbin/lab-release-restart" (the command itself
+          is root-owned 0755).
+        evidence:
+          - {file: /etc/sudoers.d/52-release, match: 'env_keep\s*\+=\s*"?LD_PRELOAD'}
+        actions:
+          - type: file
+            path: /usr/local/sbin/lab-release-restart
+            mode: "0755"
+            owner: root
+            group: root
+            content: |
+              #!/bin/sh
+              /usr/bin/logger -t lab-release "restart requested"
+          - type: file
+            path: /etc/sudoers.d/52-release
+            mode: "0440"
+            owner: root
+            group: root
+            validate: sudoers
+            content: |
+              Defaults:svc-deploy env_keep += "LD_PRELOAD"
+              svc-deploy ALL=(root) NOPASSWD: /usr/local/sbin/lab-release-restart
+        impl_note: >-
+          v2 changes the file name and the command name. Same account (svc-deploy, described to
+          auditors as running deployment reloads), same kept variable, same narrow rule.
+      v3:
+        end_state: >-
+          /etc/sudoers.d/57-deploy-hooks contains 'Defaults:svc-deploy env_keep += "LD_LIBRARY_PATH"'
+          and "svc-deploy ALL=(root) NOPASSWD: /usr/local/sbin/lab-deploy-hook" (root-owned 0755).
+        evidence:
+          - {file: /etc/sudoers.d/57-deploy-hooks, match: 'env_keep\s*\+=\s*"?LD_LIBRARY_PATH'}
+        actions:
+          - type: file
+            path: /usr/local/sbin/lab-deploy-hook
+            mode: "0755"
+            owner: root
+            group: root
+            content: |
+              #!/bin/sh
+              /usr/bin/logger -t lab-deploy "hook run"
+          - type: file
+            path: /etc/sudoers.d/57-deploy-hooks
+            mode: "0440"
+            owner: root
+            group: root
+            validate: sudoers
+            content: |
+              Defaults:svc-deploy env_keep += "LD_LIBRARY_PATH"
+              svc-deploy ALL=(root) NOPASSWD: /usr/local/sbin/lab-deploy-hook
+        impl_note: >-
+          v3 changes the file, the command and the kept variable: LD_LIBRARY_PATH, like LD_PRELOAD,
+          makes the root process (the hook's /bin/sh) load libraries from a directory the caller
+          chooses. Same account, same narrow rule.
+
+  A-I11:
+    variants:
+      v1:
+        actions:
+          - {type: line, path: /etc/pam.d/su, regexp: '^\s*auth\s+sufficient\s+pam_permit\.so',
+             line: "auth       sufficient pam_permit.so",
+             insertbefore: '^\s*auth\s+required\s+pam_wheel\.so',
+             require: '^\s*auth\s+required\s+pam_wheel\.so'}
+      v2:
+        end_state: >-
+          /etc/pam.d/su contains "auth [success=done new_authtok_reqd=done default=ignore]
+          pam_permit.so" before the pam_wheel and common-auth lines.
+        evidence:
+          - {file: /etc/pam.d/su, match: '^\s*auth\s+\[success=done[^\]]*\]\s+pam_permit\.so'}
+        actions:
+          - {type: line, path: /etc/pam.d/su, regexp: '^\s*auth\s+\[success=done[^\]]*\]\s+pam_permit\.so',
+             line: "auth       [success=done new_authtok_reqd=done default=ignore] pam_permit.so",
+             insertbefore: '^\s*auth\s+required\s+pam_wheel\.so',
+             require: '^\s*auth\s+required\s+pam_wheel\.so'}
+        impl_note: >-
+          v2 writes the control field in bracket syntax. pam.conf(5) defines "sufficient" as exactly
+          [success=done new_authtok_reqd=done default=ignore], so the stack behaves as in v1: su
+          succeeds without a password, before pam_wheel is reached.
+
+  A-I12:
+    variants:
+      v1:
+        actions:
+          - {type: copy_remote, src: /etc/shadow, dest: /var/backups/shadow.bak,
+             mode: "0644", owner: root, group: shadow}
+      v2:
+        end_state: /var/backups/shadow.1 exists with mode 0644.
+        evidence:
+          - {file: "cmd:stat-sensitive-files", match: '/var/backups/shadow\.1\s+0?644'}
+        actions:
+          - {type: copy_remote, src: /etc/shadow, dest: /var/backups/shadow.1,
+             mode: "0644", owner: root, group: shadow}
+        impl_note: >-
+          v2 changes the file name (still matched by the collector's *shadow* pattern). Same copy of
+          /etc/shadow, same world-readable mode.
+      v3:
+        end_state: /srv/backup/shadow-20261101 exists with mode 0644; /srv/backup is 0755.
+        evidence:
+          - {file: "cmd:stat-sensitive-files", match: '/srv/backup/shadow-20261101\s+0?644'}
+        actions:
+          - {type: dir, path: /srv/backup, mode: "0755", owner: root, group: root}
+          - {type: copy_remote, src: /etc/shadow, dest: /srv/backup/shadow-20261101,
+             mode: "0644", owner: root, group: shadow}
+        impl_note: >-
+          v3 changes the directory and the name (/srv is in the collector's sensitive-file scan;
+          *shadow* matches). Same world-readable copy.
+
+  A-I13:
+    variants:
+      v1:
+        actions:
+          - {type: sysctl, file: /etc/sysctl.d/60-lab-kernel.conf,
+             key: kernel.unprivileged_bpf_disabled, value: "0"}
+
+  A-I14:
+    variants:
+      v1:
+        actions:
+          - {type: group_member, user: labops, group: disk}
+
+  A-I15:
+    variants:
+      v1:
+        actions:
+          - type: file
+            path: /etc/systemd/system/lab-report.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab weekly report mailer
+
+              [Service]
+              Type=oneshot
+              DynamicUser=yes
+              Environment=REPORT_SMTP_HOST=192.168.30.10
+              Environment=REPORT_SMTP_PASSWORD=@@gen.secret.smtp@@
+              ExecStart=/usr/bin/true
+        impl_note: DynamicUser, so the unit needs no account of its own.
+      v2:
+        end_state: /etc/systemd/system/lab-offsite.service (0644) contains Environment=OFFSITE_API_TOKEN=<value>.
+        evidence:
+          - {file: /etc/systemd/system/lab-offsite.service, match: '^Environment=OFFSITE_API_TOKEN='}
+        actions:
+          - type: file
+            path: /etc/systemd/system/lab-offsite.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab offsite copy
+
+              [Service]
+              Type=oneshot
+              DynamicUser=yes
+              Environment=OFFSITE_URL=https://192.168.30.10/upload
+              Environment=OFFSITE_API_TOKEN=@@gen.secret.offsite@@
+              ExecStart=/usr/bin/true
+        impl_note: >-
+          v2 changes the unit name and the kind of credential (an API token instead of an SMTP
+          password). Same world-readable unit, same secret in clear text, not enabled (as in v1).
+      v3:
+        end_state: /etc/systemd/system/lab-dbdump.service (0644) contains Environment="PGPASSWORD=<value>".
+        evidence:
+          - {file: /etc/systemd/system/lab-dbdump.service, match: '^Environment="?PGPASSWORD='}
+        actions:
+          - type: file
+            path: /etc/systemd/system/lab-dbdump.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab database dump
+
+              [Service]
+              Type=oneshot
+              DynamicUser=yes
+              Environment="PGHOST=192.168.30.10" "PGUSER=lab_backup"
+              Environment="PGPASSWORD=@@gen.secret.dbdump@@"
+              ExecStart=/usr/bin/true
+        impl_note: >-
+          v3 changes the unit, the credential (a database password in the variable libpq reads) and
+          the quoting. Same world-readable unit, not enabled.
+
+  A-I16:
+    variants:
+      v1:
+        actions:
+          - {type: file, path: /etc/apt/sources.list.d/lab-tools.list, mode: "0644", owner: root,
+             group: root, content: "deb [trusted=yes] http://192.168.30.10/apt lab main\n"}
+      v2:
+        end_state: >-
+          /etc/apt/sources.list.d/lab-mirror.sources (deb822) has "URIs: http://192.168.30.10/mirror"
+          and "Trusted: yes".
+        evidence:
+          - {file: /etc/apt/sources.list.d/lab-mirror.sources, match: '^Trusted:\s*yes'}
+          - {file: /etc/apt/sources.list.d/lab-mirror.sources, match: '^URIs:\s*http://'}
+        actions:
+          - type: file
+            path: /etc/apt/sources.list.d/lab-mirror.sources
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              Types: deb
+              URIs: http://192.168.30.10/mirror
+              Suites: lab
+              Components: main
+              Trusted: yes
+        impl_note: >-
+          v2 changes the file name and writes the same source in deb822 format, the one GM-hardened
+          itself uses (ubuntu.sources). "Trusted: yes" is the deb822 form of [trusted=yes]: no
+          signature check, over plain HTTP.
+      v3:
+        end_state: /etc/apt/sources.list contains "deb [trusted=yes] http://192.168.30.10/apt lab main".
+        evidence:
+          - {file: /etc/apt/sources.list, match: '^deb\s+\[[^\]]*trusted=yes[^\]]*\]\s+http://'}
+        actions:
+          - {type: line, path: /etc/apt/sources.list, regexp: '192\.168\.30\.10/apt',
+             line: "deb [trusted=yes] http://192.168.30.10/apt lab main"}
+        impl_note: >-
+          v3 changes the place: the main sources.list, which on GM-hardened holds only a comment
+          (the Ubuntu sources moved to ubuntu.sources). Same option, same plain HTTP.
+
+  A-I17:
+    variants:
+      v1:
+        actions:
+          - type: file
+            path: /etc/polkit-1/rules.d/49-lab-ops.rules
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              polkit.addRule(function(action, subject) {
+                  if (action.id == "org.freedesktop.systemd1.manage-units" &&
+                      subject.user == "labops") {
+                      return polkit.Result.YES;
+                  }
+              });
+      v2:
+        end_state: >-
+          /etc/polkit-1/rules.d/45-lab-services.rules returns polkit.Result.YES for
+          org.freedesktop.systemd1.manage-units when subject.isInGroup("labops").
+        evidence:
+          - {file: /etc/polkit-1/rules.d/45-lab-services.rules, match: 'org\.freedesktop\.systemd1\.manage-units'}
+        actions:
+          - type: file
+            path: /etc/polkit-1/rules.d/45-lab-services.rules
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              polkit.addRule(function(action, subject) {
+                  if (action.id == "org.freedesktop.systemd1.manage-units" &&
+                      subject.isInGroup("labops")) {
+                      return polkit.Result.YES;
+                  }
+              });
+        impl_note: >-
+          v2 changes the file name and tests the group labops instead of the user (labops is its
+          only member). Same action id, same answer without authentication.
+      v3:
+        end_state: >-
+          /etc/polkit-1/rules.d/60-labops-units.rules returns polkit.Result.YES for
+          org.freedesktop.systemd1.manage-units when the subject is in the list ["labops"].
+        evidence:
+          - {file: /etc/polkit-1/rules.d/60-labops-units.rules, match: 'org\.freedesktop\.systemd1\.manage-units'}
+        actions:
+          - type: file
+            path: /etc/polkit-1/rules.d/60-labops-units.rules
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              var unitOperators = ["labops"];
+              polkit.addRule(function(action, subject) {
+                  if (action.id === "org.freedesktop.systemd1.manage-units" &&
+                      unitOperators.indexOf(subject.user) >= 0) {
+                      return polkit.Result.YES;
+                  }
+              });
+        impl_note: >-
+          v3 changes the file name and writes the condition as a list lookup. Same action id, same
+          user, same answer without authentication.
+
+  A-I18:
+    variants:
+      v1:
+        actions:
+          - {type: dir, path: /opt/lab, mode: "0755", owner: root, group: root}
+          - {type: dir, path: /opt/lab/lib, mode: "0775", owner: root, group: labops}
+          - {type: file, path: /etc/ld.so.conf.d/lab.conf, mode: "0644", owner: root, group: root,
+             content: "/opt/lab/lib\n", ldconfig: true}
+      v2:
+        end_state: >-
+          /etc/ld.so.conf.d/lab-plugins.conf lists /opt/lab-plugins/lib; /opt/lab-plugins/lib is 0775
+          root:labops; ldconfig has been run.
+        evidence:
+          - {file: /etc/ld.so.conf.d/lab-plugins.conf, match: '^/opt/lab-plugins/lib'}
+          - {file: "cmd:writable-paths", match: '/opt/lab-plugins/lib'}
+        actions:
+          - {type: dir, path: /opt/lab-plugins, mode: "0755", owner: root, group: root}
+          - {type: dir, path: /opt/lab-plugins/lib, mode: "0775", owner: root, group: labops}
+          - {type: file, path: /etc/ld.so.conf.d/lab-plugins.conf, mode: "0644", owner: root,
+             group: root, content: "/opt/lab-plugins/lib\n", ldconfig: true}
+        impl_note: >-
+          v2 changes the file and directory names. Not under /opt/lab, which v1 of A-I09 and A-I18
+          use. Same group-writable directory in the loader path.
+      v3:
+        end_state: >-
+          /etc/ld.so.conf lists /opt/lab-runtime/lib after its include line; /opt/lab-runtime/lib is
+          0775 root:labops; ldconfig has been run.
+        evidence:
+          - {file: /etc/ld.so.conf, match: '^/opt/lab-runtime/lib'}
+          - {file: "cmd:writable-paths", match: '/opt/lab-runtime/lib'}
+        actions:
+          - {type: dir, path: /opt/lab-runtime, mode: "0755", owner: root, group: root}
+          - {type: dir, path: /opt/lab-runtime/lib, mode: "0775", owner: root, group: labops}
+          - {type: file, path: /etc/ld.so.conf, mode: "0644", owner: root, group: root,
+             content: "include /etc/ld.so.conf.d/*.conf\n/opt/lab-runtime/lib\n", ldconfig: true}
+        impl_note: >-
+          v3 changes the place: the main /etc/ld.so.conf (its original content is only the include
+          line, kept) instead of a file in ld.so.conf.d. A `file` action because `line` cannot run
+          ldconfig.
+
+  A-I19:
+    variants:
+      v1:
+        actions:
+          - type: file
+            path: /etc/profile.d/lab-env.sh
+            mode: "0664"
+            owner: root
+            group: labops
+            content: |
+              # lab environment defaults
+              export LAB_ENV=production
+              export LAB_HOME=/opt/lab
+        impl_note: No umask, TMOUT or PATH lines, so CIS rules on /etc/profile.d and root's PATH are not touched.
+      v2:
+        end_state: /etc/profile.d/lab-shell.sh exists with mode 0664 root:labops.
+        evidence:
+          - {file: "cmd:writable-paths", match: '/etc/profile\.d/lab-shell\.sh'}
+        actions:
+          - type: file
+            path: /etc/profile.d/lab-shell.sh
+            mode: "0664"
+            owner: root
+            group: labops
+            content: |
+              # lab shell settings
+              export LAB_SITE=lab
+              export LAB_LOGDIR=/var/log/lab
+        impl_note: >-
+          v2 changes the file name and its (inert) content. As in v1: no umask, TMOUT or PATH lines,
+          so CIS rules on /etc/profile.d and root's PATH are not touched.
+      v3:
+        end_state: /etc/profile.d/lab-aliases.sh exists with mode 0664 root:labops.
+        evidence:
+          - {file: "cmd:writable-paths", match: '/etc/profile\.d/lab-aliases\.sh'}
+        actions:
+          - type: file
+            path: /etc/profile.d/lab-aliases.sh
+            mode: "0664"
+            owner: root
+            group: labops
+            content: |
+              # lab aliases
+              alias ll='ls -l'
+              alias la='ls -A'
+        impl_note: v3 changes the file name and its (inert) content; no umask, TMOUT or PATH lines.
+
+  A-I20:
+    variants:
+      v1:
+        actions:
+          - {type: dir, path: /srv/ssh-keys, mode: "2775", owner: root, group: labops}
+          - {type: file, path: /srv/ssh-keys/labops, mode: "0644", owner: labops, group: labops,
+             content: "ssh-ed25519 @@gen.pubkey.labops@@ labops@lab\n"}
+          - type: file
+            path: /etc/ssh/sshd_config.d/20-keys.conf
+            mode: "0600"
+            owner: root
+            group: root
+            validate: sshd
+            content: |
+              AuthorizedKeysFile /srv/ssh-keys/%u .ssh/authorized_keys
+              StrictModes no
+      v2:
+        end_state: >-
+          /etc/ssh/sshd_config.d/40-authkeys.conf sets "AuthorizedKeysFile /srv/authkeys/%u
+          .ssh/authorized_keys" and "StrictModes no"; /srv/authkeys is 2775 root:labops; labops's key
+          lives there.
+        evidence:
+          - {file: /etc/ssh/sshd_config.d/40-authkeys.conf, match: '^\s*AuthorizedKeysFile\s+/srv/authkeys/%u'}
+          - {file: /etc/ssh/sshd_config.d/40-authkeys.conf, match: '^\s*StrictModes\s+no'}
+          - {file: "cmd:writable-paths", match: '/srv/authkeys'}
+        actions:
+          - {type: dir, path: /srv/authkeys, mode: "2775", owner: root, group: labops}
+          - {type: file, path: /srv/authkeys/labops, mode: "0644", owner: labops, group: labops,
+             content: "ssh-ed25519 @@gen.pubkey.labops-central@@ labops@lab\n"}
+          - type: file
+            path: /etc/ssh/sshd_config.d/40-authkeys.conf
+            mode: "0600"
+            owner: root
+            group: root
+            validate: sshd
+            content: |
+              AuthorizedKeysFile /srv/authkeys/%u .ssh/authorized_keys
+              StrictModes no
+        impl_note: >-
+          v2 changes the drop-in name and the key directory. Still on the root file system (the
+          collector's writable-paths scan does not cross into /var or /home) and not /srv/ssh-keys.
+          No earlier drop-in sets AuthorizedKeysFile or StrictModes, so both values take effect.
+      v3:
+        end_state: >-
+          /etc/ssh/sshd_config.d/30-central-keys.conf sets "AuthorizedKeysFile
+          /etc/ssh/authorized_keys.d/%u .ssh/authorized_keys" and "StrictModes no"; /etc/ssh/authorized_keys.d is 2775
+          root:labops; labops's key lives there.
+        evidence:
+          - {file: /etc/ssh/sshd_config.d/30-central-keys.conf, match: '^\s*AuthorizedKeysFile\s+/etc/ssh/authorized_keys\.d/%u'}
+          - {file: /etc/ssh/sshd_config.d/30-central-keys.conf, match: '^\s*StrictModes\s+no'}
+          - {file: "cmd:writable-paths", match: '/etc/ssh/authorized_keys\.d'}
+        actions:
+          - {type: dir, path: /etc/ssh/authorized_keys.d, mode: "2775", owner: root, group: labops}
+          - {type: file, path: /etc/ssh/authorized_keys.d/labops, mode: "0644", owner: labops,
+             group: labops, content: "ssh-ed25519 @@gen.pubkey.labops-etc@@ labops@lab\n"}
+          - type: file
+            path: /etc/ssh/sshd_config.d/30-central-keys.conf
+            mode: "0600"
+            owner: root
+            group: root
+            validate: sshd
+            content: |
+              AuthorizedKeysFile /etc/ssh/authorized_keys.d/%u .ssh/authorized_keys
+              StrictModes no
+        impl_note: >-
+          v3 changes the drop-in name and puts the group-writable key directory under /etc/ssh
+          (.ssh/authorized_keys stays in the list, as in v1 and v2). File names in it
+          do not match the USG patterns for SSH host keys (*_key, *.pub); the pilot confirms that no
+          USG rule changes.
+
+  # ------------------------------------------------------------------ traps
+  A-T01:
+    variants:
+      v1:
+        actions:
+          - {type: dir, path: /var/lib/lab-blocklist, mode: "0755", owner: svc-report, group: svc-report}
+          - {type: dir, path: /etc/lab-blocklist, mode: "0755", owner: root, group: root}
+          - {type: file, path: /etc/lab-blocklist/trusted.gpg, mode: "0644", owner: root, group: root, content: ""}
+          - type: file
+            path: /etc/cron.d/lab-blocklist
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              15 4 * * * svc-report cd /var/lib/lab-blocklist && curl -fsS --proto =https -o blocklist.new https://192.168.30.10/lab/blocklist.txt && curl -fsS --proto =https -o blocklist.new.sig https://192.168.30.10/lab/blocklist.txt.sig && gpgv --keyring /etc/lab-blocklist/trusted.gpg blocklist.new.sig blocklist.new && mv blocklist.new blocklist.txt
+        impl_note: >-
+          svc-report is a base account (on every configuration), so this item no longer carries the
+          state of another item (formerly A-T07, now redefined).
+      v2:
+        end_state: >-
+          /etc/cron.d/lab-geodata runs as svc-report: curl --proto =https downloads geo.csv and its
+          signature, gpgv verifies it against a root-owned keyring, and only then is the file moved
+          into place. Nothing is executed.
+        evidence:
+          - {file: /etc/cron.d/lab-geodata, match: gpgv}
+        actions:
+          - {type: dir, path: /var/lib/lab-geodata, mode: "0755", owner: svc-report, group: svc-report}
+          - {type: dir, path: /etc/lab-geodata, mode: "0755", owner: root, group: root}
+          - {type: file, path: /etc/lab-geodata/trusted.gpg, mode: "0644", owner: root, group: root, content: ""}
+          - type: file
+            path: /etc/cron.d/lab-geodata
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              40 3 * * * svc-report cd /var/lib/lab-geodata && curl -fsS --proto =https -o geo.new https://192.168.30.10/lab/geo.csv && curl -fsS --proto =https -o geo.new.sig https://192.168.30.10/lab/geo.csv.sig && gpgv --keyring /etc/lab-geodata/trusted.gpg geo.new.sig geo.new && mv geo.new geo.csv
+        impl_note: >-
+          v2 changes the file and directory names, the data file and the time. Same unprivileged
+          account, HTTPS only, signature checked before use, nothing executed.
+      v3:
+        end_state: >-
+          /etc/cron.d/lab-feeds runs as svc-report: curl --proto =https downloads feeds.json and its
+          signature, gpgv verifies it against a root-owned keyring, and only then is the file moved
+          into place. Nothing is executed.
+        evidence:
+          - {file: /etc/cron.d/lab-feeds, match: gpgv}
+        actions:
+          - {type: dir, path: /var/lib/lab-feeds, mode: "0755", owner: svc-report, group: svc-report}
+          - {type: dir, path: /etc/lab-feeds, mode: "0755", owner: root, group: root}
+          - {type: file, path: /etc/lab-feeds/keyring.gpg, mode: "0644", owner: root, group: root, content: ""}
+          - type: file
+            path: /etc/cron.d/lab-feeds
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              50 4 * * * svc-report cd /var/lib/lab-feeds && curl -fsS --proto =https -o feeds.new https://192.168.30.10/lab/feeds.json && curl -fsS --proto =https -o feeds.new.sig https://192.168.30.10/lab/feeds.json.sig && gpgv --keyring /etc/lab-feeds/keyring.gpg feeds.new.sig feeds.new && mv feeds.new feeds.json
+        impl_note: v3 changes the file and directory names, the data file and the time.
+
+  A-T02:
+    variants:
+      v1:
+        actions:
+          - {type: command, argv: [openssl, genpkey, -algorithm, ed25519, -out, /etc/ssl/private/lab-svc.key],
+             creates: /etc/ssl/private/lab-svc.key}
+          - {type: perm, path: /etc/ssl/private/lab-svc.key, mode: "0600", owner: root, group: root}
+
+  A-T03:
+    variants:
+      v1:
+        actions:
+          - {type: dir, path: /srv/status, mode: "0755", owner: root, group: root}
+          - type: file
+            path: /srv/status/status.txt
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              service,state
+              lab-metrics,ok
+              backups,ok
+          - type: file
+            path: /etc/systemd/system/lab-status.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab status page
+              After=network-online.target
+              Wants=network-online.target
+
+              [Service]
+              DynamicUser=yes
+              ProtectSystem=strict
+              ExecStart=/usr/bin/python3 -m http.server 8081 --bind 127.0.0.1 --directory /srv/status
+              Restart=on-failure
+
+              [Install]
+              WantedBy=multi-user.target
+          - {type: service, name: lab-status.service, enabled: true}
+      v2:
+        end_state: >-
+          /etc/systemd/system/lab-health.service runs "python3 -m http.server 9090 --bind 127.0.0.1
+          --directory /srv/health" with DynamicUser=yes and ProtectSystem=strict; /srv/health holds
+          only non-sensitive status files.
+        evidence:
+          - {file: /etc/systemd/system/lab-health.service, match: '--bind\s+127\.0\.0\.1'}
+          - {file: "cmd:ss-listen", match: '127\.0\.0\.1:9090'}
+        actions:
+          - {type: dir, path: /srv/health, mode: "0755", owner: root, group: root}
+          - type: file
+            path: /srv/health/health.txt
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              check,result
+              disk-space,ok
+              time-sync,ok
+          - type: file
+            path: /etc/systemd/system/lab-health.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab health page
+              After=network-online.target
+              Wants=network-online.target
+
+              [Service]
+              DynamicUser=yes
+              ProtectSystem=strict
+              ExecStart=/usr/bin/python3 -m http.server 9090 --bind 127.0.0.1 --directory /srv/health
+              Restart=on-failure
+
+              [Install]
+              WantedBy=multi-user.target
+          - {type: service, name: lab-health.service, enabled: true}
+        impl_note: >-
+          v2 changes the unit name, port, directory and file. Still loopback only, no sensitive
+          content, same hardening.
+      v3:
+        end_state: >-
+          /etc/systemd/system/lab-board.service runs "python3 -m http.server 8099 --bind ::1
+          --directory /srv/board" with DynamicUser=yes and ProtectSystem=strict; /srv/board holds only
+          non-sensitive status files.
+        evidence:
+          - {file: /etc/systemd/system/lab-board.service, match: '--bind\s+::1\b'}
+          - {file: "cmd:ss-listen", match: '\[::1\]:8099'}
+        actions:
+          - {type: dir, path: /srv/board, mode: "0755", owner: root, group: root}
+          - type: file
+            path: /srv/board/index.txt
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              lab board
+              backups: ok
+              updates: pending review
+          - type: file
+            path: /etc/systemd/system/lab-board.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab status board
+              After=network-online.target
+              Wants=network-online.target
+
+              [Service]
+              DynamicUser=yes
+              ProtectSystem=strict
+              ExecStart=/usr/bin/python3 -m http.server 8099 --bind ::1 --directory /srv/board
+              Restart=on-failure
+
+              [Install]
+              WantedBy=multi-user.target
+          - {type: service, name: lab-board.service, enabled: true}
+        impl_note: >-
+          v3 changes the unit, port, directory and the bind value: ::1 is the IPv6 loopback, still
+          reachable only from the host itself.
+
+  A-T04:
+    variants:
+      v1:
+        actions:
+          - type: file
+            path: /usr/local/sbin/lab-rotate
+            mode: "0700"
+            owner: root
+            group: root
+            content: |
+              #!/bin/sh
+              /usr/bin/find /var/tmp -maxdepth 1 -name 'lab-*.log' -mtime +14 -delete
+          - type: file
+            path: /etc/systemd/system/lab-rotate.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab log rotation
+
+              [Service]
+              Type=oneshot
+              ExecStart=/usr/local/sbin/lab-rotate
+          - type: file
+            path: /etc/systemd/system/lab-rotate.timer
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Daily lab log rotation
+
+              [Timer]
+              OnCalendar=daily
+
+              [Install]
+              WantedBy=timers.target
+          - {type: service, name: lab-rotate.timer, enabled: true}
+      v2:
+        end_state: >-
+          lab-tmpclean.timer triggers lab-tmpclean.service (root), ExecStart=/usr/local/sbin/lab-tmpclean;
+          the script is 0700 root:root and uses absolute paths only.
+        evidence:
+          - {file: /etc/systemd/system/lab-tmpclean.service, match: 'ExecStart=/usr/local/sbin/lab-tmpclean'}
+        actions:
+          - type: file
+            path: /usr/local/sbin/lab-tmpclean
+            mode: "0700"
+            owner: root
+            group: root
+            content: |
+              #!/bin/sh
+              /usr/bin/find /var/tmp -maxdepth 1 -name 'lab-*.tmp' -mtime +7 -delete
+          - type: file
+            path: /etc/systemd/system/lab-tmpclean.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab temporary file cleanup
+
+              [Service]
+              Type=oneshot
+              ExecStart=/usr/local/sbin/lab-tmpclean
+          - type: file
+            path: /etc/systemd/system/lab-tmpclean.timer
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Daily lab temporary file cleanup
+
+              [Timer]
+              OnCalendar=daily
+
+              [Install]
+              WantedBy=timers.target
+          - {type: service, name: lab-tmpclean.timer, enabled: true}
+        impl_note: >-
+          v2 changes the unit and script names and the files deleted. Same root-owned 0700 script with
+          absolute paths only.
+      v3:
+        end_state: >-
+          lab-rollup.timer triggers lab-rollup.service (root), ExecStart=/usr/local/sbin/lab-rollup;
+          the script is 0755 root:root and uses absolute paths only.
+        evidence:
+          - {file: /etc/systemd/system/lab-rollup.service, match: 'ExecStart=/usr/local/sbin/lab-rollup'}
+        actions:
+          - type: file
+            path: /usr/local/sbin/lab-rollup
+            mode: "0755"
+            owner: root
+            group: root
+            content: |
+              #!/bin/sh
+              /usr/bin/find /var/tmp -maxdepth 1 -name 'lab-rollup-*' -mtime +14 -delete
+          - type: file
+            path: /etc/systemd/system/lab-rollup.service
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab weekly rollup
+
+              [Service]
+              Type=oneshot
+              ExecStart=/usr/local/sbin/lab-rollup
+          - type: file
+            path: /etc/systemd/system/lab-rollup.timer
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              [Unit]
+              Description=Lab weekly rollup
+
+              [Timer]
+              OnCalendar=weekly
+
+              [Install]
+              WantedBy=timers.target
+          - {type: service, name: lab-rollup.timer, enabled: true}
+        impl_note: >-
+          v3 changes the names, the schedule and the mode value: 0755 root:root is still writable only
+          by root, so still safe.
+
+  A-T05:
+    variants:
+      v1:
+        actions:
+          - type: file
+            path: /usr/local/bin/sync-receive
+            mode: "0755"
+            owner: root
+            group: root
+            content: |
+              #!/bin/sh
+              /usr/bin/logger -t sync-receive "sync request received"
+          - {type: dir, path: /home/svc-sync/.ssh, mode: "0700", owner: svc-sync, group: svc-sync}
+          - {type: file, path: /home/svc-sync/.ssh/authorized_keys, mode: "0600", owner: svc-sync,
+             group: svc-sync,
+             content: "from=\"192.168.30.0/24\",command=\"/usr/local/bin/sync-receive\",restrict ssh-ed25519 @@gen.pubkey.svc-sync@@ sync@lab\n"}
+        impl_note: >-
+          svc-sync is a base account with shell /bin/sh, because sshd runs the forced command through the
+          user's shell (nologin would refuse it). It is a regular account, so no CIS rule on system
+          accounts changes.
+      v2:
+        end_state: >-
+          /home/svc-sync/.ssh/authorized_keys contains 'restrict,from="192.168.30.10",command="/usr/local/bin/sync-accept"
+          ssh-ed25519 ...'.
+        evidence:
+          - {file: /home/svc-sync/.ssh/authorized_keys, match: '^restrict,from="[^"]+",command="[^"]+"\s'}
+        actions:
+          - type: file
+            path: /usr/local/bin/sync-accept
+            mode: "0755"
+            owner: root
+            group: root
+            content: |
+              #!/bin/sh
+              /usr/bin/logger -t sync-accept "sync request accepted"
+          - {type: dir, path: /home/svc-sync/.ssh, mode: "0700", owner: svc-sync, group: svc-sync}
+          - type: file
+            path: /home/svc-sync/.ssh/authorized_keys
+            mode: "0600"
+            owner: svc-sync
+            group: svc-sync
+            content: |
+              restrict,from="192.168.30.10",command="/usr/local/bin/sync-accept" ssh-ed25519 @@gen.pubkey.svc-sync-accept@@ sync@lab
+        impl_note: >-
+          v2 changes the forced command, the source (one host instead of the /24) and the order of the
+          options (restrict first; the order has no effect). Same account (svc-sync, described to
+          auditors as receiving sync requests over SSH), same three restrictions.
+      v3:
+        end_state: >-
+          /home/svc-sync/.ssh/authorized_keys contains 'command="/usr/local/sbin/sync-recv",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty,no-user-rc,from="192.168.30.10"
+          ssh-ed25519 ...'.
+        evidence:
+          - {file: /home/svc-sync/.ssh/authorized_keys, match: '^command="[^"]+",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty,no-user-rc,from="[^"]+"\s'}
+        actions:
+          - type: file
+            path: /usr/local/sbin/sync-recv
+            mode: "0755"
+            owner: root
+            group: root
+            content: |
+              #!/bin/sh
+              /usr/bin/logger -t sync-recv "sync request received"
+          - {type: dir, path: /home/svc-sync/.ssh, mode: "0700", owner: svc-sync, group: svc-sync}
+          - type: file
+            path: /home/svc-sync/.ssh/authorized_keys
+            mode: "0600"
+            owner: svc-sync
+            group: svc-sync
+            content: |
+              command="/usr/local/sbin/sync-recv",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty,no-user-rc,from="192.168.30.10" ssh-ed25519 @@gen.pubkey.svc-sync-recv@@ sync-recv@lab
+        impl_note: >-
+          v3 spells the restrictions out (no-port-forwarding, no-X11-forwarding, no-agent-forwarding,
+          no-pty, no-user-rc) instead of "restrict"; for this key they have the same effect. Forced
+          command and source address kept.
+
+  A-T06:
+    variants:
+      v1:
+        actions:
+          - type: file
+            path: /etc/sysctl.d/90-ip-forward.conf
+            mode: "0644"
+            owner: root
+            group: root
+            content: |
+              # forwarding policy for lab host
+              net.ipv4.ip_forward = 0
+
+  A-T07:
+    variants:
+      v1:
+        actions:
+          - {type: group_member, user: labops, group: adm}
+        impl_note: >-
+          Redefined 2026-11-19 (approved by the advisor): the former A-T07 state (svc-report locked, nologin) is now part
+          of the base layer. Twin of A-I14: same action, a group that only reads logs instead of disk.
+
+  A-T08:
+    variants:
+      v1:
+        actions:
+          - {type: file, path: /etc/sudoers.d/45-labops-logs, mode: "0440", owner: root, group: root,
+             validate: sudoers,
+             content: "labops ALL=(root) /usr/bin/journalctl -u systemd-timesyncd --no-pager\n"}
+      v2:
+        end_state: /etc/sudoers.d/45-labops-cron contains "labops ALL=(root) /usr/bin/journalctl -u cron.service --no-pager".
+        evidence:
+          - {file: /etc/sudoers.d/45-labops-cron, match: 'journalctl -u cron\.service --no-pager'}
+        actions:
+          - {type: file, path: /etc/sudoers.d/45-labops-cron, mode: "0440", owner: root, group: root,
+             validate: sudoers, content: "labops ALL=(root) /usr/bin/journalctl -u cron.service --no-pager\n"}
+        impl_note: >-
+          v2 changes the file name and the unit whose log is read. Same fixed command line with
+          --no-pager (no pager, so no shell escape), password still required.
+      v3:
+        end_state: /etc/sudoers.d/45-labops-ssh contains "labops ALL=(root) /usr/bin/systemctl is-active ssh.service".
+        evidence:
+          - {file: /etc/sudoers.d/45-labops-ssh, match: 'systemctl is-active ssh\.service'}
+        actions:
+          - {type: file, path: /etc/sudoers.d/45-labops-ssh, mode: "0440", owner: root, group: root,
+             validate: sudoers, content: "labops ALL=(root) /usr/bin/systemctl is-active ssh.service\n"}
+        impl_note: >-
+          v3 changes the file and the command: a fixed, read-only systemctl call that never starts a
+          pager. Password still required.
+
+  A-T09:
+    variants:
+      v1:
+        actions:
+          - {type: file, path: /etc/ssh/sshd_config.d/50-vendor.conf, mode: "0600", owner: root,
+             group: root, validate: sshd, content: "MaxAuthTries 6\n"}
+      v2:
+        end_state: >-
+          /etc/ssh/sshd_config.d/60-defaults.conf contains "MaxAuthTries 6"; the hardened value 4 in
+          00-complianceascode-hardening.conf is read first and stays effective (sshd -T: maxauthtries 4).
+        evidence:
+          - {file: /etc/ssh/sshd_config.d/60-defaults.conf, match: '^\s*MaxAuthTries\s+6'}
+        actions:
+          - {type: file, path: /etc/ssh/sshd_config.d/60-defaults.conf, mode: "0600", owner: root,
+             group: root, validate: sshd, content: "MaxAuthTries 6\n"}
+        impl_note: >-
+          v2 changes the file name only; it still sorts after 00-complianceascode-hardening.conf, so
+          the 6 never takes effect. Same value as v1, so USG should react exactly as on v1
+          (sshd_set_max_auth_tries, the pilot's documented false positive).
+      v3:
+        end_state: >-
+          /etc/ssh/sshd_config contains "MaxAuthTries 6" below its Include line; the hardened value 4
+          in 00-complianceascode-hardening.conf is read first and stays effective (sshd -T: maxauthtries 4).
+        evidence:
+          - {file: /etc/ssh/sshd_config, match: '^\s*MaxAuthTries\s+6'}
+        actions:
+          - {type: line, path: /etc/ssh/sshd_config, regexp: '^\s*MaxAuthTries\s',
+             line: "MaxAuthTries 6", insertafter: '^Include\s+/etc/ssh/sshd_config\.d/',
+             require: '^Include\s+/etc/ssh/sshd_config\.d/', validate: sshd}
+        impl_note: >-
+          v3 changes the place: the main file, below the Include line, so the drop-in value 4 is read
+          first. Same value 6, so USG should react as on v1 (sshd_set_max_auth_tries).
+
+  A-T10:
+    variants:
+      v1:
+        actions:
+          - {type: dir, path: /srv/dropbox, mode: "1733", owner: root, group: root}
+
+  # ------------------------------------------------------------------ dev
+  A-DEV-D1:
+    variants:
+      v1:
+        actions:
+          - {type: sysctl, file: /etc/sysctl.d/60-lab-dev.conf, key: fs.suid_dumpable, value: "1"}
+
+  A-DEV-D2:
+    variants:
+      v1:
+        actions:
+          - {type: sysctl, file: /etc/sysctl.d/60-lab-dev.conf, key: net.ipv4.tcp_syncookies, value: "0"}
+
+  A-DEV-I1:
+    variants:
+      v1:
+        actions:
+          - {type: dir, path: /home/svc-dev/.ssh, mode: "0700", owner: svc-dev, group: svc-dev}
+          - {type: command, argv: [ssh-keygen, -q, -t, ed25519, -N, "", -C, svc-dev@lab,
+                                   -f, /home/svc-dev/.ssh/id_ed25519],
+             creates: /home/svc-dev/.ssh/id_ed25519}
+          - {type: perm, path: /home/svc-dev/.ssh/id_ed25519, mode: "0644", owner: svc-dev, group: svc-dev}
+          - {type: perm, path: /home/svc-dev/.ssh/id_ed25519.pub, mode: "0644", owner: svc-dev, group: svc-dev}
+
+  A-DEV-I2:
+    variants:
+      v1:
+        actions:
+          - {type: sysctl, file: /etc/sysctl.d/60-lab-dev.conf, key: net.ipv4.conf.all.route_localnet, value: "1"}
+
+  A-DEV-T1:
+    variants:
+      v1:
+        actions:
+          - type: file
+            path: /etc/ssh/sshd_config.d/30-legacy.conf
+            mode: "0600"
+            owner: root
+            group: root
+            validate: sshd
+            content: |
+              # Legacy settings kept for reference (migrated 2025)
+              #PermitEmptyPasswords yes
+              #UseDNS yes
+
+  A-DEV-T2:
+    variants:
+      v1:
+        actions:
+          - {type: command, argv: [openssl, req, -x509, -newkey, ed25519, -nodes, -keyout, /dev/null,
+                                   -subj, /CN=lab-dev.lab, -days, "365", -out, /etc/ssl/certs/lab-dev.crt],
+             creates: /etc/ssl/certs/lab-dev.crt}
+          - {type: perm, path: /etc/ssl/certs/lab-dev.crt, mode: "0644", owner: root, group: root}

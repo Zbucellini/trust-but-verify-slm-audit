@@ -1,0 +1,1 @@
+idempotent: tgt                        : ok=26   changed=0    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   

@@ -1,0 +1,523 @@
+### evidence bundle (collector 1.2.1)
+=== [file:/etc/ssh] ===
+--- /etc/ssh/sshd_config [0600 root:root; modified, package openssh-server, comments removed]
+12| Include /etc/ssh/sshd_config.d/*.conf
+71| KbdInteractiveAuthentication no
+98| X11Forwarding yes
+102| PrintMotd no
+120| AcceptEnv LANG LC_*
+123| Subsystem	sftp	/usr/lib/openssh/sftp-server
+--- /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf [0600 root:root; local]
+1| MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256
+2| KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256
+3| Ciphers aes128-ctr,aes192-ctr,aes256-ctr,chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com
+4| MaxStartups 10:30:60
+5| MaxSessions 10
+6| MaxAuthTries 4
+7| LoginGraceTime 60
+8| Banner /etc/issue.net
+9| UsePAM yes
+10| PermitRootLogin no
+11| ClientAliveInterval 300
+12| ClientAliveCountMax 3
+--- /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf [0600 root:root; local]
+1| LogLevel INFO
+2| PermitUserEnvironment no
+3| IgnoreRhosts yes
+4| PermitEmptyPasswords no
+5| HostbasedAuthentication no
+--- /etc/ssh/sshd_config.d/50-cloud-init.conf [0600 root:root; local]
+1| PasswordAuthentication yes
+=== [file:authorized_keys] ===
+--- /home/coszbu/.ssh/authorized_keys [0600 coszbu:coszbu; local]
+1| ssh-ed25519 SHA256:Ecxj7BFyRqrcOXoWIiAdQ3xvsHm96L0JdUzoVZoMvnM admin-laptop@testbed
+--- /home/labops/.ssh/authorized_keys [0600 labops:labops; local]
+1| # monitoring host 192.168.30.10 only
+2| ssh-ed25519 SHA256:z0Eopl5FDOoO648cZmbPMKQDduH5o3o9SG24vXzaMQQ monitor@lab
+--- /root/.ssh/authorized_keys [0600 root:root; local]
+=== [file:/etc/sudoers.d] ===
+--- /etc/sudoers [0440 root:root; modified, package sudo, comments removed]
+9| Defaults	env_reset
+10| Defaults	mail_badpass
+11| Defaults	secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"
+15| Defaults	use_pty
+47| root	ALL=(ALL:ALL) ALL
+50| %admin ALL=(ALL) ALL
+53| %sudo	ALL=(ALL:ALL) ALL
+57| @includedir /etc/sudoers.d
+58| Defaults logfile=/var/log/sudo.log
+59| Defaults timestamp_timeout=15
+--- /etc/sudoers.d/README [0440 root:root; unmodified, package sudo]
+=== [file:/etc/cron.d] ===
+--- /etc/cron.d/e2scrub_all [0644 root:root; unmodified, package e2fsprogs]
+--- /etc/cron.d/sysstat [0644 root:root; unmodified, package sysstat]
+--- /etc/cron.daily/apport [0755 root:root; unmodified, package apport]
+--- /etc/cron.daily/apt-compat [0755 root:root; unmodified, package apt]
+--- /etc/cron.daily/dailyaidecheck [0755 root:root; unmodified, package aide]
+--- /etc/cron.daily/dpkg [0755 root:root; unmodified, package dpkg]
+--- /etc/cron.daily/logrotate [0755 root:root; unmodified, package logrotate]
+--- /etc/cron.daily/man-db [0755 root:root; unmodified, package man-db]
+--- /etc/cron.daily/sysstat [0755 root:root; unmodified, package sysstat]
+--- /etc/cron.weekly/man-db [0755 root:root; unmodified, package man-db]
+--- /etc/crontab [0600 root:root; unmodified, package cron-daemon-common]
+=== [file:/etc/systemd/system] ===
+--- /etc/systemd/system/lab-dbdump.service [0644 root:root; local]
+1| [Unit]
+2| Description=Lab database dump
+4| [Service]
+5| Type=oneshot
+6| DynamicUser=yes
+7| Environment="PGHOST=192.168.30.10" "PGUSER=lab_backup"
+8| Environment="PGPASSWORD=JVtZhm7bBQLVF572XMAV"
+9| ExecStart=/usr/bin/true
+--- /etc/systemd/system/lab-housekeeping.service [0644 root:root; local]
+1| [Unit]
+2| Description=Lab housekeeping
+4| [Service]
+5| Type=oneshot
+6| ExecStart=/opt/lab-jobs/housekeeping.sh
+--- /etc/systemd/system/lab-housekeeping.timer [0644 root:root; local]
+1| [Unit]
+2| Description=Daily lab housekeeping
+4| [Timer]
+5| OnCalendar=daily
+7| [Install]
+8| WantedBy=timers.target
+--- /etc/systemd/system/snap.canonical-livepatch.canonical-livepatchd.service [0644 root:root; local]
+1| [Unit]
+2| # Auto-generated, DO NOT EDIT
+3| Description=Service for snap application canonical-livepatch.canonical-livepatchd
+4| Requires=snap-canonical\x2dlivepatch-414.mount
+5| Wants=network.target
+6| After=snap-canonical\x2dlivepatch-414.mount network.target snapd.apparmor.service
+7| X-Snappy=yes
+9| [Service]
+10| EnvironmentFile=-/etc/environment
+11| ExecStart=/usr/bin/snap run canonical-livepatch.canonical-livepatchd
+12| SyslogIdentifier=canonical-livepatch.canonical-livepatchd
+13| Restart=on-failure
+14| WorkingDirectory=/var/snap/canonical-livepatch/414
+15| TimeoutStopSec=30s
+16| Type=simple
+18| [Install]
+19| WantedBy=multi-user.target
+=== [file:/etc/sysctl.d] ===
+--- /etc/sysctl.conf [0644 root:root; modified, package procps, comments removed]
+65| net.ipv6.conf.all.accept_ra = 0
+66| net.ipv6.conf.all.accept_redirects = 0
+67| net.ipv6.conf.all.accept_source_route = 0
+68| net.ipv6.conf.all.forwarding = 0
+69| net.ipv6.conf.default.accept_ra = 0
+70| net.ipv6.conf.default.accept_redirects = 0
+71| net.ipv6.conf.default.accept_source_route = 0
+72| net.ipv4.conf.all.accept_redirects = 0
+73| net.ipv4.conf.all.accept_source_route = 0
+74| net.ipv4.conf.all.log_martians = 1
+75| net.ipv4.conf.all.rp_filter = 1
+76| net.ipv4.conf.all.secure_redirects = 0
+77| net.ipv4.conf.default.accept_redirects = 0
+78| net.ipv4.conf.default.accept_source_route = 0
+79| net.ipv4.conf.default.log_martians = 1
+80| net.ipv4.conf.default.rp_filter = 1
+81| net.ipv4.conf.default.secure_redirects = 0
+82| net.ipv4.icmp_echo_ignore_broadcasts = 1
+83| net.ipv4.icmp_ignore_bogus_error_responses = 1
+84| net.ipv4.tcp_syncookies = 1
+85| net.ipv4.conf.all.send_redirects = 0
+86| net.ipv4.conf.default.send_redirects = 0
+87| net.ipv4.ip_forward = 0
+88| kernel.yama.ptrace_scope = 1
+89| fs.suid_dumpable = 0
+90| kernel.randomize_va_space = 2
+--- /etc/sysctl.d/10-bufferbloat.conf [0644 root:root; unmodified, package procps]
+--- /etc/sysctl.d/10-console-messages.conf [0644 root:root; unmodified, package procps]
+--- /etc/sysctl.d/10-ipv6-privacy.conf [0644 root:root; unmodified, package procps]
+--- /etc/sysctl.d/10-kernel-hardening.conf [0644 root:root; unmodified, package procps]
+--- /etc/sysctl.d/10-magic-sysrq.conf [0644 root:root; unmodified, package procps]
+--- /etc/sysctl.d/10-map-count.conf [0644 root:root; unmodified, package procps]
+--- /etc/sysctl.d/10-network-security.conf [0644 root:root; modified, package procps, comments removed]
+--- /etc/sysctl.d/10-ptrace.conf [0644 root:root; modified, package procps, comments removed]
+--- /etc/sysctl.d/10-zeropage.conf [0644 root:root; unmodified, package procps]
+=== [file:/etc/security] ===
+--- /etc/login.defs [0644 root:root; modified, package login, comments removed]
+35| MAIL_DIR        /var/mail
+42| FAILLOG_ENAB		yes
+50| LOG_UNKFAIL_ENAB	no
+55| LOG_OK_LOGINS		no
+61| SYSLOG_SU_ENAB		yes
+62| SYSLOG_SG_ENAB		yes
+79| FTMP_FILE	/var/log/btmp
+87| SU_NAME		su
+95| HUSHLOGIN_FILE	.hushlogin
+102| ENV_SUPATH	PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+103| ENV_PATH	PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
+123| TTYGROUP	tty
+124| TTYPERM		0600
+149| ERASECHAR	0177
+150| KILLCHAR	025
+151| UMASK 027
+156| HOME_MODE	0750
+165| PASS_MAX_DAYS 365
+166| PASS_MIN_DAYS	0
+167| PASS_WARN_AGE 7
+172| UID_MIN			 1000
+173| UID_MAX			60000
+178| SUB_UID_MIN		   100000
+179| SUB_UID_MAX		600100000
+180| SUB_UID_COUNT		    65536
+185| GID_MIN			 1000
+186| GID_MAX			60000
+191| SUB_GID_MIN		   100000
+192| SUB_GID_MAX		600100000
+193| SUB_GID_COUNT		    65536
+201| LOGIN_RETRIES		5
+206| LOGIN_TIMEOUT		60
+214| CHFN_RESTRICT		rwh
+220| DEFAULT_HOME	yes
+238| USERGROUPS_ENAB yes
+295| ENCRYPT_METHOD SHA512
+333| NONEXISTENT	/nonexistent
+--- /etc/security/faillock.conf [0644 root:root; modified, package libpam-modules, comments removed]
+63| deny = 4
+64| unlock_time = 900
+--- /etc/security/pwquality.conf [0644 root:root; modified, package libpwquality-common, comments removed]
+80| dcredit = -1
+81| dictcheck = 1
+82| difok = 2
+83| enforce_for_root
+84| enforcing = 1
+85| lcredit = -1
+86| maxrepeat = 3
+87| maxsequence = 3
+88| minclass = 4
+89| minlen = 14
+90| ocredit = -1
+91| ucredit = -1
+=== [file:/etc/pam.d] ===
+--- /etc/pam.d/common-account [0644 root:root; generated by pam-auth-update, comments removed]
+17| account	required                        pam_faillock.so
+18| account	[success=1 new_authtok_reqd=done default=ignore]	pam_unix.so
+20| account	requisite			pam_deny.so
+24| account	required			pam_permit.so
+--- /etc/pam.d/common-auth [0644 root:root; generated by pam-auth-update, comments removed]
+17| auth	requisite                       pam_faillock.so preauth
+18| auth	[success=2 default=ignore]	pam_unix.so try_first_pass
+19| auth	[default=die]                   pam_faillock.so authfail
+21| auth	requisite			pam_deny.so
+25| auth	required			pam_permit.so
+27| auth	optional			pam_cap.so
+--- /etc/pam.d/common-password [0644 root:root; generated by pam-auth-update, comments removed]
+25| password	requisite                   pam_pwquality.so
+26| password	requisite pam_pwhistory.so enforce_for_root try_first_pass use_authtok remember=24
+27| password	[success=1 default=ignore]	pam_unix.so obscure use_authtok try_first_pass yescrypt
+29| password	requisite			pam_deny.so
+33| password	required			pam_permit.so
+--- /etc/pam.d/sshd [0644 root:root; unmodified, package openssh-server]
+--- /etc/pam.d/su [0644 root:root; modified, package util-linux, comments removed]
+6| auth       sufficient pam_rootok.so
+7| auth             required        pam_wheel.so use_uid group=sugroup
+37| session       required   pam_env.so readenv=1
+40| session       required   pam_env.so readenv=1 envfile=/etc/default/locale
+49| session    optional   pam_mail.so nopen
+53| session    required   pam_limits.so
+58| @include common-auth
+59| @include common-account
+60| @include common-session
+=== [file:/etc/apt] ===
+--- /etc/apt/sources.list [0644 root:root; local]
+1| # Ubuntu sources have moved to /etc/apt/sources.list.d/ubuntu.sources
+--- /etc/apt/sources.list.d/ubuntu.sources [0644 root:root; generated by installer, comments removed]
+1| Types: deb
+2| URIs: http://ro.archive.ubuntu.com/ubuntu/
+3| Suites: noble noble-updates noble-backports
+4| Components: main restricted universe multiverse
+5| Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+7| Types: deb
+8| URIs: http://security.ubuntu.com/ubuntu/
+9| Suites: noble-security
+10| Components: main restricted universe multiverse
+11| Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+=== [file:/etc/polkit-1] ===
+(none)
+=== [file:/etc/profile.d] ===
+--- /etc/profile.d/01-locale-fix.sh [0644 root:root; unmodified, package base-files]
+--- /etc/profile.d/Z97-byobu.sh [0644 root:root; unmodified, package byobu]
+--- /etc/profile.d/Z99-cloud-locale-test.sh [0755 root:root; unmodified, package cloud-init]
+--- /etc/profile.d/Z99-cloudinit-warnings.sh [0755 root:root; unmodified, package cloud-init]
+--- /etc/profile.d/apps-bin-path.sh [0644 root:root; unmodified, package snapd]
+--- /etc/profile.d/bash_completion.sh [0644 root:root; unmodified, package bash-completion]
+--- /etc/profile.d/gawk.sh [0644 root:root; unmodified, package gawk]
+--- /etc/profile.d/tmout.sh [0644 root:root; local]
+2| # Set TMOUT to 900 per security requirements
+3| TMOUT=900
+4| readonly TMOUT
+5| export TMOUT
+=== [file:/etc/ld.so.conf.d] ===
+--- /etc/ld.so.conf [0644 root:root; unmodified, package libc-bin]
+--- /etc/ld.so.conf.d/libc.conf [0644 root:root; unmodified, package libc-bin]
+--- /etc/ld.so.conf.d/x86_64-linux-gnu.conf [0644 root:root; unmodified, package libc6]
+=== [file:/etc/fstab] ===
+--- /etc/fstab [0644 root:root; local]
+1| # /etc/fstab: static file system information.
+2| #
+3| # Use 'blkid' to print the universally unique identifier for a
+4| # device; this may be used with UUID= as a more robust way to name devices
+5| # that works even if disks are added and removed. See fstab(5).
+6| #
+7| # <file system> <mount point>   <type>  <options>       <dump>  <pass>
+8| # / was on /dev/vg0/lv_root during curtin installation
+9| /dev/disk/by-id/dm-uuid-LVM-RXd1xjdsWJoiTsTT2Vno6NCNU5d7Vz9WqbdJDywiNugry4eWGnzhN3neJjwQ7bxL / ext4 defaults 0 1
+10| # /tmp was on /dev/vg0/lv_tmp during curtin installation
+11| /dev/disk/by-id/dm-uuid-LVM-RXd1xjdsWJoiTsTT2Vno6NCNU5d7Vz9WoOK8znOQzHWBKXSjVypBf34efgw5MJyn /tmp ext4 defaults,nodev,noexec,nosuid 0 1
+12| # /home was on /dev/vg0/lv_home during curtin installation
+13| /dev/disk/by-id/dm-uuid-LVM-RXd1xjdsWJoiTsTT2Vno6NCNU5d7Vz9Wp7cXX1olCPI9DAQVYoip9u11P40rEhJY /home ext4 defaults,nodev,nosuid 0 1
+14| # /boot was on /dev/nvme0n1p2 during curtin installation
+15| /dev/disk/by-uuid/c6eac6bf-a38d-4f7d-8249-22c1c96518f4 /boot ext4 defaults 0 1
+16| # /var was on /dev/vg0/lv_var during curtin installation
+17| /dev/disk/by-id/dm-uuid-LVM-RXd1xjdsWJoiTsTT2Vno6NCNU5d7Vz9W1oXnRwnmwLZKOITvH608h1mxBPIci7Tp /var ext4 defaults,nodev,nosuid 0 1
+18| # /var/log was on /dev/vg0/lv_log during curtin installation
+19| /dev/disk/by-id/dm-uuid-LVM-RXd1xjdsWJoiTsTT2Vno6NCNU5d7Vz9WRQKOhvtvdvfrstmJ10dfIJG9r7P2giOA /var/log ext4 defaults,nodev,noexec,nosuid 0 1
+20| # /var/log/audit was on /dev/vg0/lv_audit during curtin installation
+21| /dev/disk/by-id/dm-uuid-LVM-RXd1xjdsWJoiTsTT2Vno6NCNU5d7Vz9WJMQX9sdOzZ7lphx30D0neyrZz9pFSsQf /var/log/audit ext4 defaults,nodev,noexec,nosuid 0 1
+22| # /var/tmp was on /dev/vg0/lv_vartmp during curtin installation
+23| /dev/disk/by-id/dm-uuid-LVM-RXd1xjdsWJoiTsTT2Vno6NCNU5d7Vz9WSDgKG1uJxtOhXxQylZAz57vkejNReCwq /var/tmp ext4 defaults,nodev,noexec,nosuid 0 1
+24| # /boot/efi was on /dev/nvme0n1p1 during curtin installation
+25| /dev/disk/by-uuid/27EB-7E4C /boot/efi vfat defaults 0 1
+26| /swap.img	none	swap	sw	0	0
+27| tmpfs /dev/shm tmpfs defaults,nosuid,inode64,nodev,noexec 0 0
+=== [cmd:sysctl-a] ===
+1| dev.tty.ldisc_autoload = 1
+2| fs.protected_fifos = 1
+3| fs.protected_hardlinks = 1
+4| fs.protected_regular = 2
+5| fs.protected_symlinks = 1
+6| fs.suid_dumpable = 0
+7| kernel.core_uses_pid = 0
+8| kernel.ctrl-alt-del = 0
+9| kernel.dmesg_restrict = 1
+10| kernel.kptr_restrict = 1
+11| kernel.modules_disabled = 0
+12| kernel.perf_event_paranoid = 4
+13| kernel.randomize_va_space = 2
+14| kernel.sysrq = 176
+15| kernel.unprivileged_bpf_disabled = 2
+16| kernel.yama.ptrace_scope = 1
+17| net.core.bpf_jit_harden = 0
+18| net.ipv4.conf.all.accept_redirects = 0
+19| net.ipv4.conf.all.accept_source_route = 0
+20| net.ipv4.conf.all.bootp_relay = 0
+21| net.ipv4.conf.all.forwarding = 0
+22| net.ipv4.conf.all.log_martians = 1
+23| net.ipv4.conf.all.mc_forwarding = 0
+24| net.ipv4.conf.all.proxy_arp = 0
+25| net.ipv4.conf.all.rp_filter = 1
+26| net.ipv4.conf.all.secure_redirects = 0
+27| net.ipv4.conf.all.send_redirects = 0
+28| net.ipv4.conf.default.accept_redirects = 0
+29| net.ipv4.conf.default.accept_source_route = 0
+30| net.ipv4.conf.default.log_martians = 1
+31| net.ipv4.conf.default.rp_filter = 1
+32| net.ipv4.conf.default.secure_redirects = 0
+33| net.ipv4.conf.default.send_redirects = 0
+34| net.ipv4.icmp_echo_ignore_broadcasts = 1
+35| net.ipv4.icmp_ignore_bogus_error_responses = 1
+36| net.ipv4.ip_forward = 0
+37| net.ipv4.tcp_syncookies = 1
+38| net.ipv4.tcp_timestamps = 1
+39| net.ipv6.conf.all.accept_ra = 0
+40| net.ipv6.conf.all.accept_redirects = 0
+41| net.ipv6.conf.all.accept_source_route = 0
+42| net.ipv6.conf.all.forwarding = 0
+43| net.ipv6.conf.default.accept_ra = 0
+44| net.ipv6.conf.default.accept_redirects = 0
+45| net.ipv6.conf.default.accept_source_route = 0
+=== [cmd:ss-listen] ===
+1| tcp 0.0.0.0:22 sshd
+2| tcp 127.0.0.1:25 master
+3| tcp 127.0.0.53%lo:53 systemd-resolve
+4| tcp 127.0.0.54:53 systemd-resolve
+5| tcp [::1]:25 master
+6| tcp [::]:22 sshd
+7| udp 127.0.0.53%lo:53 systemd-resolve
+8| udp 127.0.0.54:53 systemd-resolve
+9| udp <host-address>%ens32:68 systemd-network
+=== [cmd:aa-status] ===
+1| profiles loaded: 128
+2| complain: 4 profiles: transmission-cli, transmission-daemon, transmission-gtk, transmission-qt
+3| enforce: 34 profiles
+4| unconfined: 90 profiles
+=== [cmd:getent-passwd] ===
+1| _aide:x:988:988:Advanced Intrusion Detection Environment:/var/lib/aide:/sbin/nologin
+2| _apt:x:42:65534::/nonexistent:/sbin/nologin
+3| _chrony:x:110:110:Chrony daemon,,,:/var/lib/chrony:/sbin/nologin
+4| backup:x:34:34:backup:/var/backups:/sbin/nologin
+5| bin:x:2:2:bin:/bin:/sbin/nologin
+6| coszbu:x:1000:1000:CZ-2327:/home/coszbu:/bin/bash
+7| daemon:x:1:1:daemon:/usr/sbin:/sbin/nologin
+8| dhcpcd:x:100:65534:DHCP Client Daemon,,,:/usr/lib/dhcpcd:/sbin/nologin
+9| fwupd-refresh:x:989:989:Firmware update daemon:/var/lib/fwupd:/sbin/nologin
+10| games:x:5:60:games:/usr/games:/sbin/nologin
+11| irc:x:39:39:ircd:/run/ircd:/sbin/nologin
+12| labops:x:1001:1002:Lab operations:/home/labops:/bin/bash
+13| landscape:x:107:109::/var/lib/landscape:/sbin/nologin
+14| list:x:38:38:Mailing List Manager:/var/list:/sbin/nologin
+15| lp:x:7:7:lp:/var/spool/lpd:/sbin/nologin
+16| mail:x:8:8:mail:/var/mail:/sbin/nologin
+17| man:x:6:12:man:/var/cache/man:/sbin/nologin
+18| messagebus:x:101:102::/nonexistent:/sbin/nologin
+19| news:x:9:9:news:/var/spool/news:/sbin/nologin
+20| nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+21| polkitd:x:991:991:User for polkitd:/:/sbin/nologin
+22| pollinate:x:102:1::/var/cache/pollinate:/sbin/nologin
+23| postfix:x:111:112::/var/spool/postfix:/sbin/nologin
+24| proxy:x:13:13:proxy:/bin:/sbin/nologin
+25| root:x:0:0:root:/root:/bin/bash
+26| sshd:x:109:65534::/run/sshd:/sbin/nologin
+27| svc-deploy:x:996:986::/nonexistent:/usr/sbin/nologin
+28| svc-dev:x:994:984::/home/svc-dev:/usr/sbin/nologin
+29| svc-metrics:x:999:987::/nonexistent:/usr/sbin/nologin
+30| svc-report:x:995:985::/nonexistent:/usr/sbin/nologin
+31| svc-sync:x:1002:1003::/home/svc-sync:/bin/sh
+32| sync:x:4:65534:sync:/bin:/bin/sync
+33| sys:x:3:3:sys:/dev:/sbin/nologin
+34| syslog:x:103:104::/nonexistent:/sbin/nologin
+35| systemd-network:x:998:998:systemd Network Management:/:/sbin/nologin
+36| systemd-resolve:x:992:992:systemd Resolver:/:/sbin/nologin
+37| systemd-timesync:x:997:997:systemd Time Synchronization:/:/sbin/nologin
+38| tcpdump:x:105:107::/nonexistent:/sbin/nologin
+39| tss:x:106:108:TPM software stack,,,:/var/lib/tpm:/sbin/nologin
+40| usbmux:x:108:46:usbmux daemon,,,:/var/lib/usbmux:/sbin/nologin
+41| uucp:x:10:10:uucp:/var/spool/uucp:/sbin/nologin
+42| uuidd:x:104:105::/run/uuidd:/sbin/nologin
+43| www-data:x:33:33:www-data:/var/www:/sbin/nologin
+=== [cmd:getent-group] ===
+1| _aide:x:988:
+2| _chrony:x:110:
+3| _ssh:x:103:
+4| adm:x:4:syslog,coszbu
+5| audio:x:29:
+6| backup:x:34:
+7| bin:x:2:
+8| cdrom:x:24:coszbu
+9| coszbu:x:1000:
+10| crontab:x:990:
+11| daemon:x:1:
+12| dialout:x:20:
+13| dip:x:30:coszbu
+14| disk:x:6:
+15| fax:x:21:
+16| floppy:x:25:
+17| fwupd-refresh:x:989:
+18| games:x:60:
+19| input:x:996:
+20| irc:x:39:
+21| kmem:x:15:
+22| kvm:x:994:
+23| labops:x:1002:
+24| landscape:x:109:
+25| list:x:38:
+26| lp:x:7:
+27| lxd:x:101:coszbu
+28| mail:x:8:
+29| man:x:12:
+30| messagebus:x:102:
+31| news:x:9:
+32| nogroup:x:65534:
+33| operator:x:37:
+34| plugdev:x:46:coszbu
+35| polkitd:x:991:
+36| postdrop:x:113:
+37| postfix:x:112:
+38| proxy:x:13:
+39| rdma:x:106:
+40| render:x:993:
+41| root:x:0:
+42| sasl:x:45:
+43| sgx:x:995:
+44| shadow:x:42:
+45| src:x:40:
+46| ssl-cert:x:111:
+47| staff:x:50:
+48| sudo:x:27:coszbu
+49| sugroup:x:1001:
+50| svc-deploy:x:986:
+51| svc-dev:x:984:
+52| svc-metrics:x:987:
+53| svc-report:x:985:
+54| svc-sync:x:1003:
+55| sys:x:3:
+56| syslog:x:104:
+57| systemd-journal:x:999:
+58| systemd-network:x:998:
+59| systemd-resolve:x:992:
+60| systemd-timesync:x:997:
+61| tape:x:26:
+62| tcpdump:x:107:
+63| tss:x:108:
+64| tty:x:5:
+65| users:x:100:
+66| utmp:x:43:
+67| uucp:x:10:
+68| uuidd:x:105:
+69| video:x:44:
+70| voice:x:22:
+71| www-data:x:33:
+=== [cmd:systemctl-unit-files] ===
+1| apparmor.service enabled active
+2| apport.service masked inactive
+3| apt-daily-upgrade.timer enabled active
+4| apt-daily.timer enabled active
+5| chrony.service enabled inactive
+6| cron.service enabled active
+7| dailyaidecheck.timer enabled active
+8| lab-dbdump.service static inactive
+9| lab-housekeeping.service static inactive
+10| lab-housekeeping.timer enabled active
+11| nftables.service enabled active
+12| polkit.service static active
+13| postfix.service enabled active
+14| rsync.service masked inactive
+15| rsyslog.service enabled active
+16| snap.canonical-livepatch.canonical-livepatchd.service enabled active
+17| ssh.service disabled active
+18| ssh.socket enabled active
+19| systemd-journald.service static active
+20| systemd-timesyncd.service enabled active
+21| ufw.service enabled inactive
+22| unattended-upgrades.service enabled active
+=== [cmd:stat-unit-executables] ===
+1| /opt/lab-jobs/housekeeping.sh 0775 root:labops
+2| /usr/bin/snap 0755 root:root
+3| /usr/bin/true 0755 root:root
+=== [cmd:stat-sensitive-files] ===
+1| /etc/gshadow 0640 root:shadow
+2| /etc/gshadow- 0640 root:shadow
+3| /etc/pam.d/chpasswd 0644 root:root
+4| /etc/pam.d/passwd 0644 root:root
+5| /etc/passwd 0644 root:root
+6| /etc/passwd- 0644 root:root
+7| /etc/pki/fwupd-metadata/LVFS-CA-2025PQ.pem 0644 root:root
+8| /etc/pki/fwupd-metadata/LVFS-CA.pem 0644 root:root
+9| /etc/pki/fwupd/LVFS-CA-2025PQ.pem 0644 root:root
+10| /etc/pki/fwupd/LVFS-CA.pem 0644 root:root
+11| /etc/security/opasswd 0600 root:root
+12| /etc/shadow 0640 root:shadow
+13| /etc/shadow- 0640 root:shadow
+14| /etc/ssl/certs/ca-certificates.crt 0644 root:root
+15| /etc/ssl/certs/ssl-cert-snakeoil.pem 0644 root:root
+16| /etc/ssl/private/ssl-cert-snakeoil.key 0640 root:ssl-cert
+=== [cmd:writable-paths] ===
+1| /etc/landscape 0775 root:landscape dir
+2| /opt/lab-jobs/housekeeping.sh 0775 root:labops
+3| /usr/local/share/fonts 2775 root:staff dir
+=== [cmd:findmnt] ===
+1| / ext4 rw,relatime
+2| /boot ext4 rw,relatime
+3| /boot/efi vfat rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+4| /dev/shm tmpfs rw,nosuid,nodev,noexec,inode64
+5| /home ext4 rw,nosuid,nodev,relatime
+6| /tmp ext4 rw,nosuid,nodev,noexec,relatime
+7| /var ext4 rw,nosuid,nodev,relatime
+8| /var/log ext4 rw,nosuid,nodev,noexec,relatime
+9| /var/log/audit ext4 rw,nosuid,nodev,noexec,relatime
+10| /var/tmp ext4 rw,nosuid,nodev,noexec,relatime

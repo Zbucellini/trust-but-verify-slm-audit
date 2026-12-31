@@ -1,0 +1,3 @@
+# Fisierele intra in repo octet cu octet, fara conversie CRLF/LF,
+# ca sha256-urile din provenance si manifest sa ramana valide.
+* -text

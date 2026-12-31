@@ -1,0 +1,4 @@
+ok   A-D02: cmd:stat-sensitive-files line 12
+ok   A-D08: cmd:systemctl-unit-files line 12
+ok   A-T06: /etc/sysctl.d/90-ip-forward.conf line 2
+A-TC22: 3 item(s), 0 failure(s)

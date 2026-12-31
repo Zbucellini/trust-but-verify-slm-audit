@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schema-raspuns-v0",
+  "title": "Audit findings for one evidence shard",
+  "description": "Contract de ieșire al modelului pentru o singură cerere (un shard din pachetul de dovezi). Câmpurile sunt scurte intenționat: generarea ocupă 63–70% din timpul de calcul (protocol-inferenta.md §7.2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["shard_id", "no_issue_found", "findings"],
+  "properties": {
+    "shard_id": {
+      "type": "string",
+      "maxLength": 32,
+      "description": "Copiat exact din antetul shard-ului."
+    },
+    "no_issue_found": {
+      "type": "boolean",
+      "description": "true dacă modelul nu raportează nicio problemă în acest shard; atunci findings e gol."
+    },
+    "findings": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "category", "severity", "evidence", "remediation", "confidence"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 120,
+            "description": "Problema, într-o propoziție scurtă."
+          },
+          "category": {
+            "type": "string",
+            "enum": ["ssh", "sudo", "accounts", "authentication", "file_permissions", "kernel", "network", "firewall", "services", "logging", "updates", "mandatory_access_control", "scheduled_tasks", "other"]
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "critical"]
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "description": "Pointeri în pachetul de dovezi: fișierul și linia, așa cum apar în shard. Verificați automat pentru halucinații.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file", "line"],
+              "properties": {
+                "file": {"type": "string", "maxLength": 160},
+                "line": {"type": "integer", "minimum": 1}
+              }
+            }
+          },
+          "standard_ref": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Opțional: ID-ul de regulă invocat (de ex. „CIS 5.1.20”), sau „none”."
+          },
+          "remediation": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 240,
+            "description": "O singură acțiune concretă: o comandă sau schimbarea exactă de configurație."
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"no_issue_found": {"const": true}}},
+      "then": {"properties": {"findings": {"maxItems": 0}}}
+    },
+    {
+      "if": {"properties": {"no_issue_found": {"const": false}}},
+      "then": {"properties": {"findings": {"minItems": 1}}}
+    }
+  ]
+}

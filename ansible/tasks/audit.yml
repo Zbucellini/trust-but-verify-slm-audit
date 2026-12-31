@@ -1,0 +1,96 @@
+- name: "audit: run directory on the controller"
+  ansible.builtin.file:
+    path: "{{ run_dir }}"
+    state: directory
+  delegate_to: localhost
+  become: false
+
+# right after the reboot: one quiet window for apt that covers both audits
+- name: "audit: apt quiet (before-audits)"
+  ansible.builtin.include_tasks:
+    file: "{{ playbook_dir }}/tasks/apt_quiet.yml"
+  vars:
+    apt_quiet_phase: before-audits
+    apt_quiet_horizon: "{{ lab_apt_quiet_horizon_s }}"
+    apt_quiet_wait: true
+
+- name: "audit: start time"
+  ansible.builtin.command: date +%s
+  register: _lab_t0
+  changed_when: false
+
+- name: "audit: USG version"
+  ansible.builtin.command: usg --version
+  register: _lab_usg_ver
+  changed_when: false
+  failed_when: false
+
+- name: "audit: usg audit {{ lab_usg_profile }}"
+  ansible.builtin.command: "usg audit {{ lab_usg_profile }}"
+  changed_when: false
+  failed_when: false
+
+- name: "audit: newest USG results"
+  ansible.builtin.find:
+    paths: "{{ lab_usg_results_dir }}"
+    patterns: "usg-results-*.xml"
+  register: _lab_usg_files
+
+- name: "audit: the USG results are from this run"
+  ansible.builtin.assert:
+    that:
+      - _lab_usg_files.files | length > 0
+      - (_lab_usg_files.files | sort(attribute='mtime') | last).mtime >= (_lab_t0.stdout | int)
+    fail_msg: "usg audit produced no new results file in {{ lab_usg_results_dir }}"
+    quiet: true
+
+- name: "audit: fetch the USG results"
+  ansible.builtin.fetch:
+    src: "{{ (_lab_usg_files.files | sort(attribute='mtime') | last).path }}"
+    dest: "{{ run_dir }}/usg-results.xml"
+    flat: true
+
+- name: "audit: apt quiet (before-lynis)"
+  ansible.builtin.include_tasks:
+    file: "{{ playbook_dir }}/tasks/apt_quiet.yml"
+  vars:
+    apt_quiet_phase: before-lynis
+    apt_quiet_horizon: 0
+    apt_quiet_wait: false
+
+- name: "audit: {{ lab_lynis_cmd }}"
+  ansible.builtin.command: "{{ lab_lynis_cmd }}"
+  changed_when: false
+  failed_when: false
+
+- name: "audit: Lynis report"
+  ansible.builtin.stat:
+    path: "{{ lab_lynis_report }}"
+  register: _lab_lynis
+
+- name: "audit: the Lynis report is from this run"
+  ansible.builtin.assert:
+    that: _lab_lynis.stat.exists and _lab_lynis.stat.mtime >= (_lab_t0.stdout | int)
+    fail_msg: "lynis produced no new report at {{ lab_lynis_report }}"
+    quiet: true
+
+- name: "audit: fetch the Lynis report"
+  ansible.builtin.fetch:
+    src: "{{ lab_lynis_report }}"
+    dest: "{{ run_dir }}/lynis-report.dat"
+    flat: true
+
+- name: "audit: apt quiet (after-lynis)"
+  ansible.builtin.include_tasks:
+    file: "{{ playbook_dir }}/tasks/apt_quiet.yml"
+  vars:
+    apt_quiet_phase: after-lynis
+    apt_quiet_horizon: 0
+    apt_quiet_wait: false
+
+- name: "audit: record the USG version"
+  ansible.builtin.copy:
+    content: "{{ _lab_usg_ver.stdout | default('') }}\n"
+    dest: "{{ run_dir }}/usg-version.txt"
+  delegate_to: localhost
+  become: false

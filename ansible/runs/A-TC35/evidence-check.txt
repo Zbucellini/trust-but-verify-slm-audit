@@ -1,0 +1,5 @@
+ok   A-D04: /etc/sysctl.d/70-lab-tuning.conf line 1
+ok   A-D04: cmd:sysctl-a line 13
+ok   A-D06: /etc/security/faillock.conf line 63
+ok   A-T07: cmd:getent-group line 4
+A-TC35: 3 item(s), 0 failure(s)

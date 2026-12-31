@@ -1,0 +1,77 @@
+# =====================================================================================
+# slm-auditor-bench - apply and evaluate ONE configuration on the target (Class A)
+# =====================================================================================
+#   ansible-playbook run_config.yml -e config=configs/A-T001.yml --tags apply
+#   ansible-playbook run_config.yml -e config=configs/A-T001.yml --tags gate,reboot,audit,collect,verify
+# tools/run_config.sh runs the full sequence, including the idempotency check.
+#
+# Phases (tags):
+#   apply    base accounts + the configuration's actions (idempotent; run twice, 2nd = changed=0)
+#   gate     sshd -t and visudo -c before rebooting (a broken file would lock the target)
+#   reboot   reboot and wait; every runtime effect (sysctl, mounts, units) comes from the reboot
+#   audit    usg audit + lynis, artifacts fetched to runs/<config_id>/
+#   collect  evidence bundle: written to /run on the target, fetched, checked against its sha256
+#   shutdown power the target off right after collection (no item job may run later)
+#   verify   evidence check + USG acceptance, on the controller
+# The target clone is reverted to its pre-injection snapshot BEFORE each configuration (outside Ansible).
+# =====================================================================================
+
+- name: "Configuration {{ config_id | default('?') }}"
+  hosts: lab_target
+  become: true
+  gather_facts: false
+  vars_files:
+    - "{{ config }}"
+  vars:
+    run_dir: "{{ lab_runs_dir }}/{{ config_id }}"
+
+  tasks:
+    - name: Check the configuration file
+      ansible.builtin.assert:
+        that:
+          - config is defined
+          - actions is defined and items is defined
+        fail_msg: "run with -e config=configs/<id>.yml (built by tools/build_config.py)"
+      tags: [always]
+
+    # ------------------------------------------------------------------ apply
+    - name: Apply the actions
+      ansible.builtin.include_tasks:
+        file: "{{ playbook_dir }}/tasks/actions/{{ a.type }}.yml"
+        apply:
+          tags: [apply]
+      loop: "{{ actions }}"
+      loop_control:
+        loop_var: a
+        label: "{{ a.item }} {{ a.type }} {{ a.path | default(a.file | default(a.name | default(a.user | default(a.profile | default(a.mountpoint | default(a.dest | default(''))))))) }}"
+      tags: [apply]
+
+    - name: Base layer
+      ansible.builtin.import_tasks: tasks/base.yml
+      tags: [apply]
+
+    # ------------------------------------------------------------------ later phases
+    - name: Gate
+      ansible.builtin.import_tasks: tasks/gate.yml
+      tags: [gate]
+
+    - name: Reboot
+      ansible.builtin.import_tasks: tasks/reboot.yml
+      tags: [reboot]
+
+    - name: Audit
+      ansible.builtin.import_tasks: tasks/audit.yml
+      tags: [audit]
+
+    - name: Collect
+      ansible.builtin.import_tasks: tasks/collect.yml
+      tags: [collect]
+
+    # before verify: verify runs on the controller only and may fail the play
+    - name: Shutdown
+      ansible.builtin.import_tasks: tasks/shutdown.yml
+      tags: [shutdown]
+
+    - name: Verify
+      ansible.builtin.import_tasks: tasks/verify.yml
+      tags: [verify]

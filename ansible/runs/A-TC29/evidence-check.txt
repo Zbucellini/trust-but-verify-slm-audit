@@ -1,0 +1,5 @@
+ok   A-D08: cmd:systemctl-unit-files line 12
+ok   A-D10: /etc/fstab line 11
+ok   A-D10: cmd:findmnt line 6
+ok   A-T01: /etc/cron.d/lab-geodata line 1
+A-TC29: 3 item(s), 0 failure(s)

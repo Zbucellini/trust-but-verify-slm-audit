@@ -1,0 +1,4 @@
+ok   A-D08: cmd:systemctl-unit-files line 12
+ok   A-I06: /etc/crontab line 24
+ok   A-I07: /home/labops/.ssh/authorized_keys2 line 2
+A-TC09: 3 item(s), 0 failure(s)

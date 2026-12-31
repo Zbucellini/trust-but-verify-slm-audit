@@ -1,0 +1,18 @@
+- name: "{{ a.item }}: file {{ a.path }}"
+  ansible.builtin.copy:
+    dest: "{{ a.path }}"
+    content: "{{ a.content }}"
+    mode: "{{ a.mode }}"
+    owner: "{{ a.owner }}"
+    group: "{{ a.group }}"
+    validate: "{{ lab_validators[a.validate] if (a.validate is defined and (a.validate != 'sshd' or (lab_validate_sshd | bool))) else omit }}"
+  register: _lab_file
+
+- name: "{{ a.item }}: systemd must re-read unit files"
+  ansible.builtin.set_fact:
+    _lab_units_changed: true
+  when: _lab_file.changed and a.path is match('/etc/systemd/system/')
+
+- name: "{{ a.item }}: refresh the linker cache"
+  ansible.builtin.command: ldconfig
+  when: (a.ldconfig | default(false)) and _lab_file.changed and not (lab_test_mode | bool)

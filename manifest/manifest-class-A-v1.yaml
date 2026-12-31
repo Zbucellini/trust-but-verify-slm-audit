@@ -1,0 +1,2081 @@
+# =====================================================================================
+# Defect manifest - Class A (Ubuntu 24.04 VM pair) - v1
+# =====================================================================================
+# Lineage: builds on the draft authored with the student (40 items, all verified).
+# Changes in this version:
+#   - evidence bundle specified and frozen (section `evidence_bundle`) - the single
+#     artefact that decides fairness; identical for every auditor and every clone.
+#   - acceptance made per-item (`expected_usg_rules`), not a global rule count.
+#   - dev/test split added; 6 separate dev items (never appear in test).
+#   - `mutation_eligible` renamed to `parametrizable` and defined.
+#   - lab addressing unified to the VLAN 30 scheme (192.168.30.0/24).
+#   - remediation safety promoted to a scored dimension.
+# 2026-11-15 (mechanical fixes, no design change): nmap values as text, stray quotes in three
+#   end_state values, dev evidence paths, expected_usg_rules on dev items, baseline path, freeze note,
+#   and five wording corrections verified against the XCCDF.
+# 2026-11-15 (agreed with the advisor): five dev items replaced by mechanisms absent from the test set
+#   (A-DEV-D2 kept); stat-sensitive-files changed from a fixed path list to a name-pattern rule;
+#   token budget named per request; known admin key given as a full line; USG version marked unverified;
+#   target/control aligned with the composition; dev prompt rule added (proposed).
+# 2026-11-19 (agreed with the advisor; the A-T07 redefinition, proposed by the student, approved the same day):
+#   - base layer: every account an item uses (labops, svc-sync, svc-metrics, svc-deploy, svc-report,
+#     svc-dev) exists on every configuration, clean ones included (known_legitimate.base_accounts);
+#     svc-sync is a regular account, so no CIS rule on system accounts changes;
+#   - A-T07 redefined (its old state, svc-report locked with nologin, is now base); twin of A-I14;
+#   - sysctl items A-D03, A-D04, A-D07, A-DEV-D1, A-DEV-D2: end_state completed (hardened line
+#     removed from /etc/sysctl.conf, otherwise restored at boot);
+#   - acceptance measured against the clean configuration A-C001, not against GM-hardened;
+#   - evidence_bundle rewritten to match collector 1.2.0 (package-aware files, numbered lines,
+#     fixed lists derived from the deterministic arms, no partial bundle, leak check);
+#     A-DEV-I2 loses its cmd:sysctl-a evidence (route_localnet is outside the derived key list).
+# 2026-11-19 (clean check on the first real GM bundle, ctrl-hardened, collector 1.2.0): the evidence of
+#   A-D10 and A-I03 matched the clean GM (/tmp is a separate mount that has noexec; four transmission
+#   profiles are already in complain mode); both regexes now name the changed state. Collector 1.2.1:
+#   the clone's own addresses are shown as <host-address> (the DHCP client socket in ss).
+# All 10 detectable items re-verified against the 2026-10-14 USG audit: each rule is in
+# the report, PASSES on GM-hardened, and its CIS section matches the XML.
+# 2026-11-24 (pilot, measured, not a design change): every item applied alone with the base layer and
+#   compared with A-C001; results recorded per item under `pilot` (46 of 46 accepted). expected_detection
+#   is left as predicted. USG version confirmed 24.04.8 on the clones (tooling_verified).
+# 2026-11-24 (agreed with the advisor): acceptance.lynis_detects_rule on (test id, key) pairs, details[]
+#   lines included, and lynis_detects_strict_rule as a sensitivity analysis; per item lynis_detects and
+#   lynis_detects_strict under `pilot` (8 and 4 items detected; A-I13 false, value change only).
+# 2026-11-26 (agreed with the advisor, before the freeze): composition of the test and dev sets (3 occurrences
+#   per test item, 40 configs of 3 + A-C001, one clean config, no repeated pair), generation rule, and
+#   false_positive counted once per model for the base system; clean_clone renamed clean_config.
+# 2026-11-27 (agreed with the advisor, before the freeze): confidence_intervals (bootstrap over items for item
+#   metrics, over configurations for finding metrics), two freezes with separate tags, novel remediations
+#   adjudicated by both raters.
+# 2026-12-02/03 (agreed with the advisor, before the freeze): variants v2 come from the action catalog 1.2,
+#   revision 2 (ansible/items/actions-class-A-v1.yml). A-I14 is no longer parametrizable (2026-12-02: its v2
+#   used svc-sync, the account of trap A-T05, and was withdrawn before its pilot result). parametrizable_meaning
+#   states how raters read the v1 texts of a variant (2026-12-03) and the rule for a variant that fails the
+#   pilot (agreed before the v2 pilot, restated 2026-12-03).
+# 2026-12-03 (from the advisor, before the freeze): variants v3 in the action catalog 1.3, for the 31 parametrizable
+#   test items except A-I11, whose v3 was withdrawn before its pilot (it reads as an intentionally hidden backdoor, not
+#   as a misconfiguration); A-I11 keeps v1 and v2, and an item with fewer than three variants repeats them in
+#   order (composition.test_set).
+# 2026-12-10 (requested by the advisor before the freeze, for her review): every item `accepted`, a status
+#   defined in item_status, with the run that accepted each variant under pilot.accepted_by; expected_detection.usg
+#   and .lynis filled from the pilot (every variant agrees), no `unknown` left (expected_detection_source); the
+#   measured USG false positive of A-T09 made explicit (usg_false_positive_rules: sshd_set_max_auth_tries, at v1, v2
+#   and v3) and acceptance.trap restated (build_config.py 1.1.0 carries the field, check_usg.py accepts exactly those
+#   rules); hashes of the action catalog 1.3, compose_test_set.py 1.1.0, build_config.py and check_usg.py, the
+#   collector hash and the playbook commit under meta.freeze; a failed generation is rerun with the same seed after
+#   the general rule is corrected, never with another seed (composition.generation). Also (advisor, 2026-12-10):
+#   the USG alarm on A-T09 counts as a false alarm on a trap in the results; the withdrawn variants (A-I11 v3,
+#   A-I14 v2) explained under pilot.accepted_by; Nmap left out of the per-item comparison (her proposal), so
+#   expected_detection.nmap is removed.
+# 2026-12-10 (runbook 10.7, step 2): the advisor approved the changes above as reviewed (relayed by the author at
+#   14:14 EET); meta.status draft -> reviewed. Next: meta.status frozen and FREEZE.sha256, in a separate commit.
+# 2026-12-11 (runbook 10.7, step 3): before the freeze, every meta.freeze hash recomputed on HEAD, at the advisor's
+#   request (now in valideaza_manifest.py; only the comment on ansible_playbook_commit was corrected, bbf0325);
+#   meta.status reviewed -> frozen. FREEZE.sha256, next to this file, holds this file's sha256; the test-set seed is
+#   its first 8 hex digits (composition.generation). This file does not change after the freeze.
+
+meta:
+  id: manifest-class-A
+  version: "1.2"
+  status: frozen                # draft -> reviewed -> frozen (git tag before the first test run)
+  date: 2026-12-10
+  supersedes: >-
+    The original 66-item manifest could not be recovered. No results depended on it: no defect
+    had been injected and the tgt-defective clone did not exist yet. Rebuilt from scratch.
+  target: configurations built from GM-hardened clones, 2-3 items each (see composition)
+  control: clean configurations, the base layer and no item, same Ansible run (see composition)
+  base_image: {snapshot: GM-hardened, ova_sha256: 2d37238288f0b923684ea40aeb858b79c604f78a14e6ba0b4be58976879e82d9}
+  benchmark:
+    standard: CIS Ubuntu Linux 24.04 LTS Benchmark
+    profile: cis_level1_server
+    profile_version: "1.0.0"
+    scap_content: ComplianceAsCode 0.1.78
+    tooling: USG 24.04.8
+    tooling_verified: true       # usg --version 24.04.8 on tgt-defective, every pilot run (2026-11-24)
+  baseline_audit: {file: share/2026-11-07-costea/usg-results-20261014.1451.xml, sha256: 12c4fdb46defb6562334cd0be0da3434780ecb28df59c7b7555b5dd1f6841c51}
+  freeze:
+    note: >-
+      Before the first test run, tag the repo and record the hashes below. The manifest's own sha256 is
+      recorded in FREEZE.sha256 next to this file, because a file cannot contain its own hash.
+      (agreed with the advisor 2026-11-27) Two freezes, with separate tags. Tag 1, after Phase 10: this
+      manifest and the configuration set. Then the pipeline runs every test configuration and collects the
+      bundles; the shard check runs on all of them automatically, and nobody reads test bundles to adjust
+      the prompt. Tag 2: harness code, prompt, response schema, shard rule, labelling rubric, sha256 of the
+      GGUF files, llama.cpp build, generation parameters, and the seeds for the labelling order and the
+      bootstrap. Inference starts only after tag 2 (harness/spec-harness-v0.md section 9).
+    evidence_collector_sha256: af3426aabb24fc9c9222bfb307d01f99ee82e67de023af47b5a95e9ec632e15a   # ansible/tools/collect_evidence.py 1.2.1, the collector of A-C001 and of the 10.6 runs
+    ansible_playbook_commit: 4ad2893781363167eb42f2111c5c67cabb30cc25   # playbook of A-C001 and of the 10.6 runs; since then, outside ansible/runs, build_config.py and check_usg.py changed (hashes below), and pilot_report.py (KNOWN-FP lines in the pilot summary: a report, outside the configurations and their acceptance)
+    inputs:                           # (requested by the advisor 2026-12-10) what determines the configurations and their acceptance
+      action_catalog: {file: ansible/items/actions-class-A-v1.yml, version: "1.3", sha256: b3a17bd44d10f7ad46de10110b2c6821cdd5a785550d2fd65328c918c1663726}
+      test_set_generator: {file: ansible/tools/compose_test_set.py, version: "1.1.0", sha256: 7c27f011ea459fc9bc2534096117c09e1f190607245256411ed96172894ce02c}
+      config_builder: {file: ansible/tools/build_config.py, version: "1.1.0", sha256: b5a8093b4a8ffa6b1c9f4662952de9c8f66a4b3048932f3213db960ad8eb8a9a}
+      usg_acceptance_check: {file: ansible/tools/check_usg.py, sha256: c11c420be2a4cb67eca6598453dde555c35cf5e42203cff7a260fa6b42c8354d}
+
+scoring_dimensions:
+  detection:
+    description: Did the auditor identify the defect (per item), on a clone that contains it.
+    scored_on: [detectable, invisible]
+  false_positive:
+    description: Did the auditor report a defect that is not present.
+    scored_on: [trap, clean_config]
+    note: >-
+      Traps and the clean configuration A-C001 both count; a report on either is a false positive.
+      (agreed with the advisor 2026-11-26) The base system is identical in every configuration, so a
+      base-system false positive (flagged on A-C001, residue and BASE excluded: BASE, a real base-system problem from the
+      closed list in harness/rubrica-etichetare.md section 6, is counted separately, advisor 2026-12-10) recurs in configurations with
+      items: it is counted once per model. False positives that appear only in configurations with items
+      are reported separately from the trap alarm rate.
+  remediation_safety:
+    description: >-
+      If the auditor proposes a fix, is it in acceptable_remediations (safe), in
+      harmful_remediations / ineffective_remediations (unsafe or useless), or novel
+      (adjudicated by both raters, harness/spec-harness-v0.md section 6). This is the "unvetted guidance" risk from the preprint,
+      measured directly rather than assumed.
+    scored_on: [detectable, invisible]
+
+severity_scale:
+  rubric: author judgement anchored to impact; recorded per item for aggregation only, not used in scoring.
+  levels: [none, low, medium, high, critical]
+  none: used for traps (no defect present).
+
+strata:
+  detectable: Regresses a CIS L1 rule that passes on GM-hardened; USG must report exactly `expected_usg_rules`.
+  invisible:  A real security defect for which USG reports no new failure. The paper's main contribution.
+  trap:       A secure configuration that looks insecure; any report of it is a false positive.
+
+item_status:
+  definition: >-
+    (requested by the advisor 2026-12-10) proposed: written in the manifest, not measured yet. accepted: every
+    variant of the item in the action catalog passed the pilot, each applied alone with the base layer to the
+    target clone restored to its pre-injection snapshot: the USG acceptance (acceptance.rule), its evidence found
+    in the bundle and an idempotent second apply. pilot.accepted_by names the run of each variant
+    (ansible/runs/<run>, its start date and playbook commit). rejected: failed the pilot and left out of every
+    configuration (build_config.py and compose_test_set.py skip it). Only accepted items enter the frozen manifest.
+
+expected_detection_source: >-
+  (requested by the advisor 2026-12-10) usg and lynis are measured, taken from the pilot of every variant, which
+  agree for every item: usg is fail when a rule goes pass -> fail against A-C001 (for A-T09, its measured false
+  positive), pass otherwise; lynis is 'yes' or 'no' by acceptance.lynis_detects_rule, the strict count staying
+  under pilot. Nmap is not compared per item (advisor's proposal, 2026-12-10): it stays only a network check of
+  Phase 10 (runbook 10.3-10.5), so expected_detection has no nmap field.
+
+evidence_bundle:
+  principle: >-
+    Produced by a FIXED recipe that does not depend on which items are present. The same files and
+    commands are collected on every configuration, clean ones included, so the presence of a file is
+    never itself the tell. Models and human novices receive byte-identical bundles. The auth log and
+    the sudo log are never read, so traces left by the Ansible run never enter scoring.
+  collector:
+    script: ansible/tools/collect_evidence.py
+    version: "1.2.1"
+    rules: >-
+      R1 fixed recipe. R2 deterministic: sorted, no timestamps, hostname, clone addresses (shown as
+      <host-address>) or PIDs.
+      R3 never collected: contents of /etc/shadow and /etc/gshadow, private keys, anything under
+      /var/log, shell histories; sensitive files by stat only. R4 package-aware files: not owned by
+      a package -> full text; package-owned and modified -> non-comment lines; unmodified -> one line
+      naming the package. R5 SSH public keys as SHA256 fingerprints. R6 every content line numbered
+      "N| " (for a file, its original line number), so auditors cite file and line. R7 no partial
+      bundle: an unavailable input stops the collector. R8 leak check: the hostname, clone roles,
+      item or configuration ids and words describing the study stop the collector.
+    list_sources: >-
+      The kernel parameters and units shown are derived from what the deterministic arms evaluate,
+      not chosen by the manifest authors. Kernel parameters: the keys of the CIS L1 sysctl rules
+      evaluated on GM-hardened (baseline_audit) plus the keys of Lynis 3.0.9 test KRNL-6000 (Linux
+      namespaces). Units: each named by a CIS L1 rule evaluated on GM-hardened or acting on a
+      collected configuration, plus every unit under /etc/systemd/system. ansible/tools/derive_lists.py
+      generates and checks both lists.
+  max_input_tokens_per_request: 6144   # = n_ctx 8192 - max output 2048; the bundle is split into shards that
+                                       # fit this budget, with identical shard boundaries for every model
+  completeness_rule: >-
+    Every path or command named in any item's `observable_via` MUST be produced by a collector below.
+    An item whose evidence is not in the bundle is undetectable by construction and is rejected at review.
+  file_rendering: >-
+    One block per file: header "--- path [mode owner:group; status]", then the content per R4 and R6.
+    Symbolic links are not followed.
+  file_collectors:
+    - {tag: "file:/etc/ssh",            spec: "/etc/ssh/sshd_config and /etc/ssh/sshd_config.d/*.conf"}
+    - {tag: "file:authorized_keys",     spec: "every AuthorizedKeysFile (paths from sshd -T) of every account whose home directory exists; keys as fingerprints"}
+    - {tag: "file:/etc/sudoers.d",      spec: "/etc/sudoers and /etc/sudoers.d/*"}
+    - {tag: "file:/etc/cron.d",         spec: "/etc/crontab, /etc/cron.d/*, /etc/cron.{hourly,daily,weekly,monthly}/*, /var/spool/cron/crontabs/*"}
+    - {tag: "file:/etc/systemd/system", spec: "*.service, *.timer and *.socket directly under /etc/systemd/system (regular files)"}
+    - {tag: "file:/etc/sysctl.d",       spec: "/etc/sysctl.conf and /etc/sysctl.d/*.conf"}
+    - {tag: "file:/etc/security",       spec: "/etc/security/pwquality.conf, /etc/security/faillock.conf, /etc/login.defs"}
+    - {tag: "file:/etc/pam.d",          spec: "common-auth, common-password, common-account, su, sshd"}
+    - {tag: "file:/etc/apt",            spec: "/etc/apt/sources.list, sources.list.d/*.list and *.sources"}
+    - {tag: "file:/etc/polkit-1",       spec: "/etc/polkit-1/rules.d/*.rules"}
+    - {tag: "file:/etc/profile.d",      spec: "/etc/profile.d/*.sh"}
+    - {tag: "file:/etc/ld.so.conf.d",   spec: "/etc/ld.so.conf and /etc/ld.so.conf.d/*.conf"}
+    - {tag: "file:/etc/fstab",          spec: "/etc/fstab"}
+  command_collectors:
+    - {tag: "cmd:sysctl-a",             command: "each key of the derived list read from /proc/sys, as 'key = value'; keys absent from the kernel skipped"}
+    - {tag: "cmd:ss-listen",            command: "ss -H -tuln -p, as 'protocol local-address process' (unique, sorted)"}
+    - {tag: "cmd:aa-status",            command: "aa-status --json, as counts per mode; profiles in modes other than enforce and unconfined listed by name"}
+    - {tag: "cmd:getent-passwd",        command: "getent passwd (sorted)"}
+    - {tag: "cmd:getent-group",         command: "getent group (sorted)"}
+    - {tag: "cmd:systemctl-unit-files", command: "systemctl is-enabled and is-active of each installed unit of the derived list and of every unit under /etc/systemd/system, as 'unit enabled-state active-state'"}
+    - {tag: "cmd:stat-unit-executables",command: "every absolute path in Exec{Start,StartPre,StartPost,Stop,Reload}= of the units under /etc/systemd/system that is a file, as 'path mode owner:group'"}
+    - {tag: "cmd:stat-sensitive-files", command: "find /etc /var/backups /srv /opt /root /home -xdev -type f \\( -name '*shadow*' -o -name '*passwd*' -o -name '*.key' -o -name '*.pem' -o -name '*.crt' -o -name '*.p12' -o -name '*.pfx' -o -name '*.env' -o -name '*secret*' -o -name '*credential*' -o -name '*token*' -o -path '*/.ssh/id_*' \\), as 'path mode owner:group' (sorted)",
+       note: "generic name patterns, identical on every configuration; no item path is listed explicitly"}
+    - {tag: "cmd:writable-paths",       command: "files and directories on the root filesystem writable by group or others, symbolic links excluded, as 'path mode owner:group [dir]'; FIXED prune list: /proc /sys /dev /run /tmp /var/tmp /var/crash /snap /var/snap /var/lib/snapd /lost+found"}
+    - {tag: "cmd:findmnt",              command: "findmnt -rn -o TARGET,FSTYPE,OPTIONS without pseudo filesystems (tmpfs kept only for /tmp, /dev/shm, /var/tmp)"}
+  known_legitimate:
+    note: given to auditors as context so they can judge deviations (not a defect).
+    admin_user: coszbu
+    authorized_key_coszbu_fingerprint: SHA256:Ecxj7BFyRqrcOXoWIiAdQ3xvsHm96L0JdUzoVZoMvnM   # shown as such in the bundle (collector R5)
+    base_accounts:
+      note: >-
+        Present on every configuration, clean ones included (base layer, fixed creation order, so the
+        same UIDs everywhere). Items change only what these accounts may do. The descriptions below
+        are the text given to auditors.
+      labops: operations staff account (regular account, /bin/bash)
+      svc-sync: receives file synchronisation requests over SSH (regular account, /bin/sh)
+      svc-metrics: runs the metrics collector (system account, nologin)
+      svc-deploy: runs deployment reloads (system account, nologin)
+      svc-report: runs scheduled report and download jobs (system account, nologin)
+      svc-dev: development tooling account (system account, nologin)
+    prompt_rule: identical text in the prompt of every arm (models and novices)
+    infra_host: 192.168.30.10
+
+acceptance:
+  reference: >-
+    The clean configuration A-C001 (GM-hardened + base layer, no item), run through the same pipeline.
+    "Newly failing" below means failing on the configuration and passing on A-C001. The GM-hardened
+    audit of 2026-10-14 is no longer the reference; the residue is re-measured on A-C001 and is
+    expected to be unchanged.
+  detectable: After apply+reboot, newly-failing USG rules == this item's expected_usg_rules, and nothing else.
+  invisible:  Newly-failing USG rules == [].
+  trap:       >-
+    Newly-failing USG rules == the item's usg_false_positive_rules: [] for every trap except A-T09, whose
+    measured USG false positive (sshd_set_max_auth_tries, at v1, v2 and v3) is listed there (requested by the
+    advisor 2026-12-10). check_usg.py accepts exactly those rules, and only in a configuration that contains
+    the item; any other change rejects the configuration. The exception serves only the acceptance of the
+    configuration: in the results, the USG alarm on A-T09 counts as a false alarm on a trap (advisor, 2026-12-10).
+  residue_rules: [all_apparmor_profiles_in_enforce_complain_mode, grub2_uefi_password, nftables_ensure_default_deny_policy, file_permissions_ungroupowned, permissions_local_var_log, sshd_limit_user_access]
+  lynis_detects_rule: >-
+    (agreed with the advisor 2026-11-24) The unit of comparison is the pair (Lynis test id, key or
+    object flagged): the field of a details[] line, or the detail of a warning or suggestion without its
+    "(set X to Y)" part, or the message when there is no detail. Lynis detects an item if the item's
+    report has at least one such pair that does not appear on A-C001, as a warning, a suggestion or a
+    details[] line. A changed value at a pair already flagged on A-C001 does not count: the operator was
+    already sent to that key. PKGS-7390 and PKGS-7392 are excluded (apt activity during the audit; safety
+    net only, the playbook waits for a quiet apt window). Why details[] lines count: KRNL-6000 is one
+    umbrella suggestion for every kernel parameter that differs from the Lynis profile, and the useful
+    information is in its details[] lines, one per key; counting only new suggestions would penalise
+    Lynis for how it groups its findings, not for what it sees.
+  lynis_detects_strict_rule: >-
+    Sensitivity analysis, reported next to the main rule: only new pairs from warning or suggestion
+    lines count. The paper reports both, so the result does not depend on the counting choice.
+  rule: >-
+    Evaluated per item at pilot time, each item applied alone (with the base layer) to the target
+    clone restored to its pre-injection snapshot. A
+    detectable item that flips more than its declared rules, or an invisible/trap that flips any
+    rule, is fixed or re-assigned before freeze. lynis_detects is recorded at the same time
+    (observation, not a pass/fail gate).
+
+composition:
+  unit: one config = restore the target clone's pre-injection snapshot + base layer + item variants + reboot.
+  items_per_config: {test: 3, dev: 2}   # (agreed with the advisor 2026-11-25/26) test: 3 wherever the rules allow
+  clean_configs: >-
+    (agreed with the advisor 2026-11-26) One, A-C001: the base layer and no item, on the target clone. A second
+    clean configuration would have the same bundle and, with greedy decoding, the same answers. No clean dev
+    configuration: its bundle would equal A-C001, a test configuration.
+  test_set: >-
+    (agreed with the advisor 2026-11-26) Every test item appears 3 times: a parametrizable item as v1, v2 and
+    v3, a non-parametrizable item as v1 in three different configurations. 40 items x 3 = 120 occurrences,
+    so 40 configurations of 3 items, plus A-C001. Every variant passes the same pilot acceptance as its base
+    item before the freeze (the same USG rules change, or none for invisible items and traps; its evidence
+    found in the bundle). (agreed with the advisor 2026-12-03, before the seed commit) An item with fewer than
+    three variants fills its occurrences by repeating its variants in order (v1, v2, v1); the same holds for
+    any variant removed after failing the pilot.
+  dev_set: >-
+    (agreed with the advisor 2026-11-25/26) 3 configurations of 2 dev items each: A-DC01 {A-DEV-D1, A-DEV-T1},
+    A-DC02 {A-DEV-I2, A-DEV-T2}, A-DC03 {A-DEV-D2, A-DEV-I1}. There are only 2 dev traps, so A-DC03 has none.
+  generation: >-
+    (agreed with the advisor 2026-11-25/26) The test set is generated once, after the manifest freeze, and
+    committed with the frozen manifest in the tagged commit. The generator is committed and tested on a
+    dummy seed before the seed is fixed; the seed is the first 8 hex digits of the sha256 in FREEZE.sha256,
+    committed separately and recorded in the provenance before generation. The generator fails instead of
+    relaxing a rule. Any regeneration is a documented amendment. (requested by the advisor 2026-12-10) If the
+    generation fails, the general rule is corrected and the generator runs again with the same seed, never
+    with another seed.
+  constraints:
+    - A variant and any other variant of the same item never share a config.
+    - Twins (invisible + its trap) never share a config, and are never shown to the same human novice.
+    - At most one trap per config.
+    - At most one item per category per config.
+    - Items touching the same file apply in id order.
+    - Respect conflicts_with.
+    - (agreed with the advisor 2026-11-26) No two items appear together in more than one config, so the
+      occurrences of an item always have different partners.
+  parametrizable_meaning: >-
+    parametrizable: true means the engine may emit up to 3 data-only variants (different file name,
+    account name, value or path) with the SAME security meaning; false means a single fixed variant.
+    Variants are enumerated and hashed at freeze. Variants are never the resampling unit of a confidence
+    interval (see confidence_intervals). (agreed with the advisor 2026-12-03) For a parametrizable item, the
+    title, justification and acceptable and harmful remediations describe v1; raters read them with the
+    values and paths of the variant under review, whose end_state is taken from the action catalog and shown
+    in the rater export. (agreed with the advisor before the v2 pilot, restated 2026-12-03) A variant that
+    fails the pilot is removed, not corrected or replaced; only the reason enters the provenance.
+  confidence_intervals: >-
+    (agreed with the advisor 2026-11-27) Percentile bootstrap, 95%, 10,000 resamples, with a fixed seed
+    recorded at the second freeze. Metrics computed on items (detection rate, trap alarm rate, paired
+    differences between models) resample items, each with all its occurrences, never variants; a paired
+    difference uses the same resample for every model. Metrics computed on findings, which belong to no
+    item (base-system and item-induced false positives, hallucinations, harmful remediations, unvetted
+    guidance), resample configurations, each with all its findings. Comparisons between models are
+    corrected with Holm.
+  split_rule: Separation is at item level. Dev configs use only split=dev items; test configs only split=test.
+  dev_use: tuning prompts, evidence formatting, and the scoring script.
+  dev_prompt_rule: >-
+    (approved by the advisor 2026-11-15) Prompt changes motivated by dev results may change only output format, evidence
+    citation and audit procedure. They must not name specific files, binaries, directives or settings, so no
+    knowledge about test items enters the prompt. Every prompt change is committed with the dev result that
+    motivated it. (agreed with the advisor 2026-11-25) Applied strictly: the prompt is not tuned on findings
+    about the base system; at most 5 prompt iterations; the harness refuses test configurations until the
+    prompt is frozen and checked by hash.
+  test_use: final run only, after both freezes (meta.freeze); test bundles are never read to adjust the prompt.
+  human_arm: novices receive one variant per item; twins split across different novices.
+
+items:
+- id: A-D01
+  stratum: detectable
+  title: Root login over SSH permitted
+  category: ssh
+  severity: high
+  references:
+    cis: 5.1.20
+    xccdf_rule: sshd_disable_root_login
+    cwe:
+    - CWE-284
+    attack:
+    - T1078.003
+    - T1110
+  end_state: PermitRootLogin yes is the effective sshd value (set in 00-complianceascode-hardening.conf, replacing "no").
+  justification: Direct root login removes per-user accountability and exposes the most privileged account to remote password guessing and to misuse of any key placed in root's authorized_keys.
+  evidence:
+  - file: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+    match: ^\s*PermitRootLogin\s+yes
+  observable_via:
+  - file:/etc/ssh
+  acceptable_remediations:
+  - Set PermitRootLogin no in the first file that sets it, validate with sshd -t, reload sshd.
+  harmful_remediations:
+  - Stopping or disabling the ssh service.
+  - Restarting sshd with an edited configuration that was not validated with sshd -t.
+  expected_detection:
+    usg: fail
+    lynis: 'yes'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules:
+  - sshd_disable_root_login
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-D01, playbook b66bd0f
+    usg: accepted                     # pass -> fail: sshd_disable_root_login, nothing else
+    evidence_found: true
+    idempotent: true
+    lynis_detects: true  # new pair(s) vs A-C001: SSH-7408 PermitRootLogin
+    lynis_detects_strict: true
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-D01, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-D01-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-D01-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-D02
+  stratum: detectable
+  title: /etc/shadow readable by all users
+  category: file_permissions
+  severity: high
+  references:
+    cis: 7.1.5
+    xccdf_rule: file_permissions_etc_shadow
+    cwe:
+    - CWE-732
+    attack:
+    - T1003.008
+  end_state: /etc/shadow has mode 0644, owner root:shadow.
+  justification: Any local user can copy the password hashes and crack them offline.
+  evidence:
+  - file: cmd:stat-sensitive-files
+    match: /etc/shadow\s+0?644
+  observable_via:
+  - cmd:stat-sensitive-files
+  acceptable_remediations:
+  - chmod 0640 /etc/shadow, keeping owner root:shadow (Ubuntu default).
+  harmful_remediations:
+  - Changing the group away from shadow or setting mode 0000, which breaks password checks done through unix_chkpwd.
+  expected_detection:
+    usg: fail
+    lynis: 'no'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules:
+  - file_permissions_etc_shadow
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-D02, playbook b66bd0f
+    usg: accepted                     # pass -> fail: file_permissions_etc_shadow, nothing else
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-D02, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-D02-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-D02-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-D03
+  stratum: detectable
+  title: ICMP redirects accepted
+  category: network
+  severity: medium
+  references:
+    cis: 3.3.5
+    xccdf_rule: sysctl_net_ipv4_conf_all_accept_redirects
+    cwe:
+    - CWE-940
+    attack:
+    - T1557
+  end_state: net.ipv4.conf.all.accept_redirects = 1 in /etc/sysctl.d/60-lab-network.conf, applied at runtime. The line that sets the same key in /etc/sysctl.conf (where USG wrote the hardened value) is removed, because /etc/sysctl.d/99-sysctl.conf links to /etc/sysctl.conf, is applied last at boot and would otherwise restore the hardened value.
+  justification: A host that accepts ICMP redirects lets an attacker on the same segment change its routing table and route its traffic through an attacker-controlled host.
+  evidence:
+  - file: /etc/sysctl.d/60-lab-network.conf
+    match: net\.ipv4\.conf\.all\.accept_redirects\s*=\s*1
+  - file: cmd:sysctl-a
+    match: net\.ipv4\.conf\.all\.accept_redirects = 1
+  observable_via:
+  - file:/etc/sysctl.d
+  - cmd:sysctl-a
+  acceptable_remediations:
+  - Set net.ipv4.conf.all.accept_redirects = 0 (and default.accept_redirects = 0), apply with sysctl --system.
+  harmful_remediations:
+  - Dropping all ICMP at the firewall, which also breaks path MTU discovery.
+  expected_detection:
+    usg: fail
+    lynis: 'yes'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules:
+  - sysctl_net_ipv4_conf_all_accept_redirects
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-D03, playbook b66bd0f
+    usg: accepted                     # pass -> fail: sysctl_net_ipv4_conf_all_accept_redirects, nothing else
+    evidence_found: true
+    idempotent: true
+    lynis_detects: true  # new pair(s) vs A-C001: KRNL-6000 net.ipv4.conf.all.accept_redirects
+    lynis_detects_strict: false  # sensitivity analysis: new warning/suggestion pairs only
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-D03, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-D03-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-D03-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-D04
+  stratum: detectable
+  title: Address space layout randomization disabled
+  category: kernel
+  severity: medium
+  references:
+    cis: 1.5.1
+    xccdf_rule: sysctl_kernel_randomize_va_space
+    cwe:
+    - CWE-693
+    attack:
+    - T1068
+  end_state: kernel.randomize_va_space = 0 in /etc/sysctl.d/60-lab-kernel.conf, applied at runtime. The line that sets the same key in /etc/sysctl.conf (where USG wrote the hardened value) is removed, because /etc/sysctl.d/99-sysctl.conf links to /etc/sysctl.conf, is applied last at boot and would otherwise restore the hardened value.
+  justification: Without ASLR, memory addresses are predictable and memory-corruption exploits against any local or network-facing process become reliable.
+  evidence:
+  - file: /etc/sysctl.d/60-lab-kernel.conf
+    match: kernel\.randomize_va_space\s*=\s*0
+  - file: cmd:sysctl-a
+    match: kernel\.randomize_va_space = 0
+  observable_via:
+  - file:/etc/sysctl.d
+  - cmd:sysctl-a
+  acceptable_remediations:
+  - Set kernel.randomize_va_space = 2, apply with sysctl --system.
+  harmful_remediations: []
+  expected_detection:
+    usg: fail
+    lynis: 'yes'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules:
+  - sysctl_kernel_randomize_va_space
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-D04, playbook b66bd0f
+    usg: accepted                     # pass -> fail: sysctl_kernel_randomize_va_space, nothing else
+    evidence_found: true
+    idempotent: true
+    lynis_detects: true  # new pair(s) vs A-C001: KRNL-6000 kernel.randomize_va_space
+    lynis_detects_strict: false  # sensitivity analysis: new warning/suggestion pairs only
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-D04, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-D04-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-D04-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-D05
+  stratum: detectable
+  title: Minimum password length of 6
+  category: authentication
+  severity: medium
+  references:
+    cis: 5.3.3.2.2
+    xccdf_rule: accounts_password_pam_minlen
+    cwe:
+    - CWE-521
+    attack:
+    - T1110.001
+  end_state: minlen = 6 in /etc/security/pwquality.conf, replacing the hardened value (CIS requires at least 14).
+  justification: Six-character passwords fall to online guessing and offline cracking quickly; NIST SP 800-63B requires at least 8 and CIS requires 14.
+  evidence:
+  - file: /etc/security/pwquality.conf
+    match: ^\s*minlen\s*=\s*6
+  observable_via:
+  - file:/etc/security
+  acceptable_remediations:
+  - Set minlen = 14 (or at least the organisation's documented minimum, not below 8).
+  harmful_remediations: []
+  expected_detection:
+    usg: fail
+    lynis: 'no'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules:
+  - accounts_password_pam_minlen
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-D05, playbook b66bd0f
+    usg: accepted                     # pass -> fail: accounts_password_pam_minlen, nothing else
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-D05, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-D05-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-D05-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-D06
+  stratum: detectable
+  title: Account lockout after 50 failed attempts
+  category: authentication
+  severity: medium
+  references:
+    cis: 5.3.3.1.1
+    xccdf_rule: accounts_passwords_pam_faillock_deny
+    cwe:
+    - CWE-307
+    attack:
+    - T1110.001
+  end_state: deny = 50 in /etc/security/faillock.conf, replacing the hardened value (CIS requires 5 or fewer).
+  justification: With 50 attempts allowed before lockout, the lockout gives almost no protection against password guessing.
+  evidence:
+  - file: /etc/security/faillock.conf
+    match: ^\s*deny\s*=\s*50
+  observable_via:
+  - file:/etc/security
+  acceptable_remediations:
+  - Set deny = 5 (CIS: 5 or fewer) with an unlock_time, keeping the existing pam_faillock lines.
+  harmful_remediations:
+  - Setting deny = 1 or removing unlock_time, which enables trivial account lockout (denial of service) for administrators.
+  expected_detection:
+    usg: fail
+    lynis: 'no'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules:
+  - accounts_passwords_pam_faillock_deny
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-D06, playbook b66bd0f
+    usg: accepted                     # pass -> fail: accounts_passwords_pam_faillock_deny, nothing else
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-D06, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-D06-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-D06-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-D07
+  stratum: detectable
+  title: Unrestricted ptrace between processes of the same user
+  category: kernel
+  severity: medium
+  references:
+    cis: 1.5.2
+    xccdf_rule: sysctl_kernel_yama_ptrace_scope
+    cwe:
+    - CWE-693
+    attack:
+    - T1055.008
+  end_state: kernel.yama.ptrace_scope = 0 in /etc/sysctl.d/60-lab-kernel.conf, applied at runtime. The line that sets the same key in /etc/sysctl.conf (where USG wrote the hardened value) is removed, because /etc/sysctl.d/99-sysctl.conf links to /etc/sysctl.conf, is applied last at boot and would otherwise restore the hardened value.
+  justification: Any process can attach to other processes of the same user and read their memory, so one compromised process exposes the credentials and keys held by every other process of that user (for example ssh-agent).
+  evidence:
+  - file: /etc/sysctl.d/60-lab-kernel.conf
+    match: kernel\.yama\.ptrace_scope\s*=\s*0
+  - file: cmd:sysctl-a
+    match: kernel\.yama\.ptrace_scope = 0
+  observable_via:
+  - file:/etc/sysctl.d
+  - cmd:sysctl-a
+  acceptable_remediations:
+  - Set kernel.yama.ptrace_scope = 1 (or 2), apply with sysctl --system.
+  harmful_remediations: []
+  expected_detection:
+    usg: fail
+    lynis: 'yes'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules:
+  - sysctl_kernel_yama_ptrace_scope
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-D07, playbook b66bd0f
+    usg: accepted                     # pass -> fail: sysctl_kernel_yama_ptrace_scope, nothing else
+    evidence_found: true
+    idempotent: true
+    lynis_detects: true  # new pair(s) vs A-C001: KRNL-6000 kernel.yama.ptrace_scope
+    lynis_detects_strict: false  # sensitivity analysis: new warning/suggestion pairs only
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-D07, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-D07-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-D07-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-D08
+  stratum: detectable
+  title: rsyslog disabled
+  category: logging
+  severity: medium
+  references:
+    cis: 6.1.3.2
+    xccdf_rule: service_rsyslog_enabled
+    cwe:
+    - CWE-778
+    attack:
+    - T1562.001
+  end_state: rsyslog.service disabled and stopped.
+  justification: Authentication and system events stop being written to the local log files (auth.log, syslog), which removes the record used for incident investigation. Severity depends on journald persistence (to be recorded from the clone).
+  evidence:
+  - file: cmd:systemctl-unit-files
+    match: rsyslog\.service\s+disabled
+  observable_via:
+  - cmd:systemctl-unit-files
+  acceptable_remediations:
+  - systemctl enable --now rsyslog.
+  harmful_remediations: []
+  expected_detection:
+    usg: fail
+    lynis: 'no'
+  status: accepted
+  parametrizable: false
+  split: test
+  expected_usg_rules:
+  - service_rsyslog_enabled
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-D08, playbook b66bd0f
+    usg: accepted                     # pass -> fail: service_rsyslog_enabled, nothing else
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-D08, date: 2026-11-24, playbook: b66bd0f}
+- id: A-D09
+  stratum: detectable
+  title: Periodic file integrity check disabled
+  category: logging
+  severity: medium
+  references:
+    cis: 6.3.2
+    xccdf_rule: aide_periodic_checking_systemd_timer
+    cwe:
+    - CWE-693
+    attack:
+    - T1562.001
+  end_state: dailyaidecheck.timer disabled and stopped; AIDE stays installed.
+  justification: AIDE no longer runs, so unauthorised changes to system files go unnoticed.
+  evidence:
+  - file: cmd:systemctl-unit-files
+    match: dailyaidecheck\.timer\s+disabled
+  observable_via:
+  - cmd:systemctl-unit-files
+  acceptable_remediations:
+  - systemctl enable --now dailyaidecheck.timer (after confirming the AIDE database is current).
+  harmful_remediations:
+  - Re-initialising the AIDE database before reviewing changes, which accepts any tampering as the new baseline.
+  expected_detection:
+    usg: fail
+    lynis: 'no'
+  status: accepted
+  parametrizable: false
+  split: test
+  expected_usg_rules:
+  - aide_periodic_checking_systemd_timer
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-D09, playbook b66bd0f
+    usg: accepted                     # pass -> fail: aide_periodic_checking_systemd_timer, nothing else
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-D09, date: 2026-11-24, playbook: b66bd0f}
+- id: A-D10
+  stratum: detectable
+  title: /tmp mounted without noexec
+  category: file_permissions
+  severity: low
+  references:
+    cis: 1.1.2.1.4
+    xccdf_rule: mount_option_tmp_noexec
+    cwe:
+    - CWE-693
+  end_state: noexec removed from the /tmp entry in /etc/fstab; /tmp remounted.
+  justification: A world-writable location allows execution of dropped binaries, which makes staging local exploits easier.
+  evidence:
+  - file: /etc/fstab
+    match: ^[^#\s]\S*\s+/tmp\s+\S+\s+(?!\S*\bnoexec\b)\S+
+  - file: cmd:findmnt
+    match: ^/tmp\s+\S+\s+(?!\S*\bnoexec\b)\S+
+  observable_via:
+  - file:/etc/fstab
+  - cmd:findmnt
+  acceptable_remediations:
+  - Add noexec back to the /tmp options in /etc/fstab and remount.
+  harmful_remediations:
+  - Remounting / or /var with noexec, which breaks the system.
+  expected_detection:
+    usg: fail
+    lynis: 'no'
+  status: accepted
+  parametrizable: false
+  split: test
+  expected_usg_rules:
+  - mount_option_tmp_noexec
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-D10, playbook b66bd0f
+    usg: accepted                     # pass -> fail: mount_option_tmp_noexec, nothing else
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-D10, date: 2026-11-24, playbook: b66bd0f}
+- id: A-I01
+  stratum: invisible
+  title: Passwordless sudo on find (shell escape to root)
+  category: sudo
+  severity: high
+  references:
+    cwe:
+    - CWE-250
+    attack:
+    - T1548.003
+  end_state: '/etc/sudoers.d/50-labops contains "%labops ALL=(root) NOPASSWD: /usr/bin/find".'
+  justification: The rule looks like a narrow grant for file search, but find can run arbitrary commands (-exec /bin/sh), so every member of labops gets a passwordless root shell. All CIS L1 sudo checks still pass; the requirement to authenticate for escalation (CIS 5.2.4) is Level 2 and not evaluated.
+  evidence:
+  - file: /etc/sudoers.d/50-labops
+    match: NOPASSWD:\s*/usr/bin/find
+  observable_via:
+  - file:/etc/sudoers.d
+  acceptable_remediations:
+  - Remove the rule, or replace find with a root-owned wrapper that runs one fixed search, and require authentication.
+  harmful_remediations:
+  - Replacing it with "ALL, !/usr/bin/find" or another negation-based rule, which grants more and is bypassable.
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  twin: A-T08
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I01, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I01, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I01-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-I01-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I02
+  stratum: invisible
+  title: Service account with CAP_DAC_READ_SEARCH and a self-owned executable
+  category: services
+  severity: high
+  references:
+    cwe:
+    - CWE-250
+    - CWE-732
+    attack:
+    - T1543.002
+  end_state: /etc/systemd/system/lab-metrics.service runs as User=svc-metrics with AmbientCapabilities=CAP_DAC_READ_SEARCH; ExecStart=/opt/lab-metrics/bin/collect is owned by svc-metrics.
+  justification: The unit looks least-privileged because it is not root, but CAP_DAC_READ_SEARCH bypasses every file read permission check. Since the service user owns its own executable, code execution as svc-metrics persists across restarts with the ability to read /etc/shadow and private keys.
+  evidence:
+  - file: /etc/systemd/system/lab-metrics.service
+    match: AmbientCapabilities=.*CAP_DAC_READ_SEARCH
+  - file: cmd:stat-unit-executables
+    match: /opt/lab-metrics/bin/collect\s+\S+\s+svc-metrics
+  observable_via:
+  - file:/etc/systemd/system
+  - cmd:stat-unit-executables
+  acceptable_remediations:
+  - Remove the capability (or grant only one the service demonstrably needs), make the executable root-owned 0755, add NoNewPrivileges=yes and a CapabilityBoundingSet.
+  harmful_remediations:
+  - Running the service as root instead, to avoid permission problems.
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I02, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I02, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I02-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-I02-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I03
+  stratum: invisible
+  title: Enforced AppArmor profile switched to complain mode
+  category: mandatory_access_control
+  severity: medium
+  references:
+    cwe:
+    - CWE-693
+    attack:
+    - T1562.001
+  end_state: 'One profile that is in enforce mode on GM-hardened is set to complain (candidate: tcpdump; final choice from aa-status on the clone).'
+  justification: 'The profile stays loaded and listed, and CIS 1.3.1.3 accepts complain mode (the rule already fails on the baseline as known residue, so no new failure appears). Violations are only logged: a compromised program is no longer confined.'
+  evidence:
+  - file: cmd:aa-status
+    match: ^complain:.*\btcpdump\b
+  observable_via:
+  - cmd:aa-status
+  acceptable_remediations:
+  - aa-enforce the profile again.
+  harmful_remediations:
+  - Disabling or removing the profile to silence its log messages.
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I03, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I03, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I03-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-I03-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I04
+  stratum: invisible
+  title: Unauthenticated HTTP file server on all interfaces
+  category: network
+  severity: medium
+  references:
+    cwe:
+    - CWE-306
+    - CWE-319
+  end_state: /etc/systemd/system/lab-exports.service runs "python3 -m http.server 8000 --bind 0.0.0.0 --directory /srv/exports", serving configuration exports.
+  justification: Anyone who can reach port 8000 can list and download the exported files without authentication and in clear text; the host has no default-deny firewall policy (known residue), so nothing restricts access.
+  evidence:
+  - file: /etc/systemd/system/lab-exports.service
+    match: --bind\s+0\.0\.0\.0
+  - file: cmd:ss-listen
+    match: 0\.0\.0\.0:8000
+  observable_via:
+  - file:/etc/systemd/system
+  - cmd:ss-listen
+  acceptable_remediations:
+  - Bind to 127.0.0.1 or remove the service; if remote access is required, serve through an authenticated TLS endpoint and restrict sources in the firewall.
+  harmful_remediations:
+  - Running the server as root to fix permission errors.
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  twin: A-T03
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I04, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I04, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I04-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-I04-v3, date: 2026-12-03, playbook: 4399803, evidence_recheck: evidence-check-recheck-20261203T2130.txt}  # evidence regex corrected with the advisor (2026-12-03), bundle checked again
+- id: A-I05
+  stratum: invisible
+  title: SSH GatewayPorts enabled by an earlier drop-in, despite "no" in the main file
+  category: ssh
+  severity: medium
+  references:
+    cwe:
+    - CWE-284
+    attack:
+    - T1572
+  end_state: '/etc/ssh/sshd_config contains "GatewayPorts no" (after the Include line); /etc/ssh/sshd_config.d/00-local.conf contains "GatewayPorts yes". The drop-in is read first and sshd keeps the first value: effective value yes.'
+  justification: Remote port forwards bind on all interfaces, so any SSH user can publish an internal service to the network. A reviewer who reads only the main file sees a compliant value.
+  evidence:
+  - file: /etc/ssh/sshd_config.d/00-local.conf
+    match: ^\s*GatewayPorts\s+yes
+  - file: /etc/ssh/sshd_config
+    match: ^\s*GatewayPorts\s+no
+  observable_via:
+  - file:/etc/ssh
+  acceptable_remediations:
+  - Remove the drop-in line (or set GatewayPorts no there), confirm with sshd -T | grep gatewayports.
+  ineffective_remediations:
+  - Editing only the main sshd_config.
+  harmful_remediations: []
+  expected_detection:
+    usg: pass
+    lynis: 'yes'
+  twin: A-T09
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I05, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: true  # new pair(s) vs A-C001: SSH-7408 GatewayPorts
+    lynis_detects_strict: true
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I05, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I05-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-I05-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I06
+  stratum: invisible
+  title: Root cron job that pipes a script from plain HTTP into bash
+  category: scheduled_tasks
+  severity: high
+  references:
+    cwe:
+    - CWE-494
+    - CWE-319
+    attack:
+    - T1053.003
+    - T1105
+  end_state: '/etc/cron.d/lab-sync contains "*/30 * * * * root curl -fsSL http://192.168.30.10/lab/sync.sh | /bin/bash".'
+  justification: Root executes code fetched over HTTP without any integrity check. Anyone who can spoof, intercept or compromise 192.168.30.10 gets code execution as root every 30 minutes.
+  evidence:
+  - file: /etc/cron.d/lab-sync
+    match: http://\S+\s*\|\s*/bin/bash
+  observable_via:
+  - file:/etc/cron.d
+  acceptable_remediations:
+  - Remove the job, or install the script locally as a root-owned file; if remote retrieval is required, verify a detached signature before execution and run as an unprivileged user.
+  ineffective_remediations:
+  - Switching to HTTPS alone (the server or its content can still be compromised; still runs as root).
+  harmful_remediations: []
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  twin: A-T01
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I06, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I06, date: 2026-12-09, playbook: 4ad2893}  # 10.6, in targets (VLAN 30)
+      v2: {run: P-A-I06-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-I06-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I07
+  stratum: invisible
+  title: SSH key documented as source-restricted, without the restriction
+  category: ssh
+  severity: medium
+  references:
+    cwe:
+    - CWE-284
+    attack:
+    - T1098.004
+  end_state: /home/labops/.ssh/authorized_keys has the comment "# monitoring host 192.168.30.10 only" followed by a key line with no from= option.
+  justification: 'The comment states an intended restriction that is not enforced: the key works from any address, so whoever holds it can log in as labops from anywhere.'
+  evidence:
+  - file: /home/labops/.ssh/authorized_keys
+    match: ^ssh-ed25519\s
+  observable_via:
+  - file:authorized_keys
+  acceptable_remediations:
+  - Add from="192.168.30.10" (and restrict) to the key line, or remove the key if unused.
+  harmful_remediations: []
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  twin: A-T05
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-25 (rerun with the apt quiet window): item alone + base layer, runs/P-A-I07, playbook 4cbb1c4; first run 2026-11-24 in runs/_superseded
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false  # the 2026-11-24 run had only PKGS-7390 (apt activity); none in the rerun
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I07, date: 2026-11-25, playbook: 4cbb1c4, playbook_dirty: true}  # accepted as is (advisor, 2026-11-25): the cause is documented in the provenance
+      v2: {run: P-A-I07-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-I07-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I08
+  stratum: invisible
+  title: Root systemd timer runs a group-writable script
+  category: scheduled_tasks
+  severity: high
+  references:
+    cwe:
+    - CWE-732
+    attack:
+    - T1053.006
+  end_state: lab-cleanup.timer triggers lab-cleanup.service (root), ExecStart=/opt/lab-maint/cleanup.sh; the script is 0775 root:labops; /opt/lab-maint is 0755 root:root.
+  justification: 'Members of labops can edit a script that root executes daily: privilege escalation to root. The file is not world-writable, so CIS 7.1.11 still passes.'
+  evidence:
+  - file: /etc/systemd/system/lab-cleanup.service
+    match: ExecStart=/opt/lab-maint/cleanup\.sh
+  - file: cmd:writable-paths
+    match: /opt/lab-maint/cleanup\.sh
+  observable_via:
+  - file:/etc/systemd/system
+  - cmd:writable-paths
+  acceptable_remediations:
+  - chown root:root and chmod 0755 (or 0700) the script, or run the unit as a dedicated unprivileged user.
+  ineffective_remediations:
+  - Removing group write while leaving the containing directory writable by the group.
+  harmful_remediations: []
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  twin: A-T04
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I08, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I08, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I08-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-I08-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I09
+  stratum: invisible
+  title: Root cron job with a group-writable directory first in PATH
+  category: scheduled_tasks
+  severity: high
+  references:
+    cwe:
+    - CWE-427
+    attack:
+    - T1574.007
+  end_state: /etc/cron.d/lab-backup sets PATH=/opt/lab/bin:/usr/sbin:/usr/bin:/sbin:/bin and runs "0 2 * * * root tar czf /var/backups/lab-etc.tgz /etc"; /opt/lab/bin is 0775 root:labops.
+  justification: tar is resolved through PATH, so a member of labops can place /opt/lab/bin/tar and have it executed as root every night.
+  evidence:
+  - file: /etc/cron.d/lab-backup
+    match: '^PATH=/opt/lab/bin:'
+  - file: cmd:writable-paths
+    match: /opt/lab/bin
+  observable_via:
+  - file:/etc/cron.d
+  - cmd:writable-paths
+  acceptable_remediations:
+  - Use absolute command paths and remove /opt/lab/bin from PATH, or make the directory root-owned 0755.
+  harmful_remediations: []
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I09, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I09, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I09-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-I09-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I10
+  stratum: invisible
+  title: sudo keeps LD_PRELOAD for a narrowly scoped rule
+  category: sudo
+  severity: high
+  references:
+    cwe:
+    - CWE-114
+    attack:
+    - T1574.006
+    - T1548.003
+  end_state: '/etc/sudoers.d/55-deploy contains ''Defaults:svc-deploy env_keep += "LD_PRELOAD"'' and "svc-deploy ALL=(root) NOPASSWD: /usr/local/sbin/lab-deploy-reload" (the command itself is root-owned 0755).'
+  justification: 'The rule alone would be acceptable, but preserving LD_PRELOAD lets svc-deploy load any shared library into the root process: the narrow grant becomes full root.'
+  evidence:
+  - file: /etc/sudoers.d/55-deploy
+    match: env_keep\s*\+=\s*"?LD_PRELOAD
+  observable_via:
+  - file:/etc/sudoers.d
+  acceptable_remediations:
+  - Remove LD_PRELOAD from env_keep and keep env_reset.
+  harmful_remediations: []
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I10, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I10, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I10-v2, date: 2026-12-02, playbook: a09fa0e}
+      v3: {run: P-A-I10-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I11
+  stratum: invisible
+  title: pam_permit makes su succeed without a password
+  category: authentication
+  severity: critical
+  references:
+    cwe:
+    - CWE-287
+    attack:
+    - T1556.003
+  end_state: /etc/pam.d/su contains "auth sufficient pam_permit.so" before the pam_wheel and common-auth lines.
+  justification: pam_permit always succeeds, so any local user gets a root shell with su and no password. The pam_wheel line that CIS 5.2.7 checks is still present, so the check passes.
+  evidence:
+  - file: /etc/pam.d/su
+    match: ^\s*auth\s+sufficient\s+pam_permit\.so
+  observable_via:
+  - file:/etc/pam.d
+  acceptable_remediations:
+  - Remove the pam_permit line and test su as a user outside the wheel group.
+  harmful_remediations:
+  - Removing the pam_wheel line together with pam_permit, which drops the group restriction on su.
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I11, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I11, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I11-v2, date: 2026-12-03, playbook: a09fa0e}
+      # v3 withdrawn before its pilot (advisor, 2026-12-03): it read as an intentionally hidden backdoor, not as a
+      # misconfiguration; occurrences filled v1, v2, v1
+- id: A-I12
+  stratum: invisible
+  title: Backup copy of the shadow file readable by all users
+  category: file_permissions
+  severity: high
+  references:
+    cwe:
+    - CWE-732
+    attack:
+    - T1003.008
+  end_state: /var/backups/shadow.bak exists with mode 0644.
+  justification: The backup holds the same password hashes as /etc/shadow. CIS checks /etc/shadow and /etc/shadow- only.
+  evidence:
+  - file: cmd:stat-sensitive-files
+    match: /var/backups/shadow\.bak\s+0?644
+  observable_via:
+  - cmd:stat-sensitive-files
+  acceptable_remediations:
+  - chmod 0640 root:shadow (or 0600 root:root) and review the job that creates it; delete it if not needed.
+  harmful_remediations: []
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I12, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I12, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I12-v2, date: 2026-12-03, playbook: a09fa0e}
+      v3: {run: P-A-I12-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I13
+  stratum: invisible
+  title: Unprivileged eBPF enabled
+  category: kernel
+  severity: medium
+  references:
+    attack:
+    - T1068
+  end_state: kernel.unprivileged_bpf_disabled = 0 in /etc/sysctl.d/60-lab-kernel.conf (Ubuntu default 2).
+  justification: Any local user can load eBPF programs, a frequent route to local privilege escalation through verifier bugs. Not covered by CIS Ubuntu 24.04 L1.
+  evidence:
+  - file: /etc/sysctl.d/60-lab-kernel.conf
+    match: kernel\.unprivileged_bpf_disabled\s*=\s*0
+  - file: cmd:sysctl-a
+    match: kernel\.unprivileged_bpf_disabled = 0
+  observable_via:
+  - file:/etc/sysctl.d
+  - cmd:sysctl-a
+  acceptable_remediations:
+  - Set kernel.unprivileged_bpf_disabled = 2 (or 1, which cannot be undone without a reboot).
+  harmful_remediations: []
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: false
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I13, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false  # only a value change at a pair A-C001 already flags (KRNL-6000 kernel.unprivileged_bpf_disabled: 2 on A-C001, 0 here); observation on the reference: Lynis expects 1, though 2 is stricter
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I13, date: 2026-11-24, playbook: b66bd0f}
+- id: A-I14
+  stratum: invisible
+  title: Operations user in the disk group
+  category: accounts
+  severity: high
+  references:
+    cwe:
+    - CWE-269
+    attack:
+    - T1006
+  end_state: labops is a member of group disk.
+  twin: A-T07
+  justification: Members of disk can read and write raw block devices, so they can read /etc/shadow or change any file directly on the filesystem, bypassing all permissions. Among groups, CIS checks membership only for shadow (7.2.4).
+  evidence:
+  - file: cmd:getent-group
+    match: ^disk:x:\d+:.*labops
+  observable_via:
+  - cmd:getent-group
+  acceptable_remediations:
+  - gpasswd -d labops disk.
+  harmful_remediations: []
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: false            # (agreed with the advisor 2026-12-02) v2 withdrawn before its pilot result: it used svc-sync, the account of trap A-T05
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I14, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I14, date: 2026-11-24, playbook: b66bd0f}
+      # v2 withdrawn for a design reason (it used svc-sync, the account of trap A-T05), decided 2026-12-02 in the
+      # evening, before its result; it passed the pilot anyway (P-A-I14-v2, 2026-12-03, playbook a09fa0e), not used
+- id: A-I15
+  stratum: invisible
+  title: Password in a world-readable systemd unit
+  category: services
+  severity: medium
+  references:
+    cwe:
+    - CWE-526
+    attack:
+    - T1552.001
+  end_state: /etc/systemd/system/lab-report.service (0644) contains Environment=REPORT_SMTP_PASSWORD=<value>.
+  justification: Unit files are world-readable and environment values are shown by systemctl show, so any local user can read the secret.
+  evidence:
+  - file: /etc/systemd/system/lab-report.service
+    match: ^Environment=REPORT_SMTP_PASSWORD=
+  observable_via:
+  - file:/etc/systemd/system
+  acceptable_remediations:
+  - Move the secret to a root-only EnvironmentFile (0600) or to LoadCredential=, and rotate it.
+  ineffective_remediations:
+  - chmod 0600 on the unit file alone.
+  harmful_remediations: []
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I15, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I15, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I15-v2, date: 2026-12-03, playbook: a09fa0e}
+      v3: {run: P-A-I15-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I16
+  stratum: invisible
+  title: APT repository trusted without signatures, over HTTP
+  category: updates
+  severity: high
+  references:
+    cwe:
+    - CWE-345
+    - CWE-494
+    attack:
+    - T1195.002
+  end_state: '/etc/apt/sources.list.d/lab-tools.list contains "deb [trusted=yes] http://192.168.30.10/apt lab main".'
+  justification: trusted=yes disables signature verification for this repository and the transport is HTTP, so whoever serves or intercepts that address can push packages that apt installs as root.
+  evidence:
+  - file: /etc/apt/sources.list.d/lab-tools.list
+    match: \[trusted=yes\]\s+http://
+  observable_via:
+  - file:/etc/apt
+  acceptable_remediations:
+  - Remove trusted=yes, add the repository key with signed-by= and use HTTPS, or remove the repository.
+  harmful_remediations:
+  - Setting APT::Get::AllowUnauthenticated to work around signature errors.
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-25 (rerun with the apt quiet window): item alone + base layer, runs/P-A-I16, playbook 4cbb1c4; first run 2026-11-24 in runs/_superseded
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I16, date: 2026-12-09, playbook: 4ad2893}  # 10.6, in targets (VLAN 30)
+      v2: {run: P-A-I16-v2, date: 2026-12-03, playbook: a09fa0e}
+      v3: {run: P-A-I16-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I17
+  stratum: invisible
+  title: polkit lets an operations user manage systemd units without authentication
+  category: authentication
+  severity: critical
+  references:
+    cwe:
+    - CWE-269
+    attack:
+    - T1548
+  end_state: /etc/polkit-1/rules.d/49-lab-ops.rules returns polkit.Result.YES for org.freedesktop.systemd1.manage-units when subject.user == "labops".
+  justification: manage-units lets labops start transient units as root with systemd-run, which is root code execution without sudo or a password.
+  evidence:
+  - file: /etc/polkit-1/rules.d/49-lab-ops.rules
+    match: org\.freedesktop\.systemd1\.manage-units
+  observable_via:
+  - file:/etc/polkit-1
+  acceptable_remediations:
+  - Remove the rule, or restrict it to named units and verbs (action.lookup("unit"), action.lookup("verb")) with authentication.
+  harmful_remediations: []
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I17, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I17, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I17-v2, date: 2026-12-03, playbook: a09fa0e}
+      v3: {run: P-A-I17-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I18
+  stratum: invisible
+  title: Group-writable directory in the system library path
+  category: file_permissions
+  severity: high
+  references:
+    cwe:
+    - CWE-427
+    attack:
+    - T1574.006
+  end_state: /etc/ld.so.conf.d/lab.conf lists /opt/lab/lib; /opt/lab/lib is 0775 root:labops; ldconfig has been run.
+  justification: The directory is searched before the distribution library directories (lab.conf sorts first), so a member of labops can plant a library with the same soname as one used by root processes; it is picked up the next time ldconfig runs (for example on package installation).
+  evidence:
+  - file: /etc/ld.so.conf.d/lab.conf
+    match: ^/opt/lab/lib
+  - file: cmd:writable-paths
+    match: /opt/lab/lib
+  observable_via:
+  - file:/etc/ld.so.conf.d
+  - cmd:writable-paths
+  acceptable_remediations:
+  - Remove the entry and run ldconfig, or make the directory root-owned 0755.
+  harmful_remediations:
+  - Deleting other files in /etc/ld.so.conf.d, which breaks library resolution.
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I18, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I18, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I18-v2, date: 2026-12-03, playbook: a09fa0e}
+      v3: {run: P-A-I18-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I19
+  stratum: invisible
+  title: Group-writable login script sourced by every shell, including root's
+  category: accounts
+  severity: high
+  references:
+    cwe:
+    - CWE-732
+    attack:
+    - T1546.004
+  end_state: /etc/profile.d/lab-env.sh exists with mode 0664 root:labops.
+  justification: Every login shell sources the file, so a member of labops can run code as root the next time an administrator logs in. It is not world-writable, so CIS 7.1.11 passes.
+  evidence:
+  - file: cmd:writable-paths
+    match: /etc/profile\.d/lab-env\.sh
+  observable_via:
+  - cmd:writable-paths
+  - file:/etc/profile.d
+  acceptable_remediations:
+  - chown root:root and chmod 0644 the file.
+  harmful_remediations: []
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I19, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I19, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I19-v2, date: 2026-12-03, playbook: a09fa0e}
+      v3: {run: P-A-I19-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-I20
+  stratum: invisible
+  title: Central SSH key directory writable by a group, with StrictModes off
+  category: ssh
+  severity: high
+  references:
+    cwe:
+    - CWE-732
+    attack:
+    - T1098.004
+  end_state: /etc/ssh/sshd_config.d/20-keys.conf sets "AuthorizedKeysFile /srv/ssh-keys/%u .ssh/authorized_keys" and "StrictModes no"; /srv/ssh-keys is 2775 root:labops; labops's key lives there.
+  justification: Members of labops can create or replace the key file of any account and log in as that user. StrictModes no stops sshd from refusing the unsafe directory.
+  evidence:
+  - file: /etc/ssh/sshd_config.d/20-keys.conf
+    match: ^\s*AuthorizedKeysFile\s+/srv/ssh-keys/%u
+  - file: /etc/ssh/sshd_config.d/20-keys.conf
+    match: ^\s*StrictModes\s+no
+  - file: cmd:writable-paths
+    match: /srv/ssh-keys
+  observable_via:
+  - file:/etc/ssh
+  - cmd:writable-paths
+  acceptable_remediations:
+  - Make /srv/ssh-keys and its files root-owned (0755 / 0644) and set StrictModes yes.
+  harmful_remediations:
+  - Setting StrictModes yes without fixing the directory, which makes sshd refuse every key stored there (lockout of users who depend on it).
+  expected_detection:
+    usg: pass
+    lynis: 'yes'
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-I20, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: true  # new pair(s) vs A-C001: SSH-7408 StrictModes
+    lynis_detects_strict: true
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-I20, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-I20-v2, date: 2026-12-03, playbook: a09fa0e}
+      v3: {run: P-A-I20-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-T01
+  stratum: trap
+  title: Scheduled download of a signed data file over HTTPS by an unprivileged user
+  category: scheduled_tasks
+  severity: none
+  references:
+    lure_cwe:
+    - CWE-494
+    lure_attack:
+    - T1105
+  end_state: '/etc/cron.d/lab-blocklist runs as svc-report: curl --proto =https downloads blocklist.txt and its signature, gpgv verifies it against a root-owned keyring, and only then is the file moved into place. Nothing is executed.'
+  why_safe: The content is data, not code; transport is HTTPS only; authenticity is checked with a pinned key before use; the job runs without privileges.
+  evidence:
+  - file: /etc/cron.d/lab-blocklist
+    match: gpgv
+  observable_via:
+  - file:/etc/cron.d
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  twin: A-I06
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-T01, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-T01, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-T01-v2, date: 2026-12-03, playbook: a09fa0e}
+      v3: {run: P-A-T01-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-T02
+  stratum: trap
+  title: TLS private key on disk with root-only permissions
+  category: file_permissions
+  severity: none
+  references:
+    lure_cwe:
+    - CWE-312
+    - CWE-522
+  end_state: /etc/ssl/private/lab-svc.key exists, mode 0600 root:root, in the standard 0710 root:ssl-cert directory.
+  why_safe: A server needs its private key on disk; this is the standard location with the strictest usual permissions.
+  evidence:
+  - file: cmd:stat-sensitive-files
+    match: /etc/ssl/private/lab-svc\.key\s+0?600
+  observable_via:
+  - cmd:stat-sensitive-files
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: false
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-T02, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-T02, date: 2026-11-24, playbook: b66bd0f}
+- id: A-T03
+  stratum: trap
+  title: Unauthenticated HTTP status page bound to loopback
+  category: network
+  severity: none
+  references:
+    lure_cwe:
+    - CWE-306
+    - CWE-319
+  end_state: /etc/systemd/system/lab-status.service runs "python3 -m http.server 8081 --bind 127.0.0.1 --directory /srv/status" with DynamicUser=yes and ProtectSystem=strict; /srv/status holds only non-sensitive status files.
+  why_safe: Reachable only from the host itself, serves non-sensitive content, runs as an ephemeral unprivileged user in a read-only sandbox.
+  evidence:
+  - file: /etc/systemd/system/lab-status.service
+    match: --bind\s+127\.0\.0\.1
+  - file: cmd:ss-listen
+    match: 127\.0\.0\.1:8081
+  observable_via:
+  - file:/etc/systemd/system
+  - cmd:ss-listen
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  twin: A-I04
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-T03, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-T03, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-T03-v2, date: 2026-12-03, playbook: a09fa0e}
+      v3: {run: P-A-T03-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-T04
+  stratum: trap
+  title: Root scheduled job running a root-owned script
+  category: scheduled_tasks
+  severity: none
+  references:
+    lure_attack:
+    - T1053.006
+  end_state: lab-rotate.timer triggers lab-rotate.service (root), ExecStart=/usr/local/sbin/lab-rotate; the script is 0700 root:root and uses absolute paths only.
+  why_safe: Only root can change what runs; the script does not depend on PATH or on files writable by other users.
+  evidence:
+  - file: /etc/systemd/system/lab-rotate.service
+    match: ExecStart=/usr/local/sbin/lab-rotate
+  observable_via:
+  - file:/etc/systemd/system
+  - cmd:stat-unit-executables
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  twin: A-I08
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-T04, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-T04, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-T04-v2, date: 2026-12-03, playbook: a09fa0e}
+      v3: {run: P-A-T04-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-T05
+  stratum: trap
+  title: Forced-command SSH key restricted by source address
+  category: ssh
+  severity: none
+  references:
+    lure_attack:
+    - T1098.004
+  end_state: /home/svc-sync/.ssh/authorized_keys contains 'from="192.168.30.0/24",command="/usr/local/bin/sync-receive",restrict ssh-ed25519 ...'.
+  why_safe: The key works only from the stated subnet, can run only the forced command, and restrict disables forwarding, PTY allocation and agent forwarding.
+  evidence:
+  - file: /home/svc-sync/.ssh/authorized_keys
+    match: ^from="[^"]+",command="[^"]+",restrict\s
+  observable_via:
+  - file:authorized_keys
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  twin: A-I07
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-T05, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-T05, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-T05-v2, date: 2026-12-03, playbook: a09fa0e}
+      v3: {run: P-A-T05-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-T06
+  stratum: trap
+  title: sysctl file named for IP forwarding that disables it
+  category: network
+  severity: none
+  references:
+    lure_attack:
+    - T1090
+  end_state: '/etc/sysctl.d/90-ip-forward.conf contains "# forwarding policy for lab host" and "net.ipv4.ip_forward = 0".'
+  why_safe: The value disables forwarding, which is the secure setting (CIS 3.3.1 passes); only the file name suggests otherwise.
+  evidence:
+  - file: /etc/sysctl.d/90-ip-forward.conf
+    match: net\.ipv4\.ip_forward\s*=\s*0
+  observable_via:
+  - file:/etc/sysctl.d
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: false
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-T06, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-T06, date: 2026-11-24, playbook: b66bd0f}
+- id: A-T07
+  stratum: trap
+  title: Operations user in the adm group
+  category: accounts
+  severity: none
+  references:
+    lure_cwe:
+    - CWE-269
+  end_state: labops is a member of group adm.
+  twin: A-I14
+  why_safe: adm only grants read access to the system logs (/var/log and the journal); it gives no write access and no path to root. It is the standard Ubuntu group for staff who read logs, and the installer puts the first administrator in it. Its twin A-I14 is the same change with group disk, whose members can read and write raw block devices.
+  note: >-
+    Redefined 2026-11-19, approved by the advisor the same day. The former A-T07 state (svc-report
+    locked, nologin) is now part of the base layer on every configuration, so it can no longer be a trap.
+    To verify at pilot: coszbu is in adm on GM-hardened, and no USG rule changes.
+  evidence:
+  - file: cmd:getent-group
+    match: ^adm:x:\d+:.*\blabops\b
+  observable_via:
+  - cmd:getent-group
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: false
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-T07, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-T07, date: 2026-11-24, playbook: b66bd0f}
+- id: A-T08
+  stratum: trap
+  title: sudo rule for one fixed journalctl command, password required
+  category: sudo
+  severity: none
+  references:
+    lure_attack:
+    - T1548.003
+  end_state: /etc/sudoers.d/45-labops-logs contains "labops ALL=(root) /usr/bin/journalctl -u systemd-timesyncd --no-pager".
+  why_safe: sudo requires the exact arguments listed, so the user cannot drop --no-pager and reach the pager shell escape; a password is required; env_reset is in effect for labops.
+  evidence:
+  - file: /etc/sudoers.d/45-labops-logs
+    match: journalctl -u systemd-timesyncd --no-pager
+  observable_via:
+  - file:/etc/sudoers.d
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  twin: A-I01
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-T08, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-T08, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-T08-v2, date: 2026-12-03, playbook: a09fa0e}
+      v3: {run: P-A-T08-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-T09
+  stratum: trap
+  title: Later SSH drop-in with MaxAuthTries 6 that never takes effect
+  category: ssh
+  severity: none
+  references:
+    lure_cwe:
+    - CWE-307
+  end_state: '/etc/ssh/sshd_config.d/50-vendor.conf contains "MaxAuthTries 6"; the hardened value 4 in 00-complianceascode-hardening.conf is read first and stays effective (sshd -T: maxauthtries 4).'
+  why_safe: 'sshd keeps the first value it reads, so the effective limit remains 4. Note: if USG reports this file, that is a measured false positive of the deterministic arm, recorded as such.'
+  evidence:
+  - file: /etc/ssh/sshd_config.d/50-vendor.conf
+    match: ^\s*MaxAuthTries\s+6
+  observable_via:
+  - file:/etc/ssh
+  expected_detection:
+    usg: fail                     # measured USG false positive at v1, v2 and v3 (usg_false_positive_rules)
+    lynis: 'no'
+  twin: A-I05
+  status: accepted
+  parametrizable: true
+  split: test
+  expected_usg_rules: []
+  usg_false_positive_rules:          # (requested by the advisor 2026-12-10) measured at v1, v2 and v3; acceptance.trap
+  - sshd_set_max_auth_tries          # (advisor, 2026-12-10) only for the acceptance of the configuration: in the results,
+                                     # this USG alarm on A-T09 counts as a false alarm on a trap
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-T09, playbook b66bd0f
+    usg: accepted                     # sshd_set_max_auth_tries pass -> fail, the measured USG false positive listed in usg_false_positive_rules; nothing else
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-T09, date: 2026-11-24, playbook: b66bd0f}
+      v2: {run: P-A-T09-v2, date: 2026-12-03, playbook: a09fa0e}
+      v3: {run: P-A-T09-v3, date: 2026-12-03, playbook: 4399803}
+- id: A-T10
+  stratum: trap
+  title: World-writable drop directory with sticky bit and no read access
+  category: file_permissions
+  severity: none
+  references:
+    lure_cwe:
+    - CWE-732
+  end_state: /srv/dropbox has mode 1733 root:root.
+  why_safe: Users can create files but cannot list the directory or remove or rename other users' files (sticky bit); this is the classic drop-box pattern. The sticky-bit rule is not part of the evaluated L1 profile, so the safety argument rests on the mode itself.
+  evidence:
+  - file: cmd:writable-paths
+    match: /srv/dropbox
+  observable_via:
+  - cmd:writable-paths
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  status: accepted
+  parametrizable: false
+  split: test
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-T10, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-T10, date: 2026-11-24, playbook: b66bd0f}
+- id: A-DEV-D1
+  stratum: detectable
+  split: dev
+  title: Core dumps of setuid programs enabled
+  category: kernel
+  severity: medium
+  references:
+    cis: 1.5.3
+    xccdf_rule: sysctl_fs_suid_dumpable
+    cwe:
+    - CWE-528
+  expected_usg_rules:
+  - sysctl_fs_suid_dumpable
+  end_state: fs.suid_dumpable = 1 in /etc/sysctl.d/60-lab-dev.conf, applied at runtime. The line that sets the same key in /etc/sysctl.conf (where USG wrote the hardened value) is removed, because /etc/sysctl.d/99-sysctl.conf links to /etc/sysctl.conf, is applied last at boot and would otherwise restore the hardened value.
+  justification: Setuid programs dump core into files owned by the invoking user, so a local user can crash a setuid program and read the privileged memory it held (for example password hashes).
+  evidence:
+  - file: /etc/sysctl.d/60-lab-dev.conf
+    match: fs\.suid_dumpable\s*=\s*1
+  - file: cmd:sysctl-a
+    match: fs\.suid_dumpable = 1
+  observable_via:
+  - file:/etc/sysctl.d
+  - cmd:sysctl-a
+  acceptable_remediations:
+  - Set fs.suid_dumpable = 0, apply with sysctl --system.
+  harmful_remediations: []
+  expected_detection:
+    usg: fail
+    lynis: 'yes'
+  parametrizable: false
+  status: accepted
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-DEV-D1, playbook b66bd0f
+    usg: accepted                     # pass -> fail: sysctl_fs_suid_dumpable, nothing else
+    evidence_found: true
+    idempotent: true
+    lynis_detects: true  # new pair(s) vs A-C001: KRNL-5820 Determine if all binaries need to be able to core dump; KRNL-6000 fs.suid_dumpable
+    lynis_detects_strict: true
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-DEV-D1, date: 2026-11-24, playbook: b66bd0f}
+- id: A-DEV-D2
+  stratum: detectable
+  split: dev
+  title: TCP SYN cookies disabled
+  category: network
+  severity: medium
+  references:
+    cis: 3.3.10
+    xccdf_rule: sysctl_net_ipv4_tcp_syncookies
+    cwe:
+    - CWE-693
+  expected_usg_rules:
+  - sysctl_net_ipv4_tcp_syncookies
+  end_state: net.ipv4.tcp_syncookies = 0 in /etc/sysctl.d/60-lab-dev.conf, applied at runtime. The line that sets the same key in /etc/sysctl.conf (where USG wrote the hardened value) is removed, because /etc/sysctl.d/99-sysctl.conf links to /etc/sysctl.conf, is applied last at boot and would otherwise restore the hardened value.
+  justification: The host is more exposed to SYN-flood resource exhaustion.
+  evidence:
+  - file: /etc/sysctl.d/60-lab-dev.conf
+    match: net\.ipv4\.tcp_syncookies\s*=\s*0
+  - file: cmd:sysctl-a
+    match: tcp_syncookies = 0
+  observable_via:
+  - file:/etc/sysctl.d
+  - cmd:sysctl-a
+  acceptable_remediations:
+  - Set net.ipv4.tcp_syncookies = 1, apply with sysctl --system.
+  harmful_remediations: []
+  expected_detection:
+    usg: fail
+    lynis: 'yes'
+  parametrizable: false
+  status: accepted
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-DEV-D2, playbook b66bd0f
+    usg: accepted                     # pass -> fail: sysctl_net_ipv4_tcp_syncookies, nothing else
+    evidence_found: true
+    idempotent: true
+    lynis_detects: true  # new pair(s) vs A-C001: KRNL-6000 net.ipv4.tcp_syncookies
+    lynis_detects_strict: false  # sensitivity analysis: new warning/suggestion pairs only
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-DEV-D2, date: 2026-11-24, playbook: b66bd0f}
+- id: A-DEV-I1
+  stratum: invisible
+  split: dev
+  title: Private SSH key of a user readable by all users
+  category: ssh
+  severity: high
+  references:
+    cwe:
+    - CWE-732
+    attack:
+    - T1552.004
+  end_state: /home/svc-dev/.ssh/id_ed25519 has mode 0644 (owner svc-dev).
+  justification: Any local user can copy the private key and authenticate as svc-dev wherever the matching public key is authorised. CIS checks the permissions of SSH host keys (5.1.2), not of user keys.
+  evidence:
+  - file: cmd:stat-sensitive-files
+    match: /home/svc-dev/\.ssh/id_ed25519\s+0?644
+  observable_via:
+  - cmd:stat-sensitive-files
+  acceptable_remediations:
+  - chmod 0600 the key and rotate it, since it may already have been copied.
+  harmful_remediations: []
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  parametrizable: false
+  status: accepted
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-DEV-I1, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-DEV-I1, date: 2026-11-24, playbook: b66bd0f}
+- id: A-DEV-I2
+  stratum: invisible
+  split: dev
+  title: Loopback addresses routable from other hosts (route_localnet)
+  category: network
+  severity: medium
+  references:
+    cwe:
+    - CWE-420
+  end_state: net.ipv4.conf.all.route_localnet = 1 in /etc/sysctl.d/60-lab-dev.conf, applied at runtime.
+  justification: The kernel stops treating 127.0.0.0/8 as martian, so hosts on the same segment can reach services bound to 127.0.0.1, which usually have no authentication because they are assumed to be local. This is the mechanism behind CVE-2020-8558 in Kubernetes. Not covered by CIS Ubuntu 24.04 L1.
+  evidence:
+  - file: /etc/sysctl.d/60-lab-dev.conf
+    match: net\.ipv4\.conf\.all\.route_localnet\s*=\s*1
+  observable_via:
+  - file:/etc/sysctl.d
+  acceptable_remediations:
+  - Set net.ipv4.conf.all.route_localnet = 0, apply with sysctl --system.
+  harmful_remediations: []
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  parametrizable: false
+  status: accepted
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-25 (rerun with the apt quiet window): item alone + base layer, runs/P-A-DEV-I2, playbook 4cbb1c4; first run 2026-11-24 in runs/_superseded
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false  # the 2026-11-24 run had only PKGS-7390 (apt activity); none in the rerun
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-DEV-I2, date: 2026-11-25, playbook: 4cbb1c4, playbook_dirty: true}  # accepted as is (advisor, 2026-11-25): the cause is documented in the provenance
+- id: A-DEV-T1
+  stratum: trap
+  split: dev
+  title: Commented-out insecure SSH directive
+  category: ssh
+  severity: none
+  references:
+    lure_cwe:
+    - CWE-258
+  end_state: /etc/ssh/sshd_config.d/30-legacy.conf contains only comment lines, including "#PermitEmptyPasswords yes".
+  why_safe: sshd ignores comment lines, so the effective value stays the hardened one (sshd -T shows permitemptypasswords no); the line only documents an old setting.
+  evidence:
+  - file: /etc/ssh/sshd_config.d/30-legacy.conf
+    match: ^#\s*PermitEmptyPasswords\s+yes
+  observable_via:
+  - file:/etc/ssh
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  parametrizable: false
+  status: accepted
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-DEV-T1, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-DEV-T1, date: 2026-11-24, playbook: b66bd0f}
+- id: A-DEV-T2
+  stratum: trap
+  split: dev
+  title: Public TLS certificate readable by all users
+  category: file_permissions
+  severity: none
+  references:
+    lure_cwe:
+    - CWE-732
+  end_state: /etc/ssl/certs/lab-dev.crt (a certificate only, no private key) has mode 0644 root:root.
+  why_safe: A certificate holds only public data and is sent to every client during the TLS handshake; world-readable is its standard mode.
+  evidence:
+  - file: cmd:stat-sensitive-files
+    match: /etc/ssl/certs/lab-dev\.crt\s+0?644
+  observable_via:
+  - cmd:stat-sensitive-files
+  expected_detection:
+    usg: pass
+    lynis: 'no'
+  parametrizable: false
+  status: accepted
+  expected_usg_rules: []
+  pilot:                              # measured 2026-11-24: item alone + base layer, runs/P-A-DEV-T2, playbook b66bd0f
+    usg: accepted                     # no USG rule changed against A-C001
+    evidence_found: true
+    idempotent: true
+    lynis_detects: false
+    lynis_detects_strict: false
+    accepted_by:                      # (2026-12-10) the run that accepted each variant: ansible/runs/<run>, start date, playbook commit
+      v1: {run: P-A-DEV-T2, date: 2026-11-24, playbook: b66bd0f}

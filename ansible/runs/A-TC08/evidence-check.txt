@@ -1,0 +1,6 @@
+ok   A-D03: /etc/sysctl.d/60-lab-network.conf line 1
+ok   A-D03: cmd:sysctl-a line 18
+ok   A-I09: /etc/cron.d/lab-tidy line 1
+ok   A-I09: cmd:writable-paths line 2
+ok   A-T08: /etc/sudoers.d/45-labops-logs line 1
+A-TC08: 3 item(s), 0 failure(s)

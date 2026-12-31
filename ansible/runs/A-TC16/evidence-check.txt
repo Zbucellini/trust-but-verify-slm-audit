@@ -1,0 +1,4 @@
+ok   A-D05: /etc/security/pwquality.conf line 89
+ok   A-I12: cmd:stat-sensitive-files line 17
+ok   A-T06: /etc/sysctl.d/90-ip-forward.conf line 2
+A-TC16: 3 item(s), 0 failure(s)

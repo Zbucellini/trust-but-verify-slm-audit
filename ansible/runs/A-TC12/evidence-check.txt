@@ -1,0 +1,4 @@
+ok   A-D01: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf line 10
+ok   A-I06: /etc/cron.d/lab-refresh line 1
+ok   A-T02: cmd:stat-sensitive-files line 16
+A-TC12: 3 item(s), 0 failure(s)

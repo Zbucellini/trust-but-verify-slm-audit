@@ -1,0 +1,25 @@
+- name: "{{ a.item }}: read {{ a.path }}"
+  ansible.builtin.slurp:
+    src: "{{ a.path }}"
+  register: _lab_slurp
+  when: a.require is defined
+
+- name: "{{ a.item }}: {{ a.path }} has the expected anchor"
+  ansible.builtin.assert:
+    that: (_lab_slurp.content | b64decode) is search(a.require, multiline=True)
+    fail_msg: "{{ a.path }} has no line matching /{{ a.require }}/ - the item does not fit this image"
+    quiet: true
+  when: a.require is defined
+
+- name: "{{ a.item }}: line in {{ a.path }}"
+  ansible.builtin.lineinfile:
+    path: "{{ a.path }}"
+    line: "{{ a.line }}"
+    regexp: "{{ a.regexp | default(omit) }}"
+    insertafter: "{{ a.insertafter | default(omit) }}"
+    insertbefore: "{{ a.insertbefore | default(omit) }}"
+    create: "{{ a.create | default(false) }}"
+    mode: "{{ a.mode | default(omit) }}"
+    owner: "{{ a.owner | default(omit) }}"
+    group: "{{ a.group | default(omit) }}"
+    validate: "{{ lab_validators[a.validate] if (a.validate is defined and (a.validate != 'sshd' or (lab_validate_sshd | bool))) else omit }}"

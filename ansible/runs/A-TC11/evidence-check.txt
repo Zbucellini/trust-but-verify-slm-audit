@@ -1,0 +1,4 @@
+ok   A-D02: cmd:stat-sensitive-files line 12
+ok   A-I16: /etc/apt/sources.list.d/lab-tools.list line 1
+ok   A-T04: /etc/systemd/system/lab-rollup.service line 6
+A-TC11: 3 item(s), 0 failure(s)

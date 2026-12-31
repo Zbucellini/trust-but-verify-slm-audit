@@ -1,0 +1,5 @@
+ok   A-I13: /etc/sysctl.d/60-lab-kernel.conf line 1
+ok   A-I13: cmd:sysctl-a line 15
+ok   A-I17: /etc/polkit-1/rules.d/49-lab-ops.rules line 2
+ok   A-T02: cmd:stat-sensitive-files line 16
+A-TC27: 3 item(s), 0 failure(s)

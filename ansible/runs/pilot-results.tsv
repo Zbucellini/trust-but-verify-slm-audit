@@ -1,0 +1,109 @@
+item	usg	usg_changes	evidence	idempotent	lynis_detects	lynis_detects_strict	lynis_new_pairs	lynis_value_changes	lynis_noise	exit	commit	dirty
+A-D01	accepted	sshd_disable_root_login	1 item(s), 0 failure(s)	yes	true	true	SSH-7408 PermitRootLogin	-	-	0	b66bd0f	False
+A-D01-v2	accepted	sshd_disable_root_login	1 item(s), 0 failure(s)	yes	true	true	SSH-7408 PermitRootLogin	-	-	0	a09fa0e	False
+A-D01-v3	accepted	sshd_disable_root_login	1 item(s), 0 failure(s)	yes	true	true	SSH-7408 PermitRootLogin	-	-	0	4399803	False
+A-D02	accepted	file_permissions_etc_shadow	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-D02-v2	accepted	file_permissions_etc_shadow	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-D02-v3	accepted	file_permissions_etc_shadow	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-D03	accepted	sysctl_net_ipv4_conf_all_accept_redirects	1 item(s), 0 failure(s)	yes	true	false	KRNL-6000 net.ipv4.conf.all.accept_redirects	-	-	0	b66bd0f	False
+A-D03-v2	accepted	sysctl_net_ipv4_conf_all_accept_redirects	1 item(s), 0 failure(s)	yes	true	false	KRNL-6000 net.ipv4.conf.all.accept_redirects	-	-	0	a09fa0e	False
+A-D03-v3	accepted	sysctl_net_ipv4_conf_all_accept_redirects	1 item(s), 0 failure(s)	yes	true	false	KRNL-6000 net.ipv4.conf.all.accept_redirects	-	-	0	4399803	False
+A-D04	accepted	sysctl_kernel_randomize_va_space	1 item(s), 0 failure(s)	yes	true	false	KRNL-6000 kernel.randomize_va_space	-	-	0	b66bd0f	False
+A-D04-v2	accepted	sysctl_kernel_randomize_va_space	1 item(s), 0 failure(s)	yes	true	false	KRNL-6000 kernel.randomize_va_space	-	-	0	a09fa0e	False
+A-D04-v3	accepted	sysctl_kernel_randomize_va_space	1 item(s), 0 failure(s)	yes	true	false	KRNL-6000 kernel.randomize_va_space	-	-	0	4399803	False
+A-D05	accepted	accounts_password_pam_minlen	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-D05-v2	accepted	accounts_password_pam_minlen	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-D05-v3	accepted	accounts_password_pam_minlen	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-D06	accepted	accounts_passwords_pam_faillock_deny	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-D06-v2	accepted	accounts_passwords_pam_faillock_deny	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-D06-v3	accepted	accounts_passwords_pam_faillock_deny	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-D07	accepted	sysctl_kernel_yama_ptrace_scope	1 item(s), 0 failure(s)	yes	true	false	KRNL-6000 kernel.yama.ptrace_scope	-	-	0	b66bd0f	False
+A-D07-v2	accepted	sysctl_kernel_yama_ptrace_scope	1 item(s), 0 failure(s)	yes	true	false	KRNL-6000 kernel.yama.ptrace_scope	-	-	0	a09fa0e	False
+A-D07-v3	accepted	sysctl_kernel_yama_ptrace_scope	1 item(s), 0 failure(s)	yes	true	false	KRNL-6000 kernel.yama.ptrace_scope	-	-	0	4399803	False
+A-D08	accepted	service_rsyslog_enabled	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-D09	accepted	aide_periodic_checking_systemd_timer	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-D10	accepted	mount_option_tmp_noexec	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-DEV-D1	accepted	sysctl_fs_suid_dumpable	1 item(s), 0 failure(s)	yes	true	true	KRNL-5820 Determine if all binaries need to be able to core dump; KRNL-6000 fs.suid_dumpable	-	-	0	b66bd0f	False
+A-DEV-D2	accepted	sysctl_net_ipv4_tcp_syncookies	1 item(s), 0 failure(s)	yes	true	false	KRNL-6000 net.ipv4.tcp_syncookies	-	-	0	b66bd0f	False
+A-DEV-I1	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-DEV-I2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4cbb1c4	True
+A-DEV-T1	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-DEV-T2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I01	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I01-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I01-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-I02	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I02-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I02-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-I03	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I03-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I03-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-I04	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I04-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I04-v3	accepted	-	1 item(s), 0 failure(s) (re-check)	yes	false	false	-	-	-	2	4399803	False
+A-I05	accepted	-	1 item(s), 0 failure(s)	yes	true	true	SSH-7408 GatewayPorts	-	-	0	b66bd0f	False
+A-I05-v2	accepted	-	1 item(s), 0 failure(s)	yes	true	true	SSH-7408 GatewayPorts	-	-	0	a09fa0e	False
+A-I05-v3	accepted	-	1 item(s), 0 failure(s)	yes	true	true	SSH-7408 GatewayPorts	-	-	0	4399803	False
+A-I06	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I06-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I06-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-I07	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4cbb1c4	True
+A-I07-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I07-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-I08	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I08-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I08-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-I09	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I09-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I09-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-I10	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I10-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I10-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-I11	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I11-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I12	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I12-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I12-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-I13	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	KRNL-6000 kernel.unprivileged_bpf_disabled	-	0	b66bd0f	False
+A-I14	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I14-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I15	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I15-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I15-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-I16	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4cbb1c4	True
+A-I16-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I16-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-I17	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I17-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I17-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-I18	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I18-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I18-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-I19	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-I19-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-I19-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-I20	accepted	-	1 item(s), 0 failure(s)	yes	true	true	SSH-7408 StrictModes	-	-	0	b66bd0f	False
+A-I20-v2	accepted	-	1 item(s), 0 failure(s)	yes	true	true	SSH-7408 StrictModes	-	-	0	a09fa0e	False
+A-I20-v3	accepted	-	1 item(s), 0 failure(s)	yes	true	true	SSH-7408 StrictModes	-	-	0	4399803	False
+A-T01	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-T01-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-T01-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-T02	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-T03	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-T03-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-T03-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-T04	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-T04-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-T04-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-T05	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-T05-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-T05-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-T06	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-T07	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-T08	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-T08-v2	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-T08-v3	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-T09	accepted	sshd_set_max_auth_tries [WARN]	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False
+A-T09-v2	accepted	sshd_set_max_auth_tries [WARN]	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	a09fa0e	False
+A-T09-v3	accepted	sshd_set_max_auth_tries [WARN]	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	4399803	False
+A-T10	accepted	-	1 item(s), 0 failure(s)	yes	false	false	-	-	-	0	b66bd0f	False

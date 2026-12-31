@@ -1,0 +1,7 @@
+# Not needed: run with -K (--ask-become-pass) and Ansible asks for the sudo password.
+# If you still want a vault, keep it OUT of the repo (for example in private/) and pass
+# it with -e @private/vault.yml --ask-vault-pass. Never commit it, not even encrypted:
+# the repo may become public, and an encrypted vault can be cracked offline.
+#   ansible-vault create ../private/vault.yml
+# content:
+ansible_become_password: "<sudo password of coszbu>"

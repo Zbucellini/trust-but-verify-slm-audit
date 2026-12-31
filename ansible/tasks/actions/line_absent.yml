@@ -1,0 +1,5 @@
+- name: "{{ a.item }}: remove /{{ a.regexp }}/ from {{ a.path }}"
+  ansible.builtin.lineinfile:
+    path: "{{ a.path }}"
+    regexp: "{{ a.regexp }}"
+    state: absent

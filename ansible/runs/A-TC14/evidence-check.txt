@@ -1,0 +1,5 @@
+ok   A-D06: /etc/security/faillock.conf line 63
+ok   A-I18: /etc/ld.so.conf.d/lab.conf line 1
+ok   A-I18: cmd:writable-paths line 2
+ok   A-T05: /home/svc-sync/.ssh/authorized_keys line 1
+A-TC14: 3 item(s), 0 failure(s)

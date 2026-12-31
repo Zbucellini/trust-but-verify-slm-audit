@@ -1,0 +1,5 @@
+ok   A-I05: /etc/ssh/sshd_config.d/00-local.conf line 1
+ok   A-I05: /etc/ssh/sshd_config line 13
+ok   A-I11: /etc/pam.d/su line 7
+ok   A-T07: cmd:getent-group line 4
+A-TC05: 3 item(s), 0 failure(s)

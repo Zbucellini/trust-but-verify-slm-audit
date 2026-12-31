@@ -1,0 +1,25 @@
+- name: "{{ a.item }}: read /etc/fstab"
+  ansible.builtin.slurp:
+    src: /etc/fstab
+  register: _lab_fstab
+
+- name: "{{ a.item }}: find the {{ a.mountpoint }} entry"
+  ansible.builtin.set_fact:
+    _lab_fs_line: "{{ (_lab_fstab.content | b64decode).splitlines()
+                      | select('match', '^\\s*[^#\\s]\\S*\\s+' ~ (a.mountpoint | regex_escape) ~ '\\s')
+                      | list | first | default('') }}"
+
+- name: "{{ a.item }}: {{ a.mountpoint }} is in /etc/fstab"
+  ansible.builtin.assert:
+    that: _lab_fs_line | length > 0
+    fail_msg: "{{ a.mountpoint }} has no entry in /etc/fstab - the item does not fit this image"
+    quiet: true
+
+- name: "{{ a.item }}: remove {{ a.option }} from the {{ a.mountpoint }} options"
+  vars:
+    _f: "{{ _lab_fs_line.split() }}"
+  ansible.builtin.lineinfile:
+    path: /etc/fstab
+    regexp: '^\s*[^#\s]\S*\s+{{ a.mountpoint | regex_escape }}\s'
+    line: "{{ ([_f[0], _f[1], _f[2], _f[3].split(',') | reject('equalto', a.option) | join(',')] + _f[4:]) | join('\t') }}"
+  when: a.option in _lab_fs_line.split()[3].split(',')

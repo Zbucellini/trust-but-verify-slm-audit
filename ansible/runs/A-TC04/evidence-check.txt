@@ -1,0 +1,4 @@
+ok   A-D09: cmd:systemctl-unit-files line 7
+ok   A-I03: cmd:aa-status line 2
+ok   A-T07: cmd:getent-group line 4
+A-TC04: 3 item(s), 0 failure(s)

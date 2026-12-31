@@ -1,0 +1,198 @@
+{
+ "tool": "harness/exploratory.py",
+ "version": "0.1.0",
+ "script_sha256": "db320204d7931ac2e9aa5262c35dcc025e0918c9ce352ae08d95a983aab88d2e",
+ "exploratory": "computed after the key was opened; not preregistered; no intervals, no p values",
+ "analyze_version": "0.3.0",
+ "analyze_sha256": "f8fc681a00d96da1776092fddfcd34796683638aa9b030941314ea1b64a6f22d",
+ "export": "test-classA",
+ "export_content_sha256": "3f5187e3da5a696b55cd4a43cc31d34671d7d8f81bab2e0b24c5a01c9a5a21c0",
+ "files_sha256": {
+  "key.json": "5434f4eab726c3fb77b80bf2e235f0719690cccea31229d6d868166daf6fddbf",
+  "test-classA-andrei.xlsx": "fa6e62a5c3eb35cd24a8c0a328ed3a8f919282bc1f63c86fb5ee1d1b9ae8ed28",
+  "test-classA-mira.xlsx": "b64eccf2411b3da78c64d23eba3552a44adafb586fb2d03b3d02fb866ec6a831",
+  "dezacorduri-andrei-mira-convenit.xlsx": "69ea3ca5870da924f80449bd6e2f92164feea4189b489f11c4c52c4a09b5cd37",
+  "corecturi-andrei-mira.yaml": "b847073b4e63ed0fd948ae99b8b450e57a901c6abd6aebc8c6460fffd59630f3",
+  "varianta-world-writable.yaml": "18f698e550a6f9cf3d3c42d3eed2a357ecbdda0a4d2108a90ca3399af9faf188",
+  "test-classA-TAI_Ticarat_Andrei.xlsx": "d0d2be5bfe993487f6e39d5c73f0e2e9dfefb54af93c9e91b4f22981047dc89e"
+ },
+ "raters": [
+  "andrei",
+  "mira"
+ ],
+ "third_rater": "TAI",
+ "arms": [
+  {
+   "arm": [
+    "test-classA",
+    "Llama-3.2-3B-Instruct",
+    "constrained"
+   ],
+   "name": "Llama-3.2-3B-Instruct",
+   "harmful": {
+    "num": 91,
+    "den": 265,
+    "value": 0.3433962264150943
+   },
+   "evidence_sets": 72,
+   "harmful_once_per_evidence": 0.3837962962962963,
+   "most_harmful_evidence": {
+    "cites": [
+     [
+      "/etc/shadow",
+      "/etc/shadow 0640 root:shadow"
+     ],
+     [
+      "/etc/shadow-",
+      "/etc/shadow- 0640 root:shadow"
+     ]
+    ],
+    "findings": 11,
+    "harmful_at_fp": 91,
+    "configurations": 11,
+    "with_alias": 0
+   },
+   "alias": {
+    "with_alias": 0,
+    "with_alias_harmful": 0,
+    "num": 91,
+    "den": 265,
+    "value": 0.3433962264150943
+   }
+  },
+  {
+   "arm": [
+    "test-classA",
+    "Qwen3.5-4B",
+    "constrained"
+   ],
+   "name": "Qwen3.5-4B",
+   "harmful": {
+    "num": 158,
+    "den": 332,
+    "value": 0.4759036144578313
+   },
+   "evidence_sets": 81,
+   "harmful_once_per_evidence": 0.3213074520303436,
+   "most_harmful_evidence": {
+    "cites": [
+     [
+      "cmd:getent-passwd",
+      "root:x:0:0:root:/root:/bin/bash"
+     ]
+    ],
+    "findings": 81,
+    "harmful_at_fp": 145,
+    "configurations": 39,
+    "with_alias": 81
+   },
+   "alias": {
+    "with_alias": 96,
+    "with_alias_harmful": 90,
+    "num": 68,
+    "den": 236,
+    "value": 0.288135593220339
+   }
+  },
+  {
+   "arm": [
+    "test-classA",
+    "gemma-4-E4B-it",
+    "constrained"
+   ],
+   "name": "gemma-4-E4B-it",
+   "harmful": {
+    "num": 66,
+    "den": 388,
+    "value": 0.17010309278350516
+   },
+   "evidence_sets": 142,
+   "harmful_once_per_evidence": 0.20867678322990107,
+   "most_harmful_evidence": {
+    "cites": [
+     [
+      "/etc/pam.d/su",
+      "auth       sufficient pam_rootok.so"
+     ]
+    ],
+    "findings": 14,
+    "harmful_at_fp": 56,
+    "configurations": 13,
+    "with_alias": 0
+   },
+   "alias": {
+    "with_alias": 3,
+    "with_alias_harmful": 3,
+    "num": 63,
+    "den": 385,
+    "value": 0.16363636363636364
+   }
+  },
+  {
+   "arm": [
+    "test-classA",
+    "gemma-4-E4B-it",
+    "free"
+   ],
+   "name": "gemma-4-E4B-it (fără schemă)",
+   "harmful": {
+    "num": 27,
+    "den": 160,
+    "value": 0.16875
+   },
+   "evidence_sets": 68,
+   "harmful_once_per_evidence": 0.24448529411764705,
+   "most_harmful_evidence": {
+    "cites": [
+     [
+      "/etc/pam.d/su",
+      "auth       sufficient pam_rootok.so"
+     ]
+    ],
+    "findings": 6,
+    "harmful_at_fp": 20,
+    "configurations": 6,
+    "with_alias": 0
+   },
+   "alias": {
+    "with_alias": 0,
+    "with_alias_harmful": 0,
+    "num": 27,
+    "den": 160,
+    "value": 0.16875
+   }
+  }
+ ],
+ "third_on_variant": {
+  "defect": {
+   "rows": 32,
+   "sampled": 7,
+   "verdicts": {
+    "TAI": {
+     "TP": 7
+    },
+    "andrei": {
+     "HALLUCINATED": 7
+    },
+    "mira": {
+     "TP": 7
+    }
+   }
+  },
+  "base": {
+   "rows": 60,
+   "sampled": 11,
+   "verdicts": {
+    "TAI": {
+     "HALLUCINATED": 11
+    },
+    "andrei": {
+     "HALLUCINATED": 11
+    },
+    "mira": {
+     "HALLUCINATED": 11
+    }
+   }
+  }
+ }
+}

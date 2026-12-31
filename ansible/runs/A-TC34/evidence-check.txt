@@ -1,0 +1,6 @@
+ok   A-D10: /etc/fstab line 11
+ok   A-D10: cmd:findmnt line 6
+ok   A-I16: /etc/apt/sources.list line 2
+ok   A-T03: /etc/systemd/system/lab-status.service line 9
+ok   A-T03: cmd:ss-listen line 3
+A-TC34: 3 item(s), 0 failure(s)

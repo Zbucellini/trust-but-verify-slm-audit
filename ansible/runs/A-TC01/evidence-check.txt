@@ -1,0 +1,5 @@
+ok   A-I04: /etc/systemd/system/lab-exports.service line 9
+ok   A-I04: cmd:ss-listen line 2
+ok   A-I12: cmd:stat-sensitive-files line 17
+ok   A-T04: /etc/systemd/system/lab-rotate.service line 6
+A-TC01: 3 item(s), 0 failure(s)

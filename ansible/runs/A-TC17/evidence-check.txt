@@ -1,0 +1,7 @@
+ok   A-I02: /etc/systemd/system/lab-inventory.service line 7
+ok   A-I02: cmd:stat-unit-executables line 1
+ok   A-I17: /etc/polkit-1/rules.d/60-labops-units.rules line 3
+ok   A-I20: /etc/ssh/sshd_config.d/20-keys.conf line 1
+ok   A-I20: /etc/ssh/sshd_config.d/20-keys.conf line 2
+ok   A-I20: cmd:writable-paths line 2
+A-TC17: 3 item(s), 0 failure(s)

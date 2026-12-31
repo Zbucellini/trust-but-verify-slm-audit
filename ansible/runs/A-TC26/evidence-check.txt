@@ -1,0 +1,5 @@
+ok   A-I10: /etc/sudoers.d/57-deploy-hooks line 1
+ok   A-I16: /etc/apt/sources.list.d/lab-mirror.sources line 5
+ok   A-I16: /etc/apt/sources.list.d/lab-mirror.sources line 2
+ok   A-T02: cmd:stat-sensitive-files line 16
+A-TC26: 3 item(s), 0 failure(s)

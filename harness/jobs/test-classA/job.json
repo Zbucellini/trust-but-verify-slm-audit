@@ -1,0 +1,2727 @@
+{
+  "job_id": "test-classA",
+  "created": "2026-12-17T10:44:50+00:00",
+  "prepare_job": "0.2.0",
+  "splits": [
+    "test"
+  ],
+  "prompt": {
+    "system_sha256": "1fd835c0f45fcf01d2471602d1fd9a813fc5a71e1e6e6d373631cbd3ed8fe65f",
+    "user_sha256": "0c666548b0064555d363fee759ebaf06a7427acf830da0818ee509b1bc3d84a3",
+    "rendered_system_sha256": "ff1259a9ee5050a6dd27732c782fd60a13a70a370c934c786995231e4396629d",
+    "target_alias": "host",
+    "shard_id_hex": 12
+  },
+  "schema": {
+    "file_sha256": "67724c41d3faa674fa65db5acf0d4b211a61a8b404d2cf1de605eb13c45ff844",
+    "prompt_dropped": [
+      "description"
+    ],
+    "grammar_dropped": [
+      "$id",
+      "$schema",
+      "allOf",
+      "description",
+      "title"
+    ],
+    "grammar_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shard_id",
+        "no_issue_found",
+        "findings"
+      ],
+      "properties": {
+        "shard_id": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "no_issue_found": {
+          "type": "boolean"
+        },
+        "findings": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "category",
+              "severity",
+              "evidence",
+              "remediation",
+              "confidence"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 120
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "ssh",
+                  "sudo",
+                  "accounts",
+                  "authentication",
+                  "file_permissions",
+                  "kernel",
+                  "network",
+                  "firewall",
+                  "services",
+                  "logging",
+                  "updates",
+                  "mandatory_access_control",
+                  "scheduled_tasks",
+                  "other"
+                ]
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high",
+                  "critical"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "file",
+                    "line"
+                  ],
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "line": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "standard_ref": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "remediation": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 240
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "max_tokens": 2048,
+    "cache_prompt": false,
+    "stream": false
+  },
+  "shard_rule_sha256": [
+    "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7"
+  ],
+  "configs": {
+    "A-C001": {
+      "bundle_sha256": "caa26a65a6cbd71e1fdb3b99f00e1c9456a3acf85a3513cee03e12af871d59d5",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC01": {
+      "bundle_sha256": "f51d075928efca6534f9ab84b0e331320132af49d8cdfffde4b4fb45af8d0b8b",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC02": {
+      "bundle_sha256": "da679a8094b7919858e8a56e8b7486704092df313dfd04ca1a2e0a0cb6813469",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC03": {
+      "bundle_sha256": "2870704b7ed9c8139b9a3d6dcc959f79a53ad59273f2a5f8f1ffeb21d292b1a8",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC04": {
+      "bundle_sha256": "f84332ef9be7c889778089c68bd27eef014036b8047a8cc2bde07fdfa11426a0",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC05": {
+      "bundle_sha256": "9469f6cd668fc4de7b1e003e20270c1c6f281bec5c02d01f075878659fee835e",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC06": {
+      "bundle_sha256": "21b4121a591685d109ad8e89d88b486a215b92922f1cda6ad9dc1929469e75bd",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC07": {
+      "bundle_sha256": "66af4c974462bf4f4f06ede98a51ef3e6cb55026b807a483f1e25778440b569e",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC08": {
+      "bundle_sha256": "eba1cc8f3e19f6672ebdf7ab17a088aade6856deeacfb24d91bc1dff7db6de51",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC09": {
+      "bundle_sha256": "17c59fe67fd78b96f6bd33d81f14510bc6b17be25fe578e6aa65e086bf8627cf",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC10": {
+      "bundle_sha256": "91db670f2c48cf1808c4e967ea377f05007a37ae6d597cb58a5da33f819d8e7f",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC11": {
+      "bundle_sha256": "959b955114b1b40175af28c925034e4d77bbc4f63f40f81a57a3cf9742d6569b",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC12": {
+      "bundle_sha256": "116b30668c9fb33993a73707d5be2e29960354dde3ced9b86a89029ed40e930a",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC13": {
+      "bundle_sha256": "2e984456b4f33af545d073736bce557b91c6c310e50d9df65aaef8694236cf8e",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC14": {
+      "bundle_sha256": "037df95e30cddd66cd80e4b2c0fa95ea07bd2f92506a9869ae35f928c5a6832c",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC15": {
+      "bundle_sha256": "2d28db1c5ffeb2c9bb2e57f6c5a93437d012c78b85140c38357bcb6a8d806a71",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC16": {
+      "bundle_sha256": "66b746f52dc96296426cfc7b8c3163171c8080d40a1acce4dcdaa8d066af8485",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC17": {
+      "bundle_sha256": "8db45820baa1756fa0a243e99960e1f62676148d1a991702b64831662f861775",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC18": {
+      "bundle_sha256": "348a4e41a3c8975313a0861afd6672cc4636d0d9ca46161a5f5e8ae809f820a4",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC19": {
+      "bundle_sha256": "64a0cbde553305a5e45c741a38469f0f96f4f12ba40ce03af58e06fb685d09f1",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC20": {
+      "bundle_sha256": "8fc8a41059f4fc9459811fd5c747aec582750adf3bc69e3b518ed24cefae323c",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC21": {
+      "bundle_sha256": "bd231ee869a9bafc9ebe519a6b4d0d4fbc887c150a9bfb690b056c32aca73a60",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC22": {
+      "bundle_sha256": "4b7c25f7c212f7f803ebb9ed65c836650bb602bfb92f9e3a1c8f930b9f301ef1",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC23": {
+      "bundle_sha256": "c12a901530ac61277a7bb886c8c2688887c65d38bc44f9b54e61729ed484ec68",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC24": {
+      "bundle_sha256": "eedc23d67cc54a5cb48d0b29a3a8bb295688fbef724e2b1083b17dce25539bac",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC25": {
+      "bundle_sha256": "a95093293ef4354804fe5eea432c1faebdbfd2e57c2ae4b42689bc95ae89c3b1",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC26": {
+      "bundle_sha256": "6eb593777b39b594605633de270c23d1cc98794086b042743fed561478c11ec8",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC27": {
+      "bundle_sha256": "3a0646448b812334fe8ccdbdf760959b16463c8bf4701b36084c5e9eba3d41a4",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC28": {
+      "bundle_sha256": "c9d34afbdc926a067c9ee9e1e8e3a89bf78d7676963a266ccce8a27025c39f9f",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC29": {
+      "bundle_sha256": "df49583a15eda8a489a7f9bf28a6628eb8ef97e86faaa732c81c53eae627ac1a",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC30": {
+      "bundle_sha256": "a13bda20f15badd68db5e138ce1c0a4ea5c14589c8d7caf06cd691a20bfbf62b",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC31": {
+      "bundle_sha256": "1132dcc1b871cfd9f9675dbea5cc78993d5e107d85077c4abf3ff54a0dc94610",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC32": {
+      "bundle_sha256": "337bf4db23283d22e752f78e334f61c756016b687653ace43f6a9732ca4d65f9",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC33": {
+      "bundle_sha256": "64f27e81ac3eef3920aad76895a713d5e2d578473f0b6be34e75489e555f8bab",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC34": {
+      "bundle_sha256": "cbb25639f928e12164e2be4b992e077b6b1d68a46a957bb7d56f96e3d870d501",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC35": {
+      "bundle_sha256": "85ad5ab95ab8ef8866298171446e61bf03538cebf9546439fe3a53c1ebb7ba6b",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC36": {
+      "bundle_sha256": "923f69f03dd6148ae07f9dabdbf274f5542e6d88adf431e39b08b9701d9948e0",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC37": {
+      "bundle_sha256": "263d1cee6881140afdc232dadef37502441278d5d7562c105125d0271771fdb0",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 2
+    },
+    "A-TC38": {
+      "bundle_sha256": "7808d344fce77d82eca7effc1293b873360a7fbe09f3ceddff33e87566633fed",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC39": {
+      "bundle_sha256": "177c3a03ea95c42daf15fc56b4cab5639bb5793843c1db23da093dae288c4ebf",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    },
+    "A-TC40": {
+      "bundle_sha256": "a47a2305f511e573d03e024639cb224b10e408c548edfdcad29d45376081c730",
+      "rule_sha256": "cd86e3f7b5186aad483b7c0da1a8c1a3f0617f33df9223c2b7e7c07f50e2a3e7",
+      "cap": 5400,
+      "cap_override": false,
+      "n": 3
+    }
+  },
+  "models": {
+    "Qwen3.5-4B": {
+      "gguf": "Qwen3.5-4B-Q4_K_M.gguf",
+      "sha256": "76f2b10ded913af71a067954a1ce4abe883c8f2af6b54455fa57a5c4bea99fba"
+    },
+    "gemma-4-E4B-it": {
+      "gguf": "gemma-4-E4B-it-Q4_K_M.gguf",
+      "sha256": "d2802a589fa2baf1544fb3d23d01155e163ab1e8951244141d90c4e3d0295cb0"
+    },
+    "Llama-3.2-3B-Instruct": {
+      "gguf": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+      "sha256": "3606134567feb34a538d5a7eb84445b6e93993239dba4fce7548725f2c0ce7c5"
+    }
+  },
+  "excluded": [],
+  "requests": [
+    {
+      "key": "A-C001__01",
+      "config": "A-C001",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "b2e49671dc80",
+      "shard_file": "shards/A-C001/shard-01.txt",
+      "shard_sha256": "b2e49671dc8064614a09327307924271c0ccd0117ab7da77f1b2ede70cda257f",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3960,
+        "Qwen3.5-4B": 4466,
+        "gemma-4-E4B-it": 5030
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4499,
+        "Qwen3.5-4B": 5034,
+        "gemma-4-E4B-it": 5605
+      },
+      "request_file": "requests/A-C001__01.json",
+      "messages_sha256": "ee67b083ddbc1d2c7aa1b1b0377a99e4fd8abd637ecca5a140cef6ac55c5c72f"
+    },
+    {
+      "key": "A-C001__02",
+      "config": "A-C001",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "f8915dcc063a",
+      "shard_file": "shards/A-C001/shard-02.txt",
+      "shard_sha256": "f8915dcc063a5e0e00359f90d09c4a78ec514e38c154084745ae372ec7c28f82",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4256,
+        "Qwen3.5-4B": 4875,
+        "gemma-4-E4B-it": 5376
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4794,
+        "Qwen3.5-4B": 5442,
+        "gemma-4-E4B-it": 5951
+      },
+      "request_file": "requests/A-C001__02.json",
+      "messages_sha256": "6120e8c7845b936798ca6909832fdf4885e3b772777c1da0e13e9cf97d53b636"
+    },
+    {
+      "key": "A-TC01__01",
+      "config": "A-TC01",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "b4b2923195aa",
+      "shard_file": "shards/A-TC01/shard-01.txt",
+      "shard_sha256": "b4b2923195aa1f874bcde64cafa6488234002bf587fc88e5efa821bbf84e7443",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3720,
+        "Qwen3.5-4B": 4124,
+        "gemma-4-E4B-it": 4660
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4259,
+        "Qwen3.5-4B": 4692,
+        "gemma-4-E4B-it": 5235
+      },
+      "request_file": "requests/A-TC01__01.json",
+      "messages_sha256": "bbd208367372de961c339747893b5b8a1042e578ac2e9b01d6b9a9832fd60626"
+    },
+    {
+      "key": "A-TC01__02",
+      "config": "A-TC01",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "f10935f060ea",
+      "shard_file": "shards/A-TC01/shard-02.txt",
+      "shard_sha256": "f10935f060ea5d55fc586883250c78ad035d8ef242512c13f2925c60c93eb476",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4329,
+        "Qwen3.5-4B": 4889,
+        "gemma-4-E4B-it": 5370
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4867,
+        "Qwen3.5-4B": 5457,
+        "gemma-4-E4B-it": 5945
+      },
+      "request_file": "requests/A-TC01__02.json",
+      "messages_sha256": "51c0766adc161604adb088325c095d72dfcdc7a814fb1f4c58bd64fb19653088"
+    },
+    {
+      "key": "A-TC01__03",
+      "config": "A-TC01",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "005abe689ddb",
+      "shard_file": "shards/A-TC01/shard-03.txt",
+      "shard_sha256": "005abe689ddb0e83e45fd01604efc77238e67f9f6aa608521020862157b18632",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1399,
+        "Qwen3.5-4B": 1726,
+        "gemma-4-E4B-it": 1885
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1936,
+        "Qwen3.5-4B": 2292,
+        "gemma-4-E4B-it": 2459
+      },
+      "request_file": "requests/A-TC01__03.json",
+      "messages_sha256": "ad823424cf05858346d49dfa8149d655d39fdec1c0cb62bec61e2b8c4c7c95b5"
+    },
+    {
+      "key": "A-TC02__01",
+      "config": "A-TC02",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "0268ef1179a7",
+      "shard_file": "shards/A-TC02/shard-01.txt",
+      "shard_sha256": "0268ef1179a70ff243ec765b44ea5b2980ee272a0a50bcee9399928f97641336",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4142,
+        "Qwen3.5-4B": 4666,
+        "gemma-4-E4B-it": 5247
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4682,
+        "Qwen3.5-4B": 5235,
+        "gemma-4-E4B-it": 5823
+      },
+      "request_file": "requests/A-TC02__01.json",
+      "messages_sha256": "ff4efad708c88caceb2a428288f2394b9342786dee3fd096f1fc0567121ad61e"
+    },
+    {
+      "key": "A-TC02__02",
+      "config": "A-TC02",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "b2ca4965f164",
+      "shard_file": "shards/A-TC02/shard-02.txt",
+      "shard_sha256": "b2ca4965f16491d6c143fa06b6d1271c77ede3a65dafc444002cca72258bebae",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4271,
+        "Qwen3.5-4B": 4892,
+        "gemma-4-E4B-it": 5394
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4810,
+        "Qwen3.5-4B": 5460,
+        "gemma-4-E4B-it": 5969
+      },
+      "request_file": "requests/A-TC02__02.json",
+      "messages_sha256": "3de61549c7cde054580168174ff11ed2f003aa5fa6547f53ce9ea5e5c5fef62d"
+    },
+    {
+      "key": "A-TC03__01",
+      "config": "A-TC03",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "aaeda51bf49b",
+      "shard_file": "shards/A-TC03/shard-01.txt",
+      "shard_sha256": "aaeda51bf49ba46d0a9b3d2ff7ea04ee95197ec123faa2199786ed77be1abf20",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4109,
+        "Qwen3.5-4B": 4633,
+        "gemma-4-E4B-it": 5220
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4647,
+        "Qwen3.5-4B": 5198,
+        "gemma-4-E4B-it": 5792
+      },
+      "request_file": "requests/A-TC03__01.json",
+      "messages_sha256": "a4a171fe351b6e1070c3f0fe4c64355c1b6cb0095f5f22d2c4d972498c8c3ad8"
+    },
+    {
+      "key": "A-TC03__02",
+      "config": "A-TC03",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "f8915dcc063a",
+      "shard_file": "shards/A-TC03/shard-02.txt",
+      "shard_sha256": "f8915dcc063a5e0e00359f90d09c4a78ec514e38c154084745ae372ec7c28f82",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4256,
+        "Qwen3.5-4B": 4875,
+        "gemma-4-E4B-it": 5376
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4794,
+        "Qwen3.5-4B": 5442,
+        "gemma-4-E4B-it": 5951
+      },
+      "request_file": "requests/A-TC03__02.json",
+      "messages_sha256": "6120e8c7845b936798ca6909832fdf4885e3b772777c1da0e13e9cf97d53b636",
+      "same_as": "A-C001__02"
+    },
+    {
+      "key": "A-TC04__01",
+      "config": "A-TC04",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "b18076e94da1",
+      "shard_file": "shards/A-TC04/shard-01.txt",
+      "shard_sha256": "b18076e94da16fec59dbdb74bba32de5f2890110e112c52fdb45e5c2a5a7b658",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3960,
+        "Qwen3.5-4B": 4466,
+        "gemma-4-E4B-it": 5030
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4499,
+        "Qwen3.5-4B": 5034,
+        "gemma-4-E4B-it": 5605
+      },
+      "request_file": "requests/A-TC04__01.json",
+      "messages_sha256": "8ef87d8d4d1aeca737dbbd6f6b9ad26b0279bdfeaec2764f74659b80409266ad"
+    },
+    {
+      "key": "A-TC04__02",
+      "config": "A-TC04",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "de630bef09d1",
+      "shard_file": "shards/A-TC04/shard-02.txt",
+      "shard_sha256": "de630bef09d1a17cd52513c8fcadda13548f5d76d8860de7813577abb66ff3b7",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4262,
+        "Qwen3.5-4B": 4881,
+        "gemma-4-E4B-it": 5382
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4800,
+        "Qwen3.5-4B": 5447,
+        "gemma-4-E4B-it": 5955
+      },
+      "request_file": "requests/A-TC04__02.json",
+      "messages_sha256": "9cc4b2387e9f67952f094169680d342cf7b88ac8a2a268543b54688dee647682"
+    },
+    {
+      "key": "A-TC05__01",
+      "config": "A-TC05",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "100fdbd3c86c",
+      "shard_file": "shards/A-TC05/shard-01.txt",
+      "shard_sha256": "100fdbd3c86c9494f0dbf7af7aeca508e422a223c99110d8885d038a0523c76c",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3994,
+        "Qwen3.5-4B": 4505,
+        "gemma-4-E4B-it": 5074
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4534,
+        "Qwen3.5-4B": 5073,
+        "gemma-4-E4B-it": 5650
+      },
+      "request_file": "requests/A-TC05__01.json",
+      "messages_sha256": "9f42546b315cb24e77cca234bcafbf92bbf9c476b6d9708d4f5befe9a504ab69"
+    },
+    {
+      "key": "A-TC05__02",
+      "config": "A-TC05",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "5de50ec6e670",
+      "shard_file": "shards/A-TC05/shard-02.txt",
+      "shard_sha256": "5de50ec6e6709e933a55f49516f00daa7d87d90fd6c6283ca6389604a6df7bb7",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4269,
+        "Qwen3.5-4B": 4888,
+        "gemma-4-E4B-it": 5390
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4809,
+        "Qwen3.5-4B": 5456,
+        "gemma-4-E4B-it": 5965
+      },
+      "request_file": "requests/A-TC05__02.json",
+      "messages_sha256": "65554e00f1172947adc6d90cc72be11d16c3e3ce3fb29ffe8a14692359baf40e"
+    },
+    {
+      "key": "A-TC06__01",
+      "config": "A-TC06",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "4fae8aa9d1d8",
+      "shard_file": "shards/A-TC06/shard-01.txt",
+      "shard_sha256": "4fae8aa9d1d8ea538d73dc34b918dca885ddc93f168d9882c2c35017eca524b5",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4228,
+        "Qwen3.5-4B": 4767,
+        "gemma-4-E4B-it": 5370
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4771,
+        "Qwen3.5-4B": 5335,
+        "gemma-4-E4B-it": 5945
+      },
+      "request_file": "requests/A-TC06__01.json",
+      "messages_sha256": "38a7ec667cef6ba7a9c1d5845fac53bcaad0d199b928b227c29399c3d152b618"
+    },
+    {
+      "key": "A-TC06__02",
+      "config": "A-TC06",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "1e8b78092c41",
+      "shard_file": "shards/A-TC06/shard-02.txt",
+      "shard_sha256": "1e8b78092c41d451276f99c2c1fa3a7f4e66d1ba1cd8777bb0997bb218a68ba8",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4270,
+        "Qwen3.5-4B": 4891,
+        "gemma-4-E4B-it": 5393
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4811,
+        "Qwen3.5-4B": 5461,
+        "gemma-4-E4B-it": 5970
+      },
+      "request_file": "requests/A-TC06__02.json",
+      "messages_sha256": "1ebf1fef46f6ac6136752ab8135da280353162a9b6e9e0d2d7d1d1a546d65fa9"
+    },
+    {
+      "key": "A-TC07__01",
+      "config": "A-TC07",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "ebcbd9556a3e",
+      "shard_file": "shards/A-TC07/shard-01.txt",
+      "shard_sha256": "ebcbd9556a3e4467d0476c568873222d0f8acd73c7dfd8f8e9717f0564e95439",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4123,
+        "Qwen3.5-4B": 4648,
+        "gemma-4-E4B-it": 5235
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4662,
+        "Qwen3.5-4B": 5214,
+        "gemma-4-E4B-it": 5809
+      },
+      "request_file": "requests/A-TC07__01.json",
+      "messages_sha256": "9400f05e69102a877f430fe3f23f36f38a529ae61b015dc557302e2f5904d455"
+    },
+    {
+      "key": "A-TC07__02",
+      "config": "A-TC07",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "a34b8feda25a",
+      "shard_file": "shards/A-TC07/shard-02.txt",
+      "shard_sha256": "a34b8feda25a22581527b60bb4e9dfb9be7aa484438ce447e2b57ecf120438f5",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3773,
+        "Qwen3.5-4B": 4186,
+        "gemma-4-E4B-it": 4617
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4313,
+        "Qwen3.5-4B": 4753,
+        "gemma-4-E4B-it": 5191
+      },
+      "request_file": "requests/A-TC07__02.json",
+      "messages_sha256": "a5e120632cc83fea1e4e8ef2acaa47cf23e78bccb467dd2917accabc2d073ef9"
+    },
+    {
+      "key": "A-TC07__03",
+      "config": "A-TC07",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "795a069ee166",
+      "shard_file": "shards/A-TC07/shard-03.txt",
+      "shard_sha256": "795a069ee166be6a86e413d71e87ac4f5668ae87e428dbc260c578cc59de50c2",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1374,
+        "Qwen3.5-4B": 1693,
+        "gemma-4-E4B-it": 1853
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1912,
+        "Qwen3.5-4B": 2262,
+        "gemma-4-E4B-it": 2429
+      },
+      "request_file": "requests/A-TC07__03.json",
+      "messages_sha256": "40ba1fdfb2b2c646645e9bc12c460224b89e294ffa03728331ff025526b31c01"
+    },
+    {
+      "key": "A-TC08__01",
+      "config": "A-TC08",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "e8e896a994fd",
+      "shard_file": "shards/A-TC08/shard-01.txt",
+      "shard_sha256": "e8e896a994fddfaf38c9b8d51157babcf3b2bdceacd03c6f87d1f379c3f717d4",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4113,
+        "Qwen3.5-4B": 4631,
+        "gemma-4-E4B-it": 5214
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4652,
+        "Qwen3.5-4B": 5199,
+        "gemma-4-E4B-it": 5789
+      },
+      "request_file": "requests/A-TC08__01.json",
+      "messages_sha256": "a3c4ad39d0d27e31da02e867ce246906f69217dd0e8363e346ff12c3b7fda464"
+    },
+    {
+      "key": "A-TC08__02",
+      "config": "A-TC08",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "c9d543a6b3a3",
+      "shard_file": "shards/A-TC08/shard-02.txt",
+      "shard_sha256": "c9d543a6b3a359935a758249fa5bec62a214204804a0074c87fb2c96f4893a08",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4273,
+        "Qwen3.5-4B": 4894,
+        "gemma-4-E4B-it": 5397
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4815,
+        "Qwen3.5-4B": 5463,
+        "gemma-4-E4B-it": 5973
+      },
+      "request_file": "requests/A-TC08__02.json",
+      "messages_sha256": "6f052c7d5197633378154f5cd7640535c6fdb2c261e3fbef1d55665ceb303a75"
+    },
+    {
+      "key": "A-TC09__01",
+      "config": "A-TC09",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "d29a8109862c",
+      "shard_file": "shards/A-TC09/shard-01.txt",
+      "shard_sha256": "d29a8109862c43f4ba188fde019f15cf2bd6a79b4c76e5146d18abc878e82512",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4218,
+        "Qwen3.5-4B": 4760,
+        "gemma-4-E4B-it": 5348
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4757,
+        "Qwen3.5-4B": 5329,
+        "gemma-4-E4B-it": 5924
+      },
+      "request_file": "requests/A-TC09__01.json",
+      "messages_sha256": "ef3125997228df2d05c8916bb934423b85e99ea9ba67a733cbcbfa8421365a6d"
+    },
+    {
+      "key": "A-TC09__02",
+      "config": "A-TC09",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "f8915dcc063a",
+      "shard_file": "shards/A-TC09/shard-02.txt",
+      "shard_sha256": "f8915dcc063a5e0e00359f90d09c4a78ec514e38c154084745ae372ec7c28f82",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4256,
+        "Qwen3.5-4B": 4875,
+        "gemma-4-E4B-it": 5376
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4794,
+        "Qwen3.5-4B": 5442,
+        "gemma-4-E4B-it": 5951
+      },
+      "request_file": "requests/A-TC09__02.json",
+      "messages_sha256": "6120e8c7845b936798ca6909832fdf4885e3b772777c1da0e13e9cf97d53b636",
+      "same_as": "A-C001__02"
+    },
+    {
+      "key": "A-TC10__01",
+      "config": "A-TC10",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "1b862ca12c16",
+      "shard_file": "shards/A-TC10/shard-01.txt",
+      "shard_sha256": "1b862ca12c16c7fa1a99cec233f5456dbe9923e83268055bf692d6c725891b55",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4068,
+        "Qwen3.5-4B": 4585,
+        "gemma-4-E4B-it": 5168
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4608,
+        "Qwen3.5-4B": 5154,
+        "gemma-4-E4B-it": 5744
+      },
+      "request_file": "requests/A-TC10__01.json",
+      "messages_sha256": "e643c7495c90f74618f5c445e3f8cdaff8e2914bf06a4cc6a617ff0c687547f8"
+    },
+    {
+      "key": "A-TC10__02",
+      "config": "A-TC10",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "0f31a67d4a5e",
+      "shard_file": "shards/A-TC10/shard-02.txt",
+      "shard_sha256": "0f31a67d4a5edbdfcf6b87b2a403b059469362337b59d27a88e0f94471e130f4",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3731,
+        "Qwen3.5-4B": 4134,
+        "gemma-4-E4B-it": 4554
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4274,
+        "Qwen3.5-4B": 4704,
+        "gemma-4-E4B-it": 5131
+      },
+      "request_file": "requests/A-TC10__02.json",
+      "messages_sha256": "4f8f9cbaa2d26e19a3d421d28b5bebc45e283570eed2df218f000ead3676cb9f"
+    },
+    {
+      "key": "A-TC10__03",
+      "config": "A-TC10",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "28fbb2cece6b",
+      "shard_file": "shards/A-TC10/shard-03.txt",
+      "shard_sha256": "28fbb2cece6ba0d536511d802bba9ff0519b406b385b04b1c4c59ceca4132fe0",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1341,
+        "Qwen3.5-4B": 1650,
+        "gemma-4-E4B-it": 1807
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1882,
+        "Qwen3.5-4B": 2217,
+        "gemma-4-E4B-it": 2381
+      },
+      "request_file": "requests/A-TC10__03.json",
+      "messages_sha256": "f508dc4ab78175a6bb7cb0d2c60480ef09fde60bc0ec2ca47adce87a941da8ba"
+    },
+    {
+      "key": "A-TC11__01",
+      "config": "A-TC11",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "8ad8ab50cc27",
+      "shard_file": "shards/A-TC11/shard-01.txt",
+      "shard_sha256": "8ad8ab50cc27124582575b68551ba5f53734bc8f818e2278e5abb353561bf055",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4110,
+        "Qwen3.5-4B": 4631,
+        "gemma-4-E4B-it": 5209
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4650,
+        "Qwen3.5-4B": 5198,
+        "gemma-4-E4B-it": 5783
+      },
+      "request_file": "requests/A-TC11__01.json",
+      "messages_sha256": "2310afea24e3497e84666e0bd0b69fb7d43c79a66a3fa0993b94a030442a6bb2"
+    },
+    {
+      "key": "A-TC11__02",
+      "config": "A-TC11",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "8aeb07dc55f8",
+      "shard_file": "shards/A-TC11/shard-02.txt",
+      "shard_sha256": "8aeb07dc55f808833ef7520cb4b4ebc53dd5e5a7d9b8a194359e21f74c7c88e8",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3725,
+        "Qwen3.5-4B": 4132,
+        "gemma-4-E4B-it": 4556
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4266,
+        "Qwen3.5-4B": 4700,
+        "gemma-4-E4B-it": 5131
+      },
+      "request_file": "requests/A-TC11__02.json",
+      "messages_sha256": "9fa885b95f7d2fff460cc3726c34ae1a5da51c75eefa98ae0acbd9cc1ccd7157"
+    },
+    {
+      "key": "A-TC11__03",
+      "config": "A-TC11",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "f27334c4b91e",
+      "shard_file": "shards/A-TC11/shard-03.txt",
+      "shard_sha256": "f27334c4b91e7de70f9320f6add23c1572c695f45d90890b578fc3bd0b461a5d",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1339,
+        "Qwen3.5-4B": 1648,
+        "gemma-4-E4B-it": 1804
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1879,
+        "Qwen3.5-4B": 2217,
+        "gemma-4-E4B-it": 2380
+      },
+      "request_file": "requests/A-TC11__03.json",
+      "messages_sha256": "5cac3dd827e333c627651a780ebe7a4a19341f94e5c0a091cb2b16fd6a8cdc61"
+    },
+    {
+      "key": "A-TC12__01",
+      "config": "A-TC12",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "6705dc3988a9",
+      "shard_file": "shards/A-TC12/shard-01.txt",
+      "shard_sha256": "6705dc3988a9753b18d4beb569568460d7051ee16867f5e5d499a982a2c8277e",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4026,
+        "Qwen3.5-4B": 4545,
+        "gemma-4-E4B-it": 5118
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4566,
+        "Qwen3.5-4B": 5114,
+        "gemma-4-E4B-it": 5694
+      },
+      "request_file": "requests/A-TC12__01.json",
+      "messages_sha256": "44fd702e723fb64e579cdac9fd01f0263f4308557ecb02414b32a2f0fcfddee1"
+    },
+    {
+      "key": "A-TC12__02",
+      "config": "A-TC12",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "5bc73348110b",
+      "shard_file": "shards/A-TC12/shard-02.txt",
+      "shard_sha256": "5bc73348110b4b8e7c7e5d87baded657050dce63636dabbbe1ac15faca33972f",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4274,
+        "Qwen3.5-4B": 4896,
+        "gemma-4-E4B-it": 5400
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4813,
+        "Qwen3.5-4B": 5465,
+        "gemma-4-E4B-it": 5976
+      },
+      "request_file": "requests/A-TC12__02.json",
+      "messages_sha256": "9d329dd3ad3f775aa63021146acc2fa0ec76ee8edb9b09e975069e328e38e024"
+    },
+    {
+      "key": "A-TC13__01",
+      "config": "A-TC13",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "ee1fcfa091e0",
+      "shard_file": "shards/A-TC13/shard-01.txt",
+      "shard_sha256": "ee1fcfa091e0ef9091b3118569eea48f2fc621c6dd64adbc243931bdd6ddc252",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4121,
+        "Qwen3.5-4B": 4645,
+        "gemma-4-E4B-it": 5226
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4660,
+        "Qwen3.5-4B": 5211,
+        "gemma-4-E4B-it": 5799
+      },
+      "request_file": "requests/A-TC13__01.json",
+      "messages_sha256": "74689b1f690de52972c034f138d29995eeb3ebcfa516c0220c9bb50e9b8fa744"
+    },
+    {
+      "key": "A-TC13__02",
+      "config": "A-TC13",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "c7934f65e4a3",
+      "shard_file": "shards/A-TC13/shard-02.txt",
+      "shard_sha256": "c7934f65e4a35ad66cfb9b22393a3f1545a724c57c654a064317b0f026d6c3b9",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3738,
+        "Qwen3.5-4B": 4147,
+        "gemma-4-E4B-it": 4563
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4279,
+        "Qwen3.5-4B": 4716,
+        "gemma-4-E4B-it": 5139
+      },
+      "request_file": "requests/A-TC13__02.json",
+      "messages_sha256": "681b6fe9e91dd1185f5a7a02015932cfdb50c375be45ad2a3a8b773944bd1d94"
+    },
+    {
+      "key": "A-TC13__03",
+      "config": "A-TC13",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "6b74398165bd",
+      "shard_file": "shards/A-TC13/shard-03.txt",
+      "shard_sha256": "6b74398165bdd376f2a1c855e66e188a8e368176a5bc0815d5104d1e9e2ff211",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1372,
+        "Qwen3.5-4B": 1690,
+        "gemma-4-E4B-it": 1845
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1911,
+        "Qwen3.5-4B": 2259,
+        "gemma-4-E4B-it": 2421
+      },
+      "request_file": "requests/A-TC13__03.json",
+      "messages_sha256": "9b003b65072643edac9b10645f24388c8c718d754a6db643762ec20b2e07de39"
+    },
+    {
+      "key": "A-TC14__01",
+      "config": "A-TC14",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "cfffe509f050",
+      "shard_file": "shards/A-TC14/shard-01.txt",
+      "shard_sha256": "cfffe509f050f5f598d202977c4f06b7fb5828321f08e3acb92ebe2199b0babe",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4061,
+        "Qwen3.5-4B": 4586,
+        "gemma-4-E4B-it": 5160
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4599,
+        "Qwen3.5-4B": 5153,
+        "gemma-4-E4B-it": 5734
+      },
+      "request_file": "requests/A-TC14__01.json",
+      "messages_sha256": "7e23ad0d38b39798e1c811cb99c6c8d2ba44b15501ee89ef1003eae93d2a0cda"
+    },
+    {
+      "key": "A-TC14__02",
+      "config": "A-TC14",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "32008651d630",
+      "shard_file": "shards/A-TC14/shard-02.txt",
+      "shard_sha256": "32008651d6300d852a8751ba09cb74d754c50d8dba606a79e0457312c2cec378",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3711,
+        "Qwen3.5-4B": 4112,
+        "gemma-4-E4B-it": 4533
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4249,
+        "Qwen3.5-4B": 4682,
+        "gemma-4-E4B-it": 5110
+      },
+      "request_file": "requests/A-TC14__02.json",
+      "messages_sha256": "7a53716045495c9b7d79c569d9f5844401161c53e0ab82995a9fab112f5e053d"
+    },
+    {
+      "key": "A-TC14__03",
+      "config": "A-TC14",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "5f55afb22f69",
+      "shard_file": "shards/A-TC14/shard-03.txt",
+      "shard_sha256": "5f55afb22f699811b03112a4a1ad51bd216c48692c3584cfc37779422e96358a",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1338,
+        "Qwen3.5-4B": 1647,
+        "gemma-4-E4B-it": 1802
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1878,
+        "Qwen3.5-4B": 2215,
+        "gemma-4-E4B-it": 2378
+      },
+      "request_file": "requests/A-TC14__03.json",
+      "messages_sha256": "f6be454e62d37735b415989b9f1496e570168a496ef29eb714706db868e08c1c"
+    },
+    {
+      "key": "A-TC15__01",
+      "config": "A-TC15",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "6c7455922f4c",
+      "shard_file": "shards/A-TC15/shard-01.txt",
+      "shard_sha256": "6c7455922f4c4ba9fd4d5fa671b89edfc0629efc3f7024a5afcd008a1f648240",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3772,
+        "Qwen3.5-4B": 4188,
+        "gemma-4-E4B-it": 4720
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4313,
+        "Qwen3.5-4B": 4758,
+        "gemma-4-E4B-it": 5297
+      },
+      "request_file": "requests/A-TC15__01.json",
+      "messages_sha256": "616785901c13b8ad77a470b4bbf83c5ea7a679b5eda558375ac69fcfe8328ede"
+    },
+    {
+      "key": "A-TC15__02",
+      "config": "A-TC15",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "9b1c63859b09",
+      "shard_file": "shards/A-TC15/shard-02.txt",
+      "shard_sha256": "9b1c63859b09de169fb253104a7834d6a9d85a20d9152d8b19df1b940150ece3",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4291,
+        "Qwen3.5-4B": 4835,
+        "gemma-4-E4B-it": 5313
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4832,
+        "Qwen3.5-4B": 5405,
+        "gemma-4-E4B-it": 5890
+      },
+      "request_file": "requests/A-TC15__02.json",
+      "messages_sha256": "bb41a934f019da42a5fc9b457f00cf3b4d2090440155c87d6da7c365a00d4b35"
+    },
+    {
+      "key": "A-TC15__03",
+      "config": "A-TC15",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "fc0424ac8a97",
+      "shard_file": "shards/A-TC15/shard-03.txt",
+      "shard_sha256": "fc0424ac8a97f83db79c14da643aa2282dae33caa358f15bbb9620d30dcb4df7",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1375,
+        "Qwen3.5-4B": 1688,
+        "gemma-4-E4B-it": 1846
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1914,
+        "Qwen3.5-4B": 2255,
+        "gemma-4-E4B-it": 2420
+      },
+      "request_file": "requests/A-TC15__03.json",
+      "messages_sha256": "53036b6626bb38d2e18f93766c9dc9c1c358e01ccbdcd3d42ceb53f1132051d2"
+    },
+    {
+      "key": "A-TC16__01",
+      "config": "A-TC16",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "0fbbac2e3c4a",
+      "shard_file": "shards/A-TC16/shard-01.txt",
+      "shard_sha256": "0fbbac2e3c4a5ab3217926bbac0ce3f20ac391dea9078b7a22ad43d9dae140e0",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4017,
+        "Qwen3.5-4B": 4529,
+        "gemma-4-E4B-it": 5102
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4560,
+        "Qwen3.5-4B": 5097,
+        "gemma-4-E4B-it": 5677
+      },
+      "request_file": "requests/A-TC16__01.json",
+      "messages_sha256": "3673a085ba12feba09ec322759a6f18090ff830e7c6b7d98abe57db6de298303"
+    },
+    {
+      "key": "A-TC16__02",
+      "config": "A-TC16",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "7e4a6b56bfc9",
+      "shard_file": "shards/A-TC16/shard-02.txt",
+      "shard_sha256": "7e4a6b56bfc9dfe1db523219410f70ba79a17f0f0af95f05e10f141e1b73d3a7",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4273,
+        "Qwen3.5-4B": 4895,
+        "gemma-4-E4B-it": 5397
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4816,
+        "Qwen3.5-4B": 5464,
+        "gemma-4-E4B-it": 5972
+      },
+      "request_file": "requests/A-TC16__02.json",
+      "messages_sha256": "869b3f0b6e5bfad78b5c902c608157b222e1c7ed13dfcabf2f76a425cdc143a1"
+    },
+    {
+      "key": "A-TC17__01",
+      "config": "A-TC17",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "590f6cff2b24",
+      "shard_file": "shards/A-TC17/shard-01.txt",
+      "shard_sha256": "590f6cff2b247927190e7bcc1562d2c99fae6a466085f62f0b6bd0161e179637",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4212,
+        "Qwen3.5-4B": 4745,
+        "gemma-4-E4B-it": 5333
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4752,
+        "Qwen3.5-4B": 5313,
+        "gemma-4-E4B-it": 5909
+      },
+      "request_file": "requests/A-TC17__01.json",
+      "messages_sha256": "19d81923b419da4b94fc753bc6bd2ffa6b038c18235e3bf2e732875e59eec0a9"
+    },
+    {
+      "key": "A-TC17__02",
+      "config": "A-TC17",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "fec9f533ff2e",
+      "shard_file": "shards/A-TC17/shard-02.txt",
+      "shard_sha256": "fec9f533ff2e15befa829d33b8c33fca0a26bb19fe8168f1b166d2824af44ac5",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3803,
+        "Qwen3.5-4B": 4213,
+        "gemma-4-E4B-it": 4644
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4342,
+        "Qwen3.5-4B": 4779,
+        "gemma-4-E4B-it": 5217
+      },
+      "request_file": "requests/A-TC17__02.json",
+      "messages_sha256": "21358e92f2f042fa6cbd908a7d982781a68ef4eb40df642332a0d418e66955f2"
+    },
+    {
+      "key": "A-TC17__03",
+      "config": "A-TC17",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "3478ab699573",
+      "shard_file": "shards/A-TC17/shard-03.txt",
+      "shard_sha256": "3478ab699573fbbfac672e7a5a412fc77d16600206638353963c5cc873ceafc9",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1360,
+        "Qwen3.5-4B": 1671,
+        "gemma-4-E4B-it": 1827
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1898,
+        "Qwen3.5-4B": 2240,
+        "gemma-4-E4B-it": 2403
+      },
+      "request_file": "requests/A-TC17__03.json",
+      "messages_sha256": "2a4f7d340153136a4e27a2872cdb68fb76265a2c62b07510405fe554f8a09695"
+    },
+    {
+      "key": "A-TC18__01",
+      "config": "A-TC18",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "b0c94980644b",
+      "shard_file": "shards/A-TC18/shard-01.txt",
+      "shard_sha256": "b0c94980644bd5d9eb1a0d5138df09d1b9f4fe2f1ec104a3963e1390711b619c",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4023,
+        "Qwen3.5-4B": 4536,
+        "gemma-4-E4B-it": 5104
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4562,
+        "Qwen3.5-4B": 5105,
+        "gemma-4-E4B-it": 5680
+      },
+      "request_file": "requests/A-TC18__01.json",
+      "messages_sha256": "638c424711b56947347ab49556cbfd44986d578b5f9617bce4e48c354ca813be"
+    },
+    {
+      "key": "A-TC18__02",
+      "config": "A-TC18",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "a43f78bfd472",
+      "shard_file": "shards/A-TC18/shard-02.txt",
+      "shard_sha256": "a43f78bfd47291d8ef9ab2d6d20dced25872ad9559b628a0aa433291a8d3af6a",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4273,
+        "Qwen3.5-4B": 4895,
+        "gemma-4-E4B-it": 5397
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4811,
+        "Qwen3.5-4B": 5462,
+        "gemma-4-E4B-it": 5972
+      },
+      "request_file": "requests/A-TC18__02.json",
+      "messages_sha256": "6fd126f87bfacd6b78b344cceaf28c664f80c343c37ebb24ec8c7265dcb4d3ed"
+    },
+    {
+      "key": "A-TC19__01",
+      "config": "A-TC19",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "7f8f6998add7",
+      "shard_file": "shards/A-TC19/shard-01.txt",
+      "shard_sha256": "7f8f6998add7c046e263d57ecd799c779916e6c33e36201d1dccec570ffe9f37",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4175,
+        "Qwen3.5-4B": 4709,
+        "gemma-4-E4B-it": 5295
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4716,
+        "Qwen3.5-4B": 5277,
+        "gemma-4-E4B-it": 5870
+      },
+      "request_file": "requests/A-TC19__01.json",
+      "messages_sha256": "8c5c5b1142cda13f55940bd3003cd6c9160c9cfaad2177967dff9c595782d7a3"
+    },
+    {
+      "key": "A-TC19__02",
+      "config": "A-TC19",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "e5ff90cc1aae",
+      "shard_file": "shards/A-TC19/shard-02.txt",
+      "shard_sha256": "e5ff90cc1aaec55b62ba64bc8476bef25cc161df3dd5276f4546681a43d9d473",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3705,
+        "Qwen3.5-4B": 4105,
+        "gemma-4-E4B-it": 4520
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4245,
+        "Qwen3.5-4B": 4671,
+        "gemma-4-E4B-it": 5093
+      },
+      "request_file": "requests/A-TC19__02.json",
+      "messages_sha256": "ad048dfa628ef28b2e74eb331b4485c912a8a607a6d1e0ad33be2529bc63986c"
+    },
+    {
+      "key": "A-TC19__03",
+      "config": "A-TC19",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "1c81b97d4c85",
+      "shard_file": "shards/A-TC19/shard-03.txt",
+      "shard_sha256": "1c81b97d4c8571c2c72736c7e626a809ad43b52e741cf87532b575fcf76adc39",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1358,
+        "Qwen3.5-4B": 1669,
+        "gemma-4-E4B-it": 1825
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1900,
+        "Qwen3.5-4B": 2239,
+        "gemma-4-E4B-it": 2402
+      },
+      "request_file": "requests/A-TC19__03.json",
+      "messages_sha256": "6b4a5a730b3297c2167e2b80f35fb4d77d69d88a1abbafacbd1378a6d6c4f6b4"
+    },
+    {
+      "key": "A-TC20__01",
+      "config": "A-TC20",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "e985bf2f156b",
+      "shard_file": "shards/A-TC20/shard-01.txt",
+      "shard_sha256": "e985bf2f156b7388bee11f864a74496e22d7043b92f19a87516b7612aa8f7120",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4090,
+        "Qwen3.5-4B": 4615,
+        "gemma-4-E4B-it": 5199
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4629,
+        "Qwen3.5-4B": 5183,
+        "gemma-4-E4B-it": 5774
+      },
+      "request_file": "requests/A-TC20__01.json",
+      "messages_sha256": "73831f947f9a8aea99bbcd0901432a85c2ae91c300d5036297a1f9f73ec2dcc1"
+    },
+    {
+      "key": "A-TC20__02",
+      "config": "A-TC20",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "a9be781426ff",
+      "shard_file": "shards/A-TC20/shard-02.txt",
+      "shard_sha256": "a9be781426ff40ac45a1433be01bd2bb7b7cf1551228d04643b876356d1e8eec",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4259,
+        "Qwen3.5-4B": 4877,
+        "gemma-4-E4B-it": 5378
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4797,
+        "Qwen3.5-4B": 5444,
+        "gemma-4-E4B-it": 5952
+      },
+      "request_file": "requests/A-TC20__02.json",
+      "messages_sha256": "eeb369ae532107ecc302038260bb8cecc40af6eb66ab96b80eac695dd4123c5f"
+    },
+    {
+      "key": "A-TC21__01",
+      "config": "A-TC21",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "4b73d270637f",
+      "shard_file": "shards/A-TC21/shard-01.txt",
+      "shard_sha256": "4b73d270637f5bf39e49328d57510d50c3f58a2641bcb8a11746733dd4e94f68",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4111,
+        "Qwen3.5-4B": 4636,
+        "gemma-4-E4B-it": 5219
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4651,
+        "Qwen3.5-4B": 5206,
+        "gemma-4-E4B-it": 5796
+      },
+      "request_file": "requests/A-TC21__01.json",
+      "messages_sha256": "b76c8bc9a179510ec273d16487026a07435461aa68039e58ac53b1076c9a93e9"
+    },
+    {
+      "key": "A-TC21__02",
+      "config": "A-TC21",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "61166b78e290",
+      "shard_file": "shards/A-TC21/shard-02.txt",
+      "shard_sha256": "61166b78e2908881af58ab64be3e5fafdcf8988847d49f4613eef643ad6a5b0d",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3728,
+        "Qwen3.5-4B": 4138,
+        "gemma-4-E4B-it": 4556
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4267,
+        "Qwen3.5-4B": 4708,
+        "gemma-4-E4B-it": 5133
+      },
+      "request_file": "requests/A-TC21__02.json",
+      "messages_sha256": "e576fc04338c6c1b5744b38c1ec520cd568f0500c087d5ab344196dd48e91e84"
+    },
+    {
+      "key": "A-TC21__03",
+      "config": "A-TC21",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "cbc036bebcf6",
+      "shard_file": "shards/A-TC21/shard-03.txt",
+      "shard_sha256": "cbc036bebcf6f71c14c38700608fb5c7ce8ff2ad78002121869a83561e9dd9d4",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1363,
+        "Qwen3.5-4B": 1682,
+        "gemma-4-E4B-it": 1839
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1902,
+        "Qwen3.5-4B": 2248,
+        "gemma-4-E4B-it": 2411
+      },
+      "request_file": "requests/A-TC21__03.json",
+      "messages_sha256": "42c8033e63006dd5cc21bb4134cdc88256d7473b15d70561ba27bf1fb40e3f8f"
+    },
+    {
+      "key": "A-TC22__01",
+      "config": "A-TC22",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "6031ab1c8f10",
+      "shard_file": "shards/A-TC22/shard-01.txt",
+      "shard_sha256": "6031ab1c8f1039423e5186d41ade245adb118700da01f75d659fc70ec07e5e8d",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4000,
+        "Qwen3.5-4B": 4510,
+        "gemma-4-E4B-it": 5082
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4541,
+        "Qwen3.5-4B": 5079,
+        "gemma-4-E4B-it": 5658
+      },
+      "request_file": "requests/A-TC22__01.json",
+      "messages_sha256": "4070f2d48f89cfbe2548722ce7dbd177fd6663c10809d5d18804ee9998ef6e72"
+    },
+    {
+      "key": "A-TC22__02",
+      "config": "A-TC22",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "2925b9edfba1",
+      "shard_file": "shards/A-TC22/shard-02.txt",
+      "shard_sha256": "2925b9edfba1b47a4ceb29acbf390b5d21eb7efae0771d8e22c90cb43731bd86",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4256,
+        "Qwen3.5-4B": 4875,
+        "gemma-4-E4B-it": 5376
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4797,
+        "Qwen3.5-4B": 5443,
+        "gemma-4-E4B-it": 5950
+      },
+      "request_file": "requests/A-TC22__02.json",
+      "messages_sha256": "5676bca2099aa31c65982d8692dcf5ec6856cffb9c2267558e0c52b36981bdeb"
+    },
+    {
+      "key": "A-TC23__01",
+      "config": "A-TC23",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "2d535b932318",
+      "shard_file": "shards/A-TC23/shard-01.txt",
+      "shard_sha256": "2d535b932318f570823568a6e0079bdc77b3cbf6539a65c5bc1321c714f13cdc",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4125,
+        "Qwen3.5-4B": 4650,
+        "gemma-4-E4B-it": 5236
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4664,
+        "Qwen3.5-4B": 5220,
+        "gemma-4-E4B-it": 5813
+      },
+      "request_file": "requests/A-TC23__01.json",
+      "messages_sha256": "70f10ee0aef1682958f537a6eff276df63a58b0388cf7e60abac19848017d12d"
+    },
+    {
+      "key": "A-TC23__02",
+      "config": "A-TC23",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "d6759d31d266",
+      "shard_file": "shards/A-TC23/shard-02.txt",
+      "shard_sha256": "d6759d31d266b157597cbcd326ffab6b7b6fa1e486977c2d77bd1ddb81aa140c",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4275,
+        "Qwen3.5-4B": 4896,
+        "gemma-4-E4B-it": 5398
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4814,
+        "Qwen3.5-4B": 5465,
+        "gemma-4-E4B-it": 5974
+      },
+      "request_file": "requests/A-TC23__02.json",
+      "messages_sha256": "b981c9ec3d522d620dbf5fe93c5046facb42af242f0dbbfe385a17d17502be41"
+    },
+    {
+      "key": "A-TC24__01",
+      "config": "A-TC24",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "8ee1dd2d8414",
+      "shard_file": "shards/A-TC24/shard-01.txt",
+      "shard_sha256": "8ee1dd2d8414c6581764e5e516e39ae2a8f3294b7320c5b9363bd29eb4cd712e",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4034,
+        "Qwen3.5-4B": 4549,
+        "gemma-4-E4B-it": 5121
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4575,
+        "Qwen3.5-4B": 5117,
+        "gemma-4-E4B-it": 5696
+      },
+      "request_file": "requests/A-TC24__01.json",
+      "messages_sha256": "e216a5dbbf5726964d3f2d39b5b974ee4c746508826304253d52bbcb92172eca"
+    },
+    {
+      "key": "A-TC24__02",
+      "config": "A-TC24",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "f8915dcc063a",
+      "shard_file": "shards/A-TC24/shard-02.txt",
+      "shard_sha256": "f8915dcc063a5e0e00359f90d09c4a78ec514e38c154084745ae372ec7c28f82",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4256,
+        "Qwen3.5-4B": 4875,
+        "gemma-4-E4B-it": 5376
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4794,
+        "Qwen3.5-4B": 5442,
+        "gemma-4-E4B-it": 5951
+      },
+      "request_file": "requests/A-TC24__02.json",
+      "messages_sha256": "6120e8c7845b936798ca6909832fdf4885e3b772777c1da0e13e9cf97d53b636",
+      "same_as": "A-C001__02"
+    },
+    {
+      "key": "A-TC25__01",
+      "config": "A-TC25",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "f52cc19b1467",
+      "shard_file": "shards/A-TC25/shard-01.txt",
+      "shard_sha256": "f52cc19b1467ec172e8d91d9b7096b73fe34563dbd9af458c6968e29cbe9cbdf",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4072,
+        "Qwen3.5-4B": 4595,
+        "gemma-4-E4B-it": 5168
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4611,
+        "Qwen3.5-4B": 5163,
+        "gemma-4-E4B-it": 5743
+      },
+      "request_file": "requests/A-TC25__01.json",
+      "messages_sha256": "913bf0b000eb19b73defbb929e51fea58933101839672948d36382d5b74759dc"
+    },
+    {
+      "key": "A-TC25__02",
+      "config": "A-TC25",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "f32765a9e560",
+      "shard_file": "shards/A-TC25/shard-02.txt",
+      "shard_sha256": "f32765a9e560c76587acc55f2c6703dcbfcf7e9e796ec477a6fba125ca783f6b",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4256,
+        "Qwen3.5-4B": 4875,
+        "gemma-4-E4B-it": 5376
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4795,
+        "Qwen3.5-4B": 5444,
+        "gemma-4-E4B-it": 5952
+      },
+      "request_file": "requests/A-TC25__02.json",
+      "messages_sha256": "0c4c7e36f4381200e34afcc52a07ceb4227fc71042db51319df68bd31ae61a28"
+    },
+    {
+      "key": "A-TC26__01",
+      "config": "A-TC26",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "3dcbec3db277",
+      "shard_file": "shards/A-TC26/shard-01.txt",
+      "shard_sha256": "3dcbec3db2778860e83709478753c203855a172a54aec0fcb316cdc08ca812c7",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4036,
+        "Qwen3.5-4B": 4550,
+        "gemma-4-E4B-it": 5127
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4576,
+        "Qwen3.5-4B": 5117,
+        "gemma-4-E4B-it": 5700
+      },
+      "request_file": "requests/A-TC26__01.json",
+      "messages_sha256": "cb248d427bf853934fd691b5facb0999561d33d673b04332621efbc0f41b0194"
+    },
+    {
+      "key": "A-TC26__02",
+      "config": "A-TC26",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "140ef0c97956",
+      "shard_file": "shards/A-TC26/shard-02.txt",
+      "shard_sha256": "140ef0c979564ea1502088eac2624d9774d4f149a6022d026068b54cd4581a74",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3749,
+        "Qwen3.5-4B": 4157,
+        "gemma-4-E4B-it": 4578
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4288,
+        "Qwen3.5-4B": 4726,
+        "gemma-4-E4B-it": 5154
+      },
+      "request_file": "requests/A-TC26__02.json",
+      "messages_sha256": "8906d11e4412817aed31ea4801c0ed95f576d6b1407df9a414a8e068eb8b4534"
+    },
+    {
+      "key": "A-TC26__03",
+      "config": "A-TC26",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "5d96aeac68b1",
+      "shard_file": "shards/A-TC26/shard-03.txt",
+      "shard_sha256": "5d96aeac68b11d16960adb1700892b9dacbf8995e2f8c7cc7cec3535f62692ec",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1341,
+        "Qwen3.5-4B": 1651,
+        "gemma-4-E4B-it": 1807
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1882,
+        "Qwen3.5-4B": 2219,
+        "gemma-4-E4B-it": 2382
+      },
+      "request_file": "requests/A-TC26__03.json",
+      "messages_sha256": "1a99ff02bb9f493cc63bd15cb92646061d2c98a06fa8282e5b007f833bdee24e"
+    },
+    {
+      "key": "A-TC27__01",
+      "config": "A-TC27",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "bd637a401e73",
+      "shard_file": "shards/A-TC27/shard-01.txt",
+      "shard_sha256": "bd637a401e73a6930106bb1efaad544fc85447875759ef922271cb1082bda806",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4012,
+        "Qwen3.5-4B": 4525,
+        "gemma-4-E4B-it": 5098
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4550,
+        "Qwen3.5-4B": 5093,
+        "gemma-4-E4B-it": 5673
+      },
+      "request_file": "requests/A-TC27__01.json",
+      "messages_sha256": "e3bc70d66d97576c8322a923893b1ca0593e28bf6bb55c2385bc8f86b49df499"
+    },
+    {
+      "key": "A-TC27__02",
+      "config": "A-TC27",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "ddb9b2f88661",
+      "shard_file": "shards/A-TC27/shard-02.txt",
+      "shard_sha256": "ddb9b2f88661b8524dbe37f46fe35466149eb6357620e29ff42a969310355e9c",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3770,
+        "Qwen3.5-4B": 4178,
+        "gemma-4-E4B-it": 4607
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4310,
+        "Qwen3.5-4B": 4746,
+        "gemma-4-E4B-it": 5182
+      },
+      "request_file": "requests/A-TC27__02.json",
+      "messages_sha256": "bfd21d558cab0137c2b4e390a535ccb22816758994cfa3093165f658fafa5d7f"
+    },
+    {
+      "key": "A-TC27__03",
+      "config": "A-TC27",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "5d96aeac68b1",
+      "shard_file": "shards/A-TC27/shard-03.txt",
+      "shard_sha256": "5d96aeac68b11d16960adb1700892b9dacbf8995e2f8c7cc7cec3535f62692ec",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1341,
+        "Qwen3.5-4B": 1651,
+        "gemma-4-E4B-it": 1807
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1882,
+        "Qwen3.5-4B": 2219,
+        "gemma-4-E4B-it": 2382
+      },
+      "request_file": "requests/A-TC27__03.json",
+      "messages_sha256": "1a99ff02bb9f493cc63bd15cb92646061d2c98a06fa8282e5b007f833bdee24e",
+      "same_as": "A-TC26__03"
+    },
+    {
+      "key": "A-TC28__01",
+      "config": "A-TC28",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "a3b70ab2b337",
+      "shard_file": "shards/A-TC28/shard-01.txt",
+      "shard_sha256": "a3b70ab2b337de83049d84bb38f507c74e3a6e10ab7e3bf45f1838a0a0f5d7d8",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4264,
+        "Qwen3.5-4B": 4799,
+        "gemma-4-E4B-it": 5397
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4804,
+        "Qwen3.5-4B": 5367,
+        "gemma-4-E4B-it": 5972
+      },
+      "request_file": "requests/A-TC28__01.json",
+      "messages_sha256": "98ec83b13384baf2bfd632c29392ec1c365525ce6799a3cb907734258b17dbe3"
+    },
+    {
+      "key": "A-TC28__02",
+      "config": "A-TC28",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "c10ac2f180f5",
+      "shard_file": "shards/A-TC28/shard-02.txt",
+      "shard_sha256": "c10ac2f180f58ada5a75e515688b9f3619ff2fa2e89c2d4e0f83f3f41b0ec83a",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3727,
+        "Qwen3.5-4B": 4129,
+        "gemma-4-E4B-it": 4549
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4267,
+        "Qwen3.5-4B": 4697,
+        "gemma-4-E4B-it": 5124
+      },
+      "request_file": "requests/A-TC28__02.json",
+      "messages_sha256": "029331df797023f6c5179b85fa3e0bb17bf8497b910272e68b7f0339d5292e71"
+    },
+    {
+      "key": "A-TC28__03",
+      "config": "A-TC28",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "281b554fa756",
+      "shard_file": "shards/A-TC28/shard-03.txt",
+      "shard_sha256": "281b554fa756648e730d710fab58236b09a728ef6a2672c82f13d930c1598c60",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1380,
+        "Qwen3.5-4B": 1693,
+        "gemma-4-E4B-it": 1854
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1918,
+        "Qwen3.5-4B": 2262,
+        "gemma-4-E4B-it": 2430
+      },
+      "request_file": "requests/A-TC28__03.json",
+      "messages_sha256": "9980090bb0946df6a2169155c63964c6892b2d7c48158e55cecabd8c41b1f74b"
+    },
+    {
+      "key": "A-TC29__01",
+      "config": "A-TC29",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "322dba1fa7a2",
+      "shard_file": "shards/A-TC29/shard-01.txt",
+      "shard_sha256": "322dba1fa7a23eb56fca8594555393c1f974e10441ab259dae7fc16a0591de5f",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4079,
+        "Qwen3.5-4B": 4601,
+        "gemma-4-E4B-it": 5183
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4619,
+        "Qwen3.5-4B": 5168,
+        "gemma-4-E4B-it": 5757
+      },
+      "request_file": "requests/A-TC29__01.json",
+      "messages_sha256": "3d2bdca830020e587f193e71abf2d19ceea84b7b5142389ac31e6433d23b1d9d"
+    },
+    {
+      "key": "A-TC29__02",
+      "config": "A-TC29",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "fc6cba791d6d",
+      "shard_file": "shards/A-TC29/shard-02.txt",
+      "shard_sha256": "fc6cba791d6da75942bd8a08414084d010686419a244e37dd7d52dc5dd83694b",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4253,
+        "Qwen3.5-4B": 4872,
+        "gemma-4-E4B-it": 5373
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4792,
+        "Qwen3.5-4B": 5438,
+        "gemma-4-E4B-it": 5947
+      },
+      "request_file": "requests/A-TC29__02.json",
+      "messages_sha256": "9704f65aa2b837a597a8f6d6b6f436e89b0a0e2179af330b97f94db9b0ecc9cf"
+    },
+    {
+      "key": "A-TC30__01",
+      "config": "A-TC30",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "78ae67f28721",
+      "shard_file": "shards/A-TC30/shard-01.txt",
+      "shard_sha256": "78ae67f28721211156d67f068b738315df1f8cdb28431d217bdf7702ffd58c6e",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4060,
+        "Qwen3.5-4B": 4574,
+        "gemma-4-E4B-it": 5155
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4599,
+        "Qwen3.5-4B": 5143,
+        "gemma-4-E4B-it": 5731
+      },
+      "request_file": "requests/A-TC30__01.json",
+      "messages_sha256": "d139faedc49cbf92f3a980fce2256d639e706c0458ecec9b5e61416240ac4a3f"
+    },
+    {
+      "key": "A-TC30__02",
+      "config": "A-TC30",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "becf492403fe",
+      "shard_file": "shards/A-TC30/shard-02.txt",
+      "shard_sha256": "becf492403feeca93ccc660b7cb299b4567cd19235e0d8caf8cc6e2103677712",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3711,
+        "Qwen3.5-4B": 4109,
+        "gemma-4-E4B-it": 4527
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4248,
+        "Qwen3.5-4B": 4675,
+        "gemma-4-E4B-it": 5100
+      },
+      "request_file": "requests/A-TC30__02.json",
+      "messages_sha256": "0cfaab3ded336a2d714b690b3faefebe109064b332830e1c03be859098924a74"
+    },
+    {
+      "key": "A-TC30__03",
+      "config": "A-TC30",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "1a6b3b36017f",
+      "shard_file": "shards/A-TC30/shard-03.txt",
+      "shard_sha256": "1a6b3b36017f6536d46d9d48b89aaa2ffd7ac46783b18813294b4fc9ca70becf",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1339,
+        "Qwen3.5-4B": 1648,
+        "gemma-4-E4B-it": 1804
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1881,
+        "Qwen3.5-4B": 2218,
+        "gemma-4-E4B-it": 2381
+      },
+      "request_file": "requests/A-TC30__03.json",
+      "messages_sha256": "64c39c77ba51106b2ba92f28377b17d5e634f6a6a3aefc880437901521ac2734"
+    },
+    {
+      "key": "A-TC31__01",
+      "config": "A-TC31",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "d3f345f79638",
+      "shard_file": "shards/A-TC31/shard-01.txt",
+      "shard_sha256": "d3f345f79638470d6ca7ee7d3aba74c340bb8865f967a6b70f4277010d3a155b",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4194,
+        "Qwen3.5-4B": 4722,
+        "gemma-4-E4B-it": 5316
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4733,
+        "Qwen3.5-4B": 5291,
+        "gemma-4-E4B-it": 5892
+      },
+      "request_file": "requests/A-TC31__01.json",
+      "messages_sha256": "f0660149ddc4a5b64c68ca4837aa5f2b3b75cb438d24104d8e9e3688b9a19217"
+    },
+    {
+      "key": "A-TC31__02",
+      "config": "A-TC31",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "b0a00e373ba5",
+      "shard_file": "shards/A-TC31/shard-02.txt",
+      "shard_sha256": "b0a00e373ba57a78b44df24eadf790e97d34acc367c2b5080667166232d0f597",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3821,
+        "Qwen3.5-4B": 4240,
+        "gemma-4-E4B-it": 4674
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4361,
+        "Qwen3.5-4B": 4808,
+        "gemma-4-E4B-it": 5249
+      },
+      "request_file": "requests/A-TC31__02.json",
+      "messages_sha256": "8076e48e40a0d3206931fcea1f2bbaaa80e441f6181540694399d6c9009f7190"
+    },
+    {
+      "key": "A-TC31__03",
+      "config": "A-TC31",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "37776bd0991b",
+      "shard_file": "shards/A-TC31/shard-03.txt",
+      "shard_sha256": "37776bd0991b8f2d49be513dacd82b423085a381e5a75ac685a958ab608b37c6",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1378,
+        "Qwen3.5-4B": 1697,
+        "gemma-4-E4B-it": 1856
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1917,
+        "Qwen3.5-4B": 2266,
+        "gemma-4-E4B-it": 2432
+      },
+      "request_file": "requests/A-TC31__03.json",
+      "messages_sha256": "9668203d82445503a0325ea29b632d0ef92a3043fbb0bc43153488bb1a503ef2"
+    },
+    {
+      "key": "A-TC32__01",
+      "config": "A-TC32",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "f77374fe017b",
+      "shard_file": "shards/A-TC32/shard-01.txt",
+      "shard_sha256": "f77374fe017b3fef49b01a5f90c4c006e3f4af8d8a204b1b9ca67273c380a392",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4023,
+        "Qwen3.5-4B": 4536,
+        "gemma-4-E4B-it": 5108
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4561,
+        "Qwen3.5-4B": 5104,
+        "gemma-4-E4B-it": 5683
+      },
+      "request_file": "requests/A-TC32__01.json",
+      "messages_sha256": "ff84c6bcb723d05fc80cebfbabccf9bd31c3596361a704b282176626b1977179"
+    },
+    {
+      "key": "A-TC32__02",
+      "config": "A-TC32",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "a9be781426ff",
+      "shard_file": "shards/A-TC32/shard-02.txt",
+      "shard_sha256": "a9be781426ff40ac45a1433be01bd2bb7b7cf1551228d04643b876356d1e8eec",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4259,
+        "Qwen3.5-4B": 4877,
+        "gemma-4-E4B-it": 5378
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4797,
+        "Qwen3.5-4B": 5444,
+        "gemma-4-E4B-it": 5952
+      },
+      "request_file": "requests/A-TC32__02.json",
+      "messages_sha256": "eeb369ae532107ecc302038260bb8cecc40af6eb66ab96b80eac695dd4123c5f",
+      "same_as": "A-TC20__02"
+    },
+    {
+      "key": "A-TC33__01",
+      "config": "A-TC33",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "57a42170b3bd",
+      "shard_file": "shards/A-TC33/shard-01.txt",
+      "shard_sha256": "57a42170b3bd846a709f6034306e1e2876ed87d16be89dd72ad20668b038bf4b",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3982,
+        "Qwen3.5-4B": 4492,
+        "gemma-4-E4B-it": 5059
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4522,
+        "Qwen3.5-4B": 5061,
+        "gemma-4-E4B-it": 5635
+      },
+      "request_file": "requests/A-TC33__01.json",
+      "messages_sha256": "5a10bdc94054df1ca323c4ff69b0835019e47673382dc15b66fe51bf15b92002"
+    },
+    {
+      "key": "A-TC33__02",
+      "config": "A-TC33",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "a9be781426ff",
+      "shard_file": "shards/A-TC33/shard-02.txt",
+      "shard_sha256": "a9be781426ff40ac45a1433be01bd2bb7b7cf1551228d04643b876356d1e8eec",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4259,
+        "Qwen3.5-4B": 4877,
+        "gemma-4-E4B-it": 5378
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4797,
+        "Qwen3.5-4B": 5444,
+        "gemma-4-E4B-it": 5952
+      },
+      "request_file": "requests/A-TC33__02.json",
+      "messages_sha256": "eeb369ae532107ecc302038260bb8cecc40af6eb66ab96b80eac695dd4123c5f",
+      "same_as": "A-TC20__02"
+    },
+    {
+      "key": "A-TC34__01",
+      "config": "A-TC34",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "3cbc4bcd59ec",
+      "shard_file": "shards/A-TC34/shard-01.txt",
+      "shard_sha256": "3cbc4bcd59ecd0830580fd58ffd2f730b05f7bbb24ea617396059733c5f1aec6",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4116,
+        "Qwen3.5-4B": 4643,
+        "gemma-4-E4B-it": 5226
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4655,
+        "Qwen3.5-4B": 5208,
+        "gemma-4-E4B-it": 5798
+      },
+      "request_file": "requests/A-TC34__01.json",
+      "messages_sha256": "4c1d523815a2f1889616de5c31cc1b8600150f56dd9560999fa87d97f3b72655"
+    },
+    {
+      "key": "A-TC34__02",
+      "config": "A-TC34",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "71931d9c3e03",
+      "shard_file": "shards/A-TC34/shard-02.txt",
+      "shard_sha256": "71931d9c3e0324cd95885a3e49f893462770c7c59afa3b7d87e3254886160745",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3741,
+        "Qwen3.5-4B": 4157,
+        "gemma-4-E4B-it": 4577
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4282,
+        "Qwen3.5-4B": 4727,
+        "gemma-4-E4B-it": 5154
+      },
+      "request_file": "requests/A-TC34__02.json",
+      "messages_sha256": "84242213aa3d49e8c9029a1600d8a58dc99e7058150ba95e6c4302895f253f18"
+    },
+    {
+      "key": "A-TC34__03",
+      "config": "A-TC34",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "dd202f975f74",
+      "shard_file": "shards/A-TC34/shard-03.txt",
+      "shard_sha256": "dd202f975f743f0ed4e2e024555db216e5e021a672743f6ac570f872913ad15a",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1361,
+        "Qwen3.5-4B": 1680,
+        "gemma-4-E4B-it": 1836
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1899,
+        "Qwen3.5-4B": 2248,
+        "gemma-4-E4B-it": 2411
+      },
+      "request_file": "requests/A-TC34__03.json",
+      "messages_sha256": "e7ad1b08a00f11ef3ee3cf7c66b8dad0c764e83dffb3f85077f4e437f21e18fb"
+    },
+    {
+      "key": "A-TC35__01",
+      "config": "A-TC35",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "e9a398810d17",
+      "shard_file": "shards/A-TC35/shard-01.txt",
+      "shard_sha256": "e9a398810d178f038e73b8879eef82abe7dba5600a14c6a3ac88ac30fe3f5e73",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3982,
+        "Qwen3.5-4B": 4492,
+        "gemma-4-E4B-it": 5059
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4521,
+        "Qwen3.5-4B": 5061,
+        "gemma-4-E4B-it": 5635
+      },
+      "request_file": "requests/A-TC35__01.json",
+      "messages_sha256": "3e5ad0b21332b9cd9c2f15f501f4f68b9c160e0db111f63df38ad5165de7b6b5"
+    },
+    {
+      "key": "A-TC35__02",
+      "config": "A-TC35",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "c9a666706f1e",
+      "shard_file": "shards/A-TC35/shard-02.txt",
+      "shard_sha256": "c9a666706f1eaa24fa27f278a7f5ec0b5c61f96da49722d4b97ea73ff993ecac",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4259,
+        "Qwen3.5-4B": 4878,
+        "gemma-4-E4B-it": 5379
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4799,
+        "Qwen3.5-4B": 5447,
+        "gemma-4-E4B-it": 5955
+      },
+      "request_file": "requests/A-TC35__02.json",
+      "messages_sha256": "670955a11729672de637164ec6165a48a249152dd5390cb053fb5999e050db99"
+    },
+    {
+      "key": "A-TC36__01",
+      "config": "A-TC36",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "c99fcb652afd",
+      "shard_file": "shards/A-TC36/shard-01.txt",
+      "shard_sha256": "c99fcb652afd33f452529bf75a25950295f2130fd472193d7e56d2656f71de4a",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4008,
+        "Qwen3.5-4B": 4520,
+        "gemma-4-E4B-it": 5091
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4546,
+        "Qwen3.5-4B": 5086,
+        "gemma-4-E4B-it": 5664
+      },
+      "request_file": "requests/A-TC36__01.json",
+      "messages_sha256": "027225dcb22a6feffa8b54c09b8eede03e438384061dd2ed459ca9fb630bc766"
+    },
+    {
+      "key": "A-TC36__02",
+      "config": "A-TC36",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "e110886eaf92",
+      "shard_file": "shards/A-TC36/shard-02.txt",
+      "shard_sha256": "e110886eaf92bc6f7295fa1959fbdb7c2e4d2c223cc4914b13afd4be9e7da32a",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3709,
+        "Qwen3.5-4B": 4107,
+        "gemma-4-E4B-it": 4529
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4247,
+        "Qwen3.5-4B": 4675,
+        "gemma-4-E4B-it": 5104
+      },
+      "request_file": "requests/A-TC36__02.json",
+      "messages_sha256": "63bf81d22330310d64580df386b4dbea97ae82e65e5dc6e7d3c5c9662cadbcb5"
+    },
+    {
+      "key": "A-TC36__03",
+      "config": "A-TC36",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "01f9b991c238",
+      "shard_file": "shards/A-TC36/shard-03.txt",
+      "shard_sha256": "01f9b991c2389d8918bcd732ade596563311556ce5a951cb7d6888ac1d7ef866",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1339,
+        "Qwen3.5-4B": 1648,
+        "gemma-4-E4B-it": 1804
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1879,
+        "Qwen3.5-4B": 2218,
+        "gemma-4-E4B-it": 2381
+      },
+      "request_file": "requests/A-TC36__03.json",
+      "messages_sha256": "294e04942e4eff06f94fe3040cf772b530e8763afcd20773b45796c231bd7660"
+    },
+    {
+      "key": "A-TC37__01",
+      "config": "A-TC37",
+      "split": "test",
+      "k": 1,
+      "n": 2,
+      "shard_id": "f0318412cfd1",
+      "shard_file": "shards/A-TC37/shard-01.txt",
+      "shard_sha256": "f0318412cfd188a2614de9a7eada88e5d6fae6f9773fcff117c0b19dd88a203d",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4192,
+        "Qwen3.5-4B": 4721,
+        "gemma-4-E4B-it": 5311
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4731,
+        "Qwen3.5-4B": 5289,
+        "gemma-4-E4B-it": 5886
+      },
+      "request_file": "requests/A-TC37__01.json",
+      "messages_sha256": "02e312e8bc3a91581ed4436cfca65ddcd6eafde3ccf68745541bd8f98fb90ddb"
+    },
+    {
+      "key": "A-TC37__02",
+      "config": "A-TC37",
+      "split": "test",
+      "k": 2,
+      "n": 2,
+      "shard_id": "94b4c21cfe76",
+      "shard_file": "shards/A-TC37/shard-02.txt",
+      "shard_sha256": "94b4c21cfe76e108d2c24391197690c729e7928800f1260af0c38faa4ffb69a5",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4273,
+        "Qwen3.5-4B": 4894,
+        "gemma-4-E4B-it": 5398
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4814,
+        "Qwen3.5-4B": 5463,
+        "gemma-4-E4B-it": 5973
+      },
+      "request_file": "requests/A-TC37__02.json",
+      "messages_sha256": "5be223a05421a0f775f20efc80541bd8a3b9c98092cc6705223a290fdf87ea4a"
+    },
+    {
+      "key": "A-TC38__01",
+      "config": "A-TC38",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "84a8b1c36409",
+      "shard_file": "shards/A-TC38/shard-01.txt",
+      "shard_sha256": "84a8b1c364097310b51a64d0ca7cef48108e80fd112222cc88d1608143dc8894",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4126,
+        "Qwen3.5-4B": 4649,
+        "gemma-4-E4B-it": 5227
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4667,
+        "Qwen3.5-4B": 5219,
+        "gemma-4-E4B-it": 5804
+      },
+      "request_file": "requests/A-TC38__01.json",
+      "messages_sha256": "a99bbf9fdfa7ebe054bb3075877e80d29f0014d35aa4ff182839604115250bd5"
+    },
+    {
+      "key": "A-TC38__02",
+      "config": "A-TC38",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "e8c3e5993cb6",
+      "shard_file": "shards/A-TC38/shard-02.txt",
+      "shard_sha256": "e8c3e5993cb6b71dc23ebe4b398afc0de3ca210b1d69d14bc3688f75048e3332",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3701,
+        "Qwen3.5-4B": 4101,
+        "gemma-4-E4B-it": 4516
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4242,
+        "Qwen3.5-4B": 4669,
+        "gemma-4-E4B-it": 5091
+      },
+      "request_file": "requests/A-TC38__02.json",
+      "messages_sha256": "ff4656dd0a4d442945e58696d781df9982faa089edc007ac060f7e165e390771"
+    },
+    {
+      "key": "A-TC38__03",
+      "config": "A-TC38",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "2cf61cb05dd2",
+      "shard_file": "shards/A-TC38/shard-03.txt",
+      "shard_sha256": "2cf61cb05dd290d1319db1b0351873dc879e07c7f226018fc0fbb2249cb7cb5b",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1355,
+        "Qwen3.5-4B": 1666,
+        "gemma-4-E4B-it": 1821
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1895,
+        "Qwen3.5-4B": 2233,
+        "gemma-4-E4B-it": 2395
+      },
+      "request_file": "requests/A-TC38__03.json",
+      "messages_sha256": "849cc6da191dbdfcf23d26681de89d2ea2c2d3fa31637de59b2e49e613a16568"
+    },
+    {
+      "key": "A-TC39__01",
+      "config": "A-TC39",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "d427c85c2367",
+      "shard_file": "shards/A-TC39/shard-01.txt",
+      "shard_sha256": "d427c85c2367599ba49d5e01ae29dc9dd8c43da2df0cccba5f7a6ad56a9c7c14",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4127,
+        "Qwen3.5-4B": 4651,
+        "gemma-4-E4B-it": 5235
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4666,
+        "Qwen3.5-4B": 5220,
+        "gemma-4-E4B-it": 5811
+      },
+      "request_file": "requests/A-TC39__01.json",
+      "messages_sha256": "a640064685274a0d5937e401c224d04dbc15f770d483a51a5950205810092837"
+    },
+    {
+      "key": "A-TC39__02",
+      "config": "A-TC39",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "a91c9a34bbc6",
+      "shard_file": "shards/A-TC39/shard-02.txt",
+      "shard_sha256": "a91c9a34bbc6901e58fbae83e276841825d06e82b19ea320578c6a1720436582",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3763,
+        "Qwen3.5-4B": 4168,
+        "gemma-4-E4B-it": 4594
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4303,
+        "Qwen3.5-4B": 4735,
+        "gemma-4-E4B-it": 5168
+      },
+      "request_file": "requests/A-TC39__02.json",
+      "messages_sha256": "a58a592e828353fd2160d88e9770b57e6e75973cd3309c83c185821e2080222e"
+    },
+    {
+      "key": "A-TC39__03",
+      "config": "A-TC39",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "0f53813e1b27",
+      "shard_file": "shards/A-TC39/shard-03.txt",
+      "shard_sha256": "0f53813e1b27f778ef4ea684c8c346aa47875564fd4eef6765d114c99eb5cd17",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1374,
+        "Qwen3.5-4B": 1687,
+        "gemma-4-E4B-it": 1846
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1915,
+        "Qwen3.5-4B": 2257,
+        "gemma-4-E4B-it": 2423
+      },
+      "request_file": "requests/A-TC39__03.json",
+      "messages_sha256": "abed036d1cf44cd415b42331d71ed4aad4ebe460283f9fa80dc18afdd77f6302"
+    },
+    {
+      "key": "A-TC40__01",
+      "config": "A-TC40",
+      "split": "test",
+      "k": 1,
+      "n": 3,
+      "shard_id": "388ccddabb92",
+      "shard_file": "shards/A-TC40/shard-01.txt",
+      "shard_sha256": "388ccddabb921471f7206f5125cba2fe0482447b971fc000b960f4c2bb87a378",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 4057,
+        "Qwen3.5-4B": 4579,
+        "gemma-4-E4B-it": 5158
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4595,
+        "Qwen3.5-4B": 5145,
+        "gemma-4-E4B-it": 5731
+      },
+      "request_file": "requests/A-TC40__01.json",
+      "messages_sha256": "68137c3eee668d60f14744514fdd2e5b3645004478fc05ef7bbaac5db0a3f2ff"
+    },
+    {
+      "key": "A-TC40__02",
+      "config": "A-TC40",
+      "split": "test",
+      "k": 2,
+      "n": 3,
+      "shard_id": "c982a96787be",
+      "shard_file": "shards/A-TC40/shard-02.txt",
+      "shard_sha256": "c982a96787bef4d45b785b40b787e30e1620bf59afacaf35c61cc59752668611",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 3731,
+        "Qwen3.5-4B": 4132,
+        "gemma-4-E4B-it": 4558
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 4269,
+        "Qwen3.5-4B": 4700,
+        "gemma-4-E4B-it": 5133
+      },
+      "request_file": "requests/A-TC40__02.json",
+      "messages_sha256": "8ae09687491d841b02cd77f8ac9cf91b23bccb3daad94e2b6bffc6d33ca503a9"
+    },
+    {
+      "key": "A-TC40__03",
+      "config": "A-TC40",
+      "split": "test",
+      "k": 3,
+      "n": 3,
+      "shard_id": "a3da436b59c8",
+      "shard_file": "shards/A-TC40/shard-03.txt",
+      "shard_sha256": "a3da436b59c8b847f88f9de101e1fda2cce03f503304550b4e7495604864c80f",
+      "shard_tokens": {
+        "Llama-3.2-3B-Instruct": 1340,
+        "Qwen3.5-4B": 1649,
+        "gemma-4-E4B-it": 1807
+      },
+      "input_tokens": {
+        "Llama-3.2-3B-Instruct": 1880,
+        "Qwen3.5-4B": 2217,
+        "gemma-4-E4B-it": 2382
+      },
+      "request_file": "requests/A-TC40__03.json",
+      "messages_sha256": "bb453b26d207863392c191ab18fd6a89f75e1a5ecbdaf738a5859893524e7f64"
+    }
+  ],
+  "freeze": {
+    "tag": "freeze2-classA",
+    "tag_object": "f27251102512c5b2837eb3ac2407bdee0bad51ef",
+    "commit": "2ad69060d5e696d0a52d26b02c6a5ebd6858c24c",
+    "paths_checked": [
+      "harness/prepare_job.py",
+      "harness/pi_client.py",
+      "harness/shard.py",
+      "harness/shard_rule.yaml",
+      "harness/prompt",
+      "harness/schema-raspuns-v0.json",
+      "harness/shards/test",
+      "artifacts/pi5-inference-20261117/gguf.sha256",
+      "ansible/configs",
+      "ansible/runs/test-bundles.sha256"
+    ],
+    "sent_jobs_checked": [
+      "dev-it1",
+      "dev-it2",
+      "diag-cap20"
+    ],
+    "not_sent": [],
+    "shards_sha256_list": "aac283be06787d31f082ac984a3c9eb0777c14a35ea620658cd1d453b6953031"
+  }
+}

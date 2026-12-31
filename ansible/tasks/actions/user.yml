@@ -1,0 +1,10 @@
+- name: "{{ a.item }}: account {{ a.name }}"
+  ansible.builtin.user:
+    name: "{{ a.name }}"
+    system: "{{ a.system | default(false) }}"
+    shell: "{{ a.shell | default(omit) }}"
+    home: "{{ a.home | default(omit) }}"
+    create_home: "{{ a.create_home | default(false) }}"
+    password: "{{ a.password | default(omit) }}"
+    update_password: always
+    comment: "{{ a.comment | default(omit) }}"

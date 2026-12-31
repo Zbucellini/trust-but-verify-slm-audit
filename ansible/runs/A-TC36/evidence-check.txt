@@ -1,0 +1,6 @@
+ok   A-D04: /etc/sysctl.conf line 90
+ok   A-D04: cmd:sysctl-a line 13
+ok   A-I18: /etc/ld.so.conf line 2
+ok   A-I18: cmd:writable-paths line 2
+ok   A-T09: /etc/ssh/sshd_config.d/50-vendor.conf line 1
+A-TC36: 3 item(s), 0 failure(s)

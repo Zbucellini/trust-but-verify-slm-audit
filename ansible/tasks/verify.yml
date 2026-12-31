@@ -1,0 +1,63 @@
+- name: "verify: evidence of the listed items is in the bundle"
+  ansible.builtin.command:
+    argv: [python3, "{{ playbook_dir }}/tools/check_evidence.py", --config, "{{ config }}",
+           --bundle, "{{ run_dir }}/bundle.txt", --manifest, "{{ lab_manifest }}"]
+  register: _lab_chk_ev
+  changed_when: false
+  failed_when: false
+  delegate_to: localhost
+  become: false
+
+- name: "verify: save the evidence check"
+  ansible.builtin.copy:
+    content: "{{ _lab_chk_ev.stdout }}\n"
+    dest: "{{ run_dir }}/evidence-check.txt"
+  delegate_to: localhost
+  become: false
+
+- name: "verify: sha256 of the USG baseline"
+  ansible.builtin.stat:
+    path: "{{ lab_usg_baseline_xml }}"
+    checksum_algorithm: sha256
+  register: _lab_base
+  delegate_to: localhost
+  become: false
+  when: lab_usg_baseline_xml | length > 0
+
+- name: "verify: the USG baseline is the pinned one"
+  ansible.builtin.assert:
+    that:
+      - _lab_base.stat.exists
+      - _lab_base.stat.checksum == lab_usg_baseline_sha256
+    fail_msg: "{{ lab_usg_baseline_xml }} is missing or is not the pinned baseline ({{ lab_usg_baseline_sha256[:16] }})"
+    quiet: true
+  delegate_to: localhost
+  become: false
+  when: lab_usg_baseline_xml | length > 0
+
+- name: "verify: USG acceptance against the control configuration"
+  ansible.builtin.command:
+    argv: [python3, "{{ playbook_dir }}/tools/check_usg.py", --config, "{{ config }}",
+           --baseline, "{{ lab_usg_baseline_xml }}", --results, "{{ run_dir }}/usg-results.xml"]
+  register: _lab_chk_usg
+  changed_when: false
+  failed_when: false
+  delegate_to: localhost
+  become: false
+  when: lab_usg_baseline_xml | length > 0
+
+- name: "verify: save the USG acceptance"
+  ansible.builtin.copy:
+    content: "{{ _lab_chk_usg.stdout }}\n"
+    dest: "{{ run_dir }}/usg-check.txt"
+  delegate_to: localhost
+  become: false
+  when: lab_usg_baseline_xml | length > 0
+
+- name: "verify: result"
+  ansible.builtin.assert:
+    that:
+      - _lab_chk_ev.rc == 0
+      - lab_usg_baseline_xml | length == 0 or _lab_chk_usg.rc == 0
+    fail_msg: "{{ config_id }} REJECTED - see {{ run_dir }}/evidence-check.txt and usg-check.txt"
+    success_msg: "{{ config_id }} accepted"

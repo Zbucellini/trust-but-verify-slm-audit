@@ -1,0 +1,19 @@
+# The insecure value goes into the item's own file; the hardened line for the same key
+# is removed from /etc/sysctl.conf, where USG wrote it. /etc/sysctl.d/99-sysctl.conf
+# links to /etc/sysctl.conf and is applied LAST at boot, so it would otherwise restore
+# the hardened value at the reboot that follows every apply.
+- name: "{{ a.item }}: {{ a.key }} = {{ a.value }} in {{ a.file }}"
+  ansible.builtin.lineinfile:
+    path: "{{ a.file }}"
+    regexp: '^\s*{{ a.key | regex_escape }}\s*='
+    line: "{{ a.key }} = {{ a.value }}"
+    create: true
+    mode: "0644"
+    owner: root
+    group: root
+
+- name: "{{ a.item }}: drop the hardened {{ a.key }} line from /etc/sysctl.conf"
+  ansible.builtin.lineinfile:
+    path: /etc/sysctl.conf
+    regexp: '^\s*{{ a.key | regex_escape }}\s*='
+    state: absent

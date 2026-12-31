@@ -1,0 +1,148 @@
+{
+  "collector_version": "1.2.1",
+  "collector_sha256": "af3426aabb24fc9c9222bfb307d01f99ee82e67de023af47b5a95e9ec632e15a",
+  "bundle_sha256": "21b4121a591685d109ad8e89d88b486a215b92922f1cda6ad9dc1929469e75bd",
+  "bundle_chars": 21868,
+  "est_tokens_total": 6248,
+  "note": "est_tokens is chars/3.5; measure exactly with llama-tokenize for each model",
+  "sections": [
+    {
+      "section": "file:/etc/ssh",
+      "lines": 28,
+      "chars": 1410,
+      "est_tokens": 403
+    },
+    {
+      "section": "file:authorized_keys",
+      "lines": 3,
+      "chars": 237,
+      "est_tokens": 68
+    },
+    {
+      "section": "file:/etc/sudoers.d",
+      "lines": 12,
+      "chars": 524,
+      "est_tokens": 150
+    },
+    {
+      "section": "file:/etc/cron.d",
+      "lines": 13,
+      "chars": 1231,
+      "est_tokens": 352
+    },
+    {
+      "section": "file:/etc/systemd/system",
+      "lines": 27,
+      "chars": 1081,
+      "est_tokens": 309
+    },
+    {
+      "section": "file:/etc/sysctl.d",
+      "lines": 37,
+      "chars": 2020,
+      "est_tokens": 577
+    },
+    {
+      "section": "file:/etc/security",
+      "lines": 54,
+      "chars": 1542,
+      "est_tokens": 441
+    },
+    {
+      "section": "file:/etc/pam.d",
+      "lines": 29,
+      "chars": 1689,
+      "est_tokens": 483
+    },
+    {
+      "section": "file:/etc/apt",
+      "lines": 13,
+      "chars": 664,
+      "est_tokens": 190
+    },
+    {
+      "section": "file:/etc/polkit-1",
+      "lines": 1,
+      "chars": 34,
+      "est_tokens": 10
+    },
+    {
+      "section": "file:/etc/profile.d",
+      "lines": 12,
+      "chars": 765,
+      "est_tokens": 219
+    },
+    {
+      "section": "file:/etc/ld.so.conf.d",
+      "lines": 3,
+      "chars": 265,
+      "est_tokens": 76
+    },
+    {
+      "section": "file:/etc/fstab",
+      "lines": 28,
+      "chars": 2183,
+      "est_tokens": 624
+    },
+    {
+      "section": "cmd:sysctl-a",
+      "lines": 45,
+      "chars": 1518,
+      "est_tokens": 434
+    },
+    {
+      "section": "cmd:ss-listen",
+      "lines": 9,
+      "chars": 289,
+      "est_tokens": 83
+    },
+    {
+      "section": "cmd:aa-status",
+      "lines": 4,
+      "chars": 183,
+      "est_tokens": 52
+    },
+    {
+      "section": "cmd:getent-passwd",
+      "lines": 43,
+      "chars": 2226,
+      "est_tokens": 636
+    },
+    {
+      "section": "cmd:getent-group",
+      "lines": 71,
+      "chars": 1026,
+      "est_tokens": 293
+    },
+    {
+      "section": "cmd:systemctl-unit-files",
+      "lines": 20,
+      "chars": 725,
+      "est_tokens": 207
+    },
+    {
+      "section": "cmd:stat-unit-executables",
+      "lines": 2,
+      "chars": 92,
+      "est_tokens": 26
+    },
+    {
+      "section": "cmd:stat-sensitive-files",
+      "lines": 16,
+      "chars": 673,
+      "est_tokens": 192
+    },
+    {
+      "section": "cmd:writable-paths",
+      "lines": 2,
+      "chars": 109,
+      "est_tokens": 31
+    },
+    {
+      "section": "cmd:findmnt",
+      "lines": 10,
+      "chars": 481,
+      "est_tokens": 137
+    }
+  ]
+}
